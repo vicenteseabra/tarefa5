@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """Atribuição dos agrupamentos aos socorristas (estratégia da Tarefa 3, agora implementada).
 
+Origem: tarefa4/codigo/atribuicao.py (Vicente). Adaptado à Tarefa 5: não lê/escreve arquivos; recebe os dados em memória.
+Entradas: clusters = {cluster: [seq de vítimas]}; vit = DataFrame indexado por seq com colunas idade e sobr.
+
 Regras (todas derivadas da estratégia da Tarefa 3 e das restrições do enunciado):
  1. Prioridade dos clusters: sobr média crescente (menor sobr = mais grave = mais urgente).
  2. Os clusters críticos (os m de maior prioridade, m = nº de socorristas restritos, 3,4,5) vão um para cada
@@ -12,9 +15,9 @@ Regras (todas derivadas da estratégia da Tarefa 3 e das restrições do enuncia
     (2^7 combinações: viável porque há poucos grupos).
  6. Fase de cada vítima na sequência: 1 = crianças dos clusters críticos (atendidas antes pelos agentes 1 e 2,
     para não inverter a prioridade); 2 = demais."""
-import itertools, json
+import itertools
 import pandas as pd
-from comum import *
+from comum import AGENTES_LIVRES, AGENTES_RESTRITOS, IDADE_CRIANCA
 
 
 def atribuir(clusters, vit):
@@ -51,23 +54,15 @@ def atribuir(clusters, vit):
 
 
 def tabela_atribuicao(atrib):
-    linhas = []
-    for ag, grupos in atrib.items():
-        for c, parte, ids, fase in grupos:
-            for i in ids:
-                linhas.append({"agente": ag, "cluster": c, "parte": parte, "fase": fase, "id": i})
-    return pd.DataFrame(linhas).sort_values(["agente", "fase", "cluster", "id"]).reset_index(drop=True)
+    linhas = [{"agente": ag, "cluster": c, "parte": parte, "fase": fase, "id": i}
+              for ag, grupos in atrib.items() for c, parte, ids, fase in grupos for i in ids]
+    t = pd.DataFrame(linhas, columns=["agente", "cluster", "parte", "fase", "id"])   # vazio se não há vítimas
+    return t.sort_values(["agente", "fase", "cluster", "id"]).reset_index(drop=True)
 
 
-if __name__ == "__main__":
-    cl, vit = carregar_clusters(), carregar_vitimas()
-    atrib, prio = atribuir(cl, vit)
+def verificar(atrib, vit):
+    """Garante as regras do contrato C2: nenhuma vítima repetida/perdida e nenhuma criança com os agentes 3, 4 e 5."""
     t = tabela_atribuicao(atrib)
-    t.to_csv(os.path.join(SAIDA, "atribuicao.csv"), index=False)
-    print("prioridade dos clusters (sobr média crescente):", prio)
-    for ag in sorted(atrib):
-        partes = ", ".join(f"cluster {c} ({p}, {len(ids)})" for c, p, ids, f in atrib[ag])
-        print(f"socorrista {ag}: {sum(len(g[2]) for g in atrib[ag])} vítimas -> {partes}")
-    assert t.id.nunique() == len(t) == len(vit) == 410
-    assert (vit.loc[t[t.agente >= 3].id].idade > IDADE_CRIANCA).all(), "agente restrito com criança"
-    print("OK: 410 vítimas, nenhuma repetida, nenhuma criança com os socorristas 3, 4 e 5")
+    assert t.id.is_unique, "vítima atribuída a mais de um socorrista"
+    assert set(t.id) == set(vit.index), "vítima perdida na atribuição"
+    assert (vit.loc[t[t.agente.isin(AGENTES_RESTRITOS)].id].idade > IDADE_CRIANCA).all(), "agente restrito com criança"
