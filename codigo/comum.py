@@ -15,7 +15,8 @@ CFG = os.path.join(RAIZ, "cfg")
 SAIDA = os.path.join(RAIZ, "saida")
 
 # Cenário 75x75_410v
-ENV_DIR = os.path.join(VICTSIM, "datasets", "env", "75x75_410v")
+# cópia do cenário com o env_config.txt corrigido ("BASE 30, 40" -> "BASE 30,40": o leitor do simulador não aceita o espaço)
+ENV_DIR = os.path.join(RAIZ, "cenario", "75x75_410v")
 ENV_CONFIG = os.path.join(ENV_DIR, "env_config.txt")
 ENV_OBST = os.path.join(ENV_DIR, "env_obst.txt")
 ENV_VICTIMS = os.path.join(ENV_DIR, "env_victims.txt")
