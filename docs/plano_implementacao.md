@@ -4,6 +4,15 @@ Princípios: **KISS** (a solução mais simples que cumpre o enunciado), **DRY**
 **Clean code** (módulos pequenos, funções puras onde der, nomes do domínio).
 Divisão em fases/pessoas: [divisao_em_fases.md](divisao_em_fases.md).
 
+## 0. Estado
+
+- **Fase 1 (exploração):** pronta (`exp.py`, `metricas_exp.py`, `rodar_exploracao.py`).
+- **Fase 2 (planejamento):** pronta (`planejamento.py`, `fixtures.py`, `testar_planejamento.py`; texto dos itens 1b–1e em
+  [relatorio_fase2.md](relatorio_fase2.md)). O mestre já chama `planejar` em `merge_maps` e entrega a sequência de cada
+  socorrista em `do_rescue(mapa, vitimas, sequencia)`.
+- **Fase 3 (socorro e resultados):** a fazer. Ponto de entrada: `Rescuer.do_rescue` e `Rescuer.deliberate` em `soc.py`;
+  fixture `fixtures.mapa_completo()` para testar o A\* sem simulador.
+
 ## 1. Visão geral
 
 ```
@@ -96,7 +105,7 @@ Quando o último chega: `plano = planejar(self.victims)`; para cada socorrista *
 Notas:
 - `idade` vem do próprio sinal vital (não é predita); é com ela que se separa crianças.
 - Copiar `atribuicao.py` e `ag.py` da tarefa4 com **mudança mínima**: remover leitura de CSV/caminhos (recebem `DataFrame`/arrays) e usar as constantes de `comum.py`.
-- **Tempo do AG:** a T4 usava 5 sementes × 5 agentes. Em tempo de simulação rodar **1 semente** por agente; medir. Se ainda lento, reduzir gerações.
+- **Tempo do AG (medido):** ~80 s de CPU com 392–410 vítimas, mantendo as **5 sementes** da T4. Esse tempo não consome TLIM (o simulador só desconta ações), por isso ficaram as 5 sementes; `planejar(vitimas, sementes=[42])` reduz para ~1/5 se for preciso.
 - Casos limite: 0 vítimas → `{1..5: []}`; poucas vítimas → `K = n`.
 - O AG usa distância euclidiana (como na T4). O A\* da Fase 3 é quem realiza o custo real; isso é uma aproximação assumida e vai no relatório.
 
@@ -155,7 +164,7 @@ Tudo calculado a partir de `env.found`, `env.saved` e dos atributos dos socorris
 |---|---|---|
 | 1 | rodar em `12x12_10v` e `20x20_42v` (dataset de vítimas `100v` serve, o env só usa as primeiras *n*) | todos terminam `ENDED` na base; mapa cobre mais que o esqueleto |
 | 1 | cenário de referência nas 2 configs | nenhum `DEAD`; sobreposição calculada |
-| 2 | `planejar(fixtures.vitimas_reais())` | 410 vítimas, nenhuma repetida, ninguém ≤ 12 anos nos agentes 3–5; custos comparáveis aos da T4 (557/610/315/187/207) |
+| 2 | `planejar(fixtures.vitimas_reais())` | 410 vítimas, nenhuma repetida, ninguém ≤ 12 anos nos agentes 3–5; sequências **idênticas** às da T4 (D = 557/610/315/187/207) |
 | 2 | `planejar({})` e com 3 vítimas | não quebra |
 | 3 | A\* vs Dijkstra (A\* com `h=0`) em 200 pares aleatórios de `mapa_completo()` | mesmo custo → heurística admissível na prática (evidência para o item 2b) |
 | 3 | soma dos custos das ações do plano == custo de `caminho()` | igual |
@@ -175,6 +184,6 @@ Critério de aceite global: **nenhum agente em `DEAD`** (estouro de tempo ou té
 1. **Nomes e propositoras** de cada técnica (T1, T2, T3, T4, exploração).
 2. **Coordenação dos exploradores:** só prioridade de direção (proposta) ou também células reivindicadas compartilhadas, se a sobreposição ficar alta.
 3. **Corte por tempo:** pular a vítima que não cabe e tentar as seguintes (proposta, salva mais vítimas) ou parar na primeira que não cabe (mantém a prioridade estrita).
-4. **K do K-Means em tempo de execução:** fixo em 7 (T3) ou recalculado por silhueta a cada rodada (mais código, mais tempo).
-5. **Arquivos `cluster_*.txt` da entrega:** o enunciado pede "ordenados"; entregar as sequências da config relaxada, de ambas as configs em subpastas, ou as do sequenciamento sobre as 410 reais.
+4. ~~**K do K-Means em tempo de execução**~~ **Decidido:** fixo em 7 (T3), `min(7, n)` com poucas vítimas.
+5. ~~**Arquivos `cluster_*.txt` da entrega**~~ **Decidido:** as duas configs em subpastas, `saida/<config>/cluster_<agente>.txt` (um `seq` por linha, na ordem de socorro; mesmo id do `map.csv` e do plot do professor).
 6. **Estados nas tabelas:** reais (proposta) ou previstos pelo classificador.

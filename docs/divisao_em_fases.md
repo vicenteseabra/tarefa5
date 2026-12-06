@@ -21,10 +21,10 @@ que roda e é testável sozinho, e o único acoplamento entre as fases são dois
 | Fase | Nome | Responsável | Tamanho (código) | Risco principal |
 |---|---|---|---|---|
 | 1 | Exploração | `Vicente` | médio | cobertura baixa / sobreposição alta entre exploradores |
-| 2 | Planejamento | `[nome B]` | pequeno (reuso das T1–T4) | tempo de execução do AG; poucas vítimas na config restrita |
-| 3 | Socorro e resultados | `[nome C]` | grande (A* + execução + experimentos) | retorno à base no limite do tempo (agente "morre" se estourar) |
+| 2 | Planejamento | `Thiago Moreira Gomes de Lima (RA 2413108)` | pequeno (reuso das T1–T4) | tempo de execução do AG; poucas vítimas na config restrita |
+| 3 | Socorro e resultados | `[preencher nome e RA]` | grande (A* + execução + experimentos) | retorno à base no limite do tempo (agente "morre" se estourar) |
 
-> Preencher os nomes. A pessoa que **propôs** cada técnica (exigência do item 1 do relatório) é listada na seção 5.
+> Equipe: Thiago Moreira Gomes de Lima (RA 2413108) · [preencher nome e RA] · [preencher nome e RA]. A pessoa que **propôs** cada técnica (exigência do item 1 do relatório) é listada na seção 5.
 
 ## 2. Escopo de cada fase
 
@@ -124,7 +124,7 @@ Depois cada um trabalha na sua fase com a fixture; a Fase 3 pode usar as sequên
 | 3 | Tabela acumulada, sobreposição, Vs/Ve, linearidade | Fase 1 (exploração) + Fase 3 (socorro) |
 | 4 e 5 (opcionais) | Ética e delegação a modelos de linguagem | **os três, sem uso de LLM** (exigência do enunciado) |
 
-Propositoras (preencher): T1 `[ ]` · T2 `[ ]` · T3 `[ ]` · T4 `[ ]` · exploração `[ ]`.
+Propositoras: T1 `Thiago Moreira Gomes de Lima (RA 2413108); [preencher nome e RA]` · T2 `Thiago Moreira Gomes de Lima (RA 2413108); [preencher nome e RA]` · T3 `Thiago Moreira Gomes de Lima (RA 2413108); [preencher nome e RA]` · T4 `Thiago Moreira Gomes de Lima (RA 2413108); [preencher nome e RA]` · exploração `[preencher nome e RA]`.
 
 ## 6. Entrega (Moodle)
 
