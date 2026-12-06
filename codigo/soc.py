@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Socorrista. Aqui está só o que a Fase 1 precisa: o mestre (SOC_1) recebe os mapas e as vítimas dos 5 exploradores
-(`merge_maps`) e, quando o último chega, aciona o planejamento e distribui o plano.
-`do_rescue` e `deliberate` são provisórios (plano vazio: o socorrista fica na base e termina) e serão
+"""Socorrista. O mestre (SOC_1) recebe os mapas e as vítimas dos 5 exploradores (`merge_maps`) e, quando o último
+chega, roda o planejamento da Fase 2 (`planejar`) e entrega a cada socorrista a sua sequência (contrato C2).
+`do_rescue` e `deliberate` são provisórios (o socorrista fica na base e termina) e serão
 substituídos pela Fase 3 (A*, corte por tempo, retorno à base)."""
 import comum   # coloca VictSim3 no sys.path
 from comum import N_EXPLORADORES, N_SOCORRISTAS
 from vs.abstract_agent import AbstAgent
 from vs.constants import VS
 from mapa import Map
+from planejamento import planejar
 
 
 class Rescuer(AbstAgent):
@@ -16,6 +17,7 @@ class Rescuer(AbstAgent):
         self.map = Map()            # só o SOC_1 (mestre) recebe os mapas
         self.victims = {}           # seq -> ((x, y), sinais), fundido de todos os exploradores (contrato C1)
         self.plan = []              # ações (dx, dy, tem_vitima)
+        self.plano = None           # só no mestre: {1..5: [seq, ...]} (contrato C2), após o último merge_maps
         self.explorers_remaining = {f"EXP_{i + 1}" for i in range(N_EXPLORADORES)}
         self.rescuers = []
         self.set_state(VS.IDLE)     # vira ACTIVE quando o plano chega
@@ -35,10 +37,10 @@ class Rescuer(AbstAgent):
             return
 
         print(f"{self.NAME}: exploração concluída, {len(self.map.map_data)} células, {len(self.victims)} vítimas distintas")
-        # TODO Fase 2: plano = planejar(self.victims)   (contrato C2: {1..5: [seq, ...]})
-        plano = {k: [] for k in range(1, N_SOCORRISTAS + 1)}
+        self.plano = planejar(self.victims)      # contrato C2: {1..5: [seq, ...]}
+        print(f"{self.NAME}: plano pronto, vítimas por socorrista {[len(s) for s in self.plano.values()]}")
         for k in range(N_SOCORRISTAS):
-            self.rescuers[k].do_rescue(self.map, self.victims, plano[k + 1])
+            self.rescuers[k].do_rescue(self.map, self.victims, self.plano[k + 1])
 
     def do_rescue(self, map, victims, sequencia):
         """TODO Fase 3: montar o plano de ações com A*, cortar o que não cabe no tempo e voltar à base."""

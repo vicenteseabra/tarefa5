@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Roda só a exploração (5 exploradores DFS + 5 socorristas provisórios) e imprime as métricas da Fase 1.
+"""Roda a exploração (Fase 1) e o planejamento (Fase 2), imprime as métricas da exploração e grava as sequências
+de socorro em saida/<config>/cluster_<agente>.txt. Os socorristas ainda são provisórios (Fase 3).
 Uso:  python rodar_exploracao.py [relaxada|restrita] [--janela]
 Sem --janela, o pygame roda sem tela (SDL dummy) e o input final do simulador é respondido sozinho."""
 import os
@@ -13,11 +14,12 @@ if not GUI:
     os.environ["SDL_AUDIODRIVER"] = "dummy"
 
 import comum
-from comum import CFG, CONFIGS, ENV_DIR, N_EXPLORADORES, N_SOCORRISTAS, NOMES_TRI, VICTSIM
+from comum import CFG, CONFIGS, ENV_DIR, N_EXPLORADORES, N_SOCORRISTAS, NOMES_TRI, SAIDA, VICTSIM
 from vs.environment import Env
 from exp import Explorer
 from soc import Rescuer
 from metricas_exp import metricas_exploracao
+from planejamento import gravar_sequencias
 
 CORES = [(205, 51, 51), (0, 191, 255), (50, 205, 50), (255, 165, 0), (186, 85, 211)]
 
@@ -44,12 +46,12 @@ def rodar(config):
     if not GUI:
         sys.stdin = io.StringIO("\n")      # o env.run() pede um Enter ao terminar
     env.run()
-    return env
+    return env, soc[0]
 
 
 if __name__ == "__main__":
     config = next((a for a in sys.argv[1:] if a in CONFIGS), "relaxada")
-    env = rodar(config)
+    env, mestre = rodar(config)
     m = metricas_exploracao(env)
     print(f"\n===== FASE 1 — config {config} (TLIM exploração = {CONFIGS[config][0]}) =====")
     for nome in sorted(m["estados"]):
@@ -58,3 +60,6 @@ if __name__ == "__main__":
     print(f"sobreposição (ΣVi/V − 1) = {m['sobreposicao']:.3f}")
     for t, (ach, tot) in m["por_tri"].items():
         print(f"  {NOMES_TRI[t]}: {ach}/{tot}")
+    pasta = os.path.join(SAIDA, config)
+    gravar_sequencias(mestre.plano, pasta)
+    print(f"sequências de socorro (Fase 2): {[len(s) for s in mestre.plano.values()]} vítimas -> {pasta}")
