@@ -1,0 +1,4 @@
+[submodule "VictSim3"]
+	path = VictSim3
+	url = https://github.com/tacla/VictSim3.git
+	ignore = untracked
