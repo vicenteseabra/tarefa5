@@ -6,7 +6,7 @@ Divisão em fases/pessoas: [divisao_em_fases.md](divisao_em_fases.md).
 
 ## 0. Estado
 
-- **Fase 1 (exploração):** pronta (`exp.py`, `metricas_exp.py`, `rodar_exploracao.py`).
+- **Fase 1 (exploração):** pronta (`exp.py`, `metricas_exp.py`). O ponto de entrada `rodar_exploracao.py` virou `main.py` no passo 4 da Fase 3.
 - **Fase 2 (planejamento):** pronta (`planejamento.py`, `fixtures.py`, `testar_planejamento.py`; texto dos itens 1b–1e em
   [relatorio_fase2.md](relatorio_fase2.md)). O mestre já chama `planejar` em `merge_maps` e entrega a sequência de cada
   socorrista em `do_rescue(mapa, vitimas, sequencia)`.

@@ -8,12 +8,10 @@ Sem argumento roda as duas. Roda exploração + planejamento + socorro sem janel
   (4) salvas ⊆ encontradas; socorristas 3, 4 e 5 só salvaram maiores de 12 anos (idade real do simulador).
 Falha com AssertionError se algo não vale."""
 import sys
-from rodar_exploracao import rodar      # primeiro: configura o pygame sem janela antes de importá-lo
+from main import NOMES_ESTADO, rodar   # primeiro: configura o pygame sem janela antes de importá-lo
 from comum import AGENTES_RESTRITOS, CONFIGS, IDADE_CRIANCA
-from vs.constants import VS
 
 TOL = 1e-9
-NOMES_ESTADO = {VS.ENDED: "ENDED", VS.ACTIVE: "ACTIVE", VS.IDLE: "IDLE", VS.DEAD: "DEAD"}
 
 
 def conferir(env, mestre, config):
