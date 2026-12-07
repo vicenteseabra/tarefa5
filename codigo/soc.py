@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Socorrista. O mestre (SOC_1) recebe os mapas e as vítimas dos 5 exploradores (`merge_maps`) e, quando o último
 chega, roda o planejamento da Fase 2 (`planejar`) e entrega a cada socorrista a sua sequência (contrato C2).
-`do_rescue` e `deliberate` são provisórios (o socorrista fica na base e termina) e serão
-substituídos pela Fase 3 (A*, corte por tempo, retorno à base)."""
+Fase 3: em `do_rescue` cada socorrista monta o próprio plano de ações (`montar_plano`: A* entre base e vítimas, corte
+por tempo e retorno à base) e em `deliberate` executa uma ação por ciclo, deixando o kit (`first_aid`) nas vítimas."""
 from typing import NamedTuple
 import comum   # coloca VictSim3 no sys.path
 from comum import N_EXPLORADORES, N_SOCORRISTAS
@@ -10,6 +10,7 @@ from vs.abstract_agent import AbstAgent
 from vs.constants import VS
 from mapa import Map
 from planejamento import planejar
+from astar import AEstrela
 
 BASE = (0, 0)           # coordenadas relativas à base
 FOLGA = 1e-6            # margem de ponto flutuante no orçamento (as dificuldades do mapa têm erro ~1e-13)
@@ -58,8 +59,10 @@ class Rescuer(AbstAgent):
         super().__init__(env, config_file)
         self.map = Map()            # só o SOC_1 (mestre) recebe os mapas
         self.victims = {}           # seq -> ((x, y), sinais), fundido de todos os exploradores (contrato C1)
-        self.plan = []              # ações (dx, dy, tem_vitima)
+        self.plan = []              # ações (dx, dy, tem_vitima) ainda por executar
         self.plano = None           # só no mestre: {1..5: [seq, ...]} (contrato C2), após o último merge_maps
+        self.sequencia = []         # a sequência recebida do mestre (C2)
+        self.plano_socorro = None   # PlanoSocorro montado em do_rescue (socorridas, puladas, custos): usado nos resultados
         self.explorers_remaining = {f"EXP_{i + 1}" for i in range(N_EXPLORADORES)}
         self.rescuers = []
         self.set_state(VS.IDLE)     # vira ACTIVE quando o plano chega
@@ -85,15 +88,24 @@ class Rescuer(AbstAgent):
             self.rescuers[k].do_rescue(self.map, self.victims, self.plano[k + 1])
 
     def do_rescue(self, map, victims, sequencia):
-        """TODO Fase 3: montar o plano de ações com A*, cortar o que não cabe no tempo e voltar à base."""
+        """Recebe do mestre o mapa fundido, as vítimas (C1) e a sua sequência ordenada (C2) e planeja o socorro com o
+        tempo que lhe resta. O planejamento não consome tempo do simulador (só as ações consomem)."""
+        astar = AEstrela(map, self.COST_LINE, self.COST_DIAG)
+        self.sequencia = list(sequencia)
+        self.plano_socorro = montar_plano(astar, victims, self.sequencia, self.get_rtime(), self.COST_FIRST_AID)
+        self.plan = list(self.plano_socorro.acoes)
+        p = self.plano_socorro
+        print(f"{self.NAME}: socorre {len(p.socorridas)} de {len(self.sequencia)} vítimas, {len(self.plan)} ações, "
+              f"custo A* {p.custo_trajeto:.2f}, tempo {p.tempo_total:.2f} de {self.get_rtime():.2f}")
         self.set_state(VS.ACTIVE)
-        self.plan = []
 
     def deliberate(self) -> bool:
+        """Uma ação do plano por ciclo. Plano vazio: o socorrista está na base e termina (ENDED)."""
         if not self.plan:
             return False
         dx, dy, tem_vitima = self.plan.pop(0)
-        self.walk(dx, dy)
-        if tem_vitima:
-            self.first_aid()
+        if self.walk(dx, dy) != VS.EXECUTED:          # não deveria ocorrer: o plano só passa por células do mapa
+            print(f"{self.NAME}: falha ao andar ({dx}, {dy}), rtime {self.get_rtime():.2f}")
+        elif tem_vitima and self.first_aid() is not True:
+            print(f"{self.NAME}: falha ao deixar o kit, rtime {self.get_rtime():.2f}")
         return True
