@@ -170,3 +170,63 @@ O socorro tem, portanto, um comportamento de limiar: acima de certo tempo, todas
 vítimas prioritárias distantes ocupam uma fração cada vez maior do orçamento. O resultado também mostra a troca
 embutida na estratégia: priorizar as vítimas mais graves custa vítimas salvas quando o tempo é escasso (na
 restrita, 12 das 16 vítimas salvas são VM ou PR).
+
+## O que foi feito na Fase 3
+
+- `codigo/astar.py`: classe `AEstrela`, o A\* do item 2 sobre `mapa.map_data`, com cache dos caminhos já calculados.
+- `codigo/soc.py`: `montar_plano(astar, vitimas, sequencia, tlim, custo_kit)` monta o plano com o corte por tempo e o
+  retorno do item 1f e devolve um `PlanoSocorro` (ações, socorridas, puladas, custo do trajeto, tempo total).
+  `do_rescue` monta o plano ao receber a sequência do mestre, e `deliberate` executa uma ação por ciclo (`walk` e,
+  na posição da vítima, `first_aid`).
+- `codigo/main.py`: novo ponto de entrada. Era o `rodar_exploracao.py`, renomeado num commit separado para o
+  `git log --follow` continuar chegando às Fases 1 e 2. Roda as duas configs sem janela (`--janela` para ver o
+  simulador) e grava `saida/<config>/cluster_*.txt`, `saida/<config>/resultados.json` e as tabelas.
+- `codigo/gerar_cfg.py`: escreve `cfg/<config>/` (exp_i e soc_i com o TLIM da config); a saída é igual aos arquivos
+  versionados.
+- `codigo/resultados.py`: Tabela 1 de cada config, tabela acumulada e comparação relaxada × restrita, em
+  `saida/tabelas.md`, `saida/<config>/tabela1.csv` e `saida/tabela_acumulada.csv`.
+- Mudanças no código das outras fases: `fixtures.custos_cfg()` (Fase 2) lê os custos do `soc_1.txt` para os testes;
+  a fórmula da sobreposição saiu de `metricas_exploracao` para `metricas_exp.sobreposicao()` (Fase 1), que a tabela
+  acumulada também usa. O resultado da Fase 1 não mudou.
+- Decisões (detalhes na seção 7 de [plano_fase3.md](plano_fase3.md)): o socorro segue a sequência da Fase 2 (D0); a
+  vítima que não cabe é pulada (D1); média e desvio de *sobr* são das vítimas salvas (D2), com desvio populacional
+  (D3); o custo do trajeto é só a caminhada, e o tempo com os kits fica numa coluna à parte (D4); `main.py` substitui
+  `rodar_exploracao.py` (D5); as tabelas usam os estados reais (D6).
+- Pendências: o trio decidir se mantém a D0 (ver item 3a); nomes e RAs; item 1a (Fase 1); itens 4 e 5, que o trio
+  escreve sem uso de modelos de linguagem.
+
+## Números para conferência
+
+Como conferir, a partir de `codigo/` (com o Python do venv da T4):
+
+| Comando | O que verifica | Tempo |
+|---|---|---|
+| `python testar_astar.py` | A\* com o mesmo custo de um Dijkstra em 400 buscas; *h* consistente em todas as arestas e admissível em todas as células; casos limite | ~6 s |
+| `python testar_socorro.py` | 40 planos (sequências da T4 × 8 TLIMs, de 0 a 2000) no mapa completo: o plano volta à base, cabe no TLIM, deixa cada kit na posição da vítima, respeita a ordem, e toda vítima pulada de fato não cabia | ~30 s |
+| `python testar_integracao.py [config]` | simulação completa: os 10 agentes terminam na base, nenhuma vítima é salva duas vezes, salvas = planejadas, tempo descontado = planejado, socorristas 3 a 5 só salvam maiores de 12 anos | ~6 min a relaxada, ~1 min a restrita |
+| `python main.py [config]` | regenera `saida/`; duas rodadas seguidas deram arquivos idênticos | igual ao anterior |
+
+Quase todo o tempo da simulação é o AG da Fase 2. Montar um plano de socorro leva menos de 1 s (40 planos em 21 s no
+mapa completo), e esse tempo não consome o TLIM: o simulador só desconta as ações.
+
+Com o mapa completo e as sequências da T4 (fixture, sem simulador), `testar_socorro.py` imprime:
+
+| Socorrista | Vítimas na sequência | TLIM 2000: socorridas, tempo total | TLIM 200: socorridas, tempo total |
+|---|---|---|---|
+| 1 | 137 | 137, 928,4 | 20, 198,8 |
+| 2 | 136 | 136, 899,2 | 8, 199,8 |
+| 3 | 61 | 61, 422,6 | 39, 199,6 |
+| 4 | 36 | 36, 301,0 | 22, 194,1 |
+| 5 | 40 | 40, 279,2 | 24, 199,2 |
+
+Na simulação (rodada final, `saida/<config>/resultados.json`):
+
+| Config | Na sequência (1..5) | Salvas | Puladas | Tempo consumido (TLIM) |
+|---|---|---|---|---|
+| Relaxada | 131, 131, 26, 62, 42 | 131, 131, 26, 62, 42 | 0, 0, 0, 0, 0 | 933,03; 784,41; 229,60; 406,64; 296,38 (2000) |
+| Restrita | 15, 12, 5, 4, 5 | 4, 1, 4, 4, 3 | 11, 11, 1, 0, 2 | 199,52; 143,17; 181,43; 101,28; 131,53 (200) |
+
+Nos 10 socorristas, a maior diferença entre o tempo descontado pelo simulador e o planejado foi 8 × 10⁻¹³. Os
+5 exploradores também terminam na base nas duas configs, com cerca de 10 de tempo sobrando.
+
+No mapa completo há 5070 células livres, 5069 delas alcançáveis da base; cada busca do A\* leva cerca de 10 ms.
