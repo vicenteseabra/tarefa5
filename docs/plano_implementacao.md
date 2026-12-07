@@ -10,8 +10,9 @@ Divisão em fases/pessoas: [divisao_em_fases.md](divisao_em_fases.md).
 - **Fase 2 (planejamento):** pronta (`planejamento.py`, `fixtures.py`, `testar_planejamento.py`; texto dos itens 1b–1e em
   [relatorio_fase2.md](relatorio_fase2.md)). O mestre já chama `planejar` em `merge_maps` e entrega a sequência de cada
   socorrista em `do_rescue(mapa, vitimas, sequencia)`.
-- **Fase 3 (socorro e resultados):** a fazer. Ponto de entrada: `Rescuer.do_rescue` e `Rescuer.deliberate` em `soc.py`;
-  fixture `fixtures.mapa_completo()` para testar o A\* sem simulador.
+- **Fase 3 (socorro e resultados):** pronta (`astar.py`, `soc.py`, `main.py`, `gerar_cfg.py`, `resultados.py`; testes
+  `testar_astar.py`, `testar_socorro.py`, `testar_integracao.py`; texto dos itens 1f, 2 e 3 em
+  [relatorio_fase3.md](relatorio_fase3.md)). Passos, verificações e decisões em [plano_fase3.md](plano_fase3.md).
 
 ## 1. Visão geral
 
@@ -183,7 +184,7 @@ Critério de aceite global: **nenhum agente em `DEAD`** (estouro de tempo ou té
 
 1. **Nomes e propositoras** de cada técnica (T1, T2, T3, T4, exploração).
 2. **Coordenação dos exploradores:** só prioridade de direção (proposta) ou também células reivindicadas compartilhadas, se a sobreposição ficar alta.
-3. **Corte por tempo:** pular a vítima que não cabe e tentar as seguintes (proposta, salva mais vítimas) ou parar na primeira que não cabe (mantém a prioridade estrita).
+3. ~~**Corte por tempo**~~ **Decidido:** pular a vítima que não cabe e tentar as seguintes (D1 em [plano_fase3.md](plano_fase3.md); nos dados atuais dá o mesmo que parar).
 4. ~~**K do K-Means em tempo de execução**~~ **Decidido:** fixo em 7 (T3), `min(7, n)` com poucas vítimas.
 5. ~~**Arquivos `cluster_*.txt` da entrega**~~ **Decidido:** as duas configs em subpastas, `saida/<config>/cluster_<agente>.txt` (um `seq` por linha, na ordem de socorro; mesmo id do `map.csv` e do plot do professor).
-6. **Estados nas tabelas:** reais (proposta) ou previstos pelo classificador.
+6. ~~**Estados nas tabelas**~~ **Decidido:** reais do simulador (D6 em [plano_fase3.md](plano_fase3.md)).
