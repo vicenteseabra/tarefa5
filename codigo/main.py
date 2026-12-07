@@ -6,7 +6,8 @@
 Uso:  python main.py [relaxada|restrita] [--janela]      (sem config: roda as duas, uma depois da outra)
 Sem --janela, o pygame roda sem tela (SDL dummy) e o input final do simulador é respondido sozinho.
 Grava em saida/<config>/: cluster_<agente>.txt (sequências de socorro, arquivos da entrega) e resultados.json (o que
-aconteceu na simulação, segundo o próprio simulador; é a entrada das tabelas)."""
+aconteceu na simulação, segundo o próprio simulador). Ao final, resultados.py monta as tabelas em saida/tabelas.md
+(com uma config só, a outra entra com o resultados.json que já estiver em saida/)."""
 import io
 import json
 import os
@@ -27,6 +28,7 @@ from soc import Rescuer
 from gerar_cfg import escrever_cfg
 from metricas_exp import metricas_exploracao
 from planejamento import gravar_sequencias
+from resultados import gerar as gerar_tabelas
 
 NOMES_ESTADO = {VS.ENDED: "ENDED", VS.ACTIVE: "ACTIVE", VS.IDLE: "IDLE", VS.DEAD: "DEAD"}
 
@@ -88,3 +90,5 @@ if __name__ == "__main__":
             json.dump(dados, f, ensure_ascii=False, indent=1)
         imprimir_resumo(env, dados)
         print(f"sequências (cluster_*.txt) e resultados.json -> {pasta}")
+    gerar_tabelas()
+    print(f"tabelas (Tabela 1 e acumulada) -> {os.path.join(SAIDA, 'tabelas.md')}")
