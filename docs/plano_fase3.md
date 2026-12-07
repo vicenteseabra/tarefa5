@@ -134,3 +134,10 @@ Dijkstra sobre o mapa do mestre (mesmo custo que o A\* vai achar), orçamento `i
 | D4 | "Custo do trajeto A\*": só caminhada ou também os kits | só caminhada (soma dos custos A\*); tempo total consumido numa coluna à parte | **aceita** |
 | D5 | `main.py` substitui `rodar_exploracao.py` (com `git mv`) | sim, um único ponto de entrada; avisar o grupo | **aceita**; avisar o grupo no passo 4 |
 | D6 | Estados reais nas tabelas (decisão 6 do plano geral) | reais (já assumido no texto da Fase 2) | **aceita** |
+
+## 8. Registro dos passos
+
+| Passo | Estado | Verificação | Conferência com o enunciado e as outras fases |
+|---|---|---|---|
+| 0 | feito | Fases 1 e 2 reproduzem a `main` (seção 5) | n/a |
+| 1 | feito | `python testar_astar.py` (~5 s): 400 buscas (200 pares × 2 sentidos) com o custo de um Dijkstra independente; ações seguidas chegam ao destino somando o custo; `h` consistente em todas as arestas e admissível em todas as células para 6 destinos; casos limite. Mapa completo: 5070 células livres, 1 isolada (fora dos sorteios; o mapa explorado não tem isoladas). A\*: ~7 ms por busca | §2.6 (o caminho é feito pelo A\*, usado no passo 2 para base → vítima, vítima → vítima e vítima → base); 2a e 2b (`g`, `h`, admissibilidade e consistência no docstring de `astar.py`, base do texto do relatório). C1: lê `map_data[(x, y)][0]` (dificuldade), coordenadas relativas à base; custos vêm do cfg do agente |
