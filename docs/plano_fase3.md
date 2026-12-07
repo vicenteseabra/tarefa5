@@ -1,0 +1,136 @@
+# Fase 3: socorro e resultados (plano de execução)
+
+Branch: `fase3-socorro` (a partir da `main` com as Fases 1 e 2). Documentos irmãos: [plano_implementacao.md](plano_implementacao.md)
+(seção 5: o desenho do A\* e do corte) e [divisao_em_fases.md](divisao_em_fases.md) (escopo e contratos).
+
+Regra de trabalho: um passo de cada vez, na ordem abaixo. Cada passo só termina quando (1) a verificação dele passa e
+(2) foi conferido com o trecho do enunciado indicado na coluna "Enunciado".
+
+## 1. O que o enunciado exige da Fase 3
+
+| Ref. | Exigência (texto do enunciado, resumido) | Onde fica no código |
+|---|---|---|
+| §1 Socorro | ir até cada vítima, deixar o kit e, **antes do fim do tempo limite, voltar à base** | `soc.py` |
+| §2.2 | socorristas 1 e 2 salvam todas as idades; 3, 4 e 5 só maiores de 12 anos | garantido pela Fase 2 (C2); a Fase 3 **confere** em `resultados.py` |
+| §2.6 | sair da base, salvar as vítimas dos seus agrupamentos **na ordem da estratégia**, voltar à base no TLIM; **o caminho entre as vítimas DEVE ser feito pelo A\***; vítima socorrida = `first_aid()` na posição dela | `astar.py`, `soc.py` |
+| §2.7 | rodar com relaxada (4000/2000) e restrita (400/200) | `gerar_cfg.py`, `main.py` |
+| §3.1 item 1f | como foi feita a trajetória, a **interrupção** quando é hora de voltar e o **retorno** | `docs/relatorio_fase3.md` |
+| §3.1 item 2a, 2b | `g(n)`; `h(n)` com justificativa de admissibilidade e consistência | `astar.py` + relatório |
+| §3.1 item 2c | Tabela 1 por config: Seq., Agente, VD/AM/VM/PR salvas, Total, Custo do trajeto A\*, `sobr` média e desvio; última linha μ ± σ de Total e Custo | `resultados.py` |
+| §3.1 item 3 | tabela acumulada: encontradas por estado, Ve, %Ve, sobreposição, salvas por estado, Vs, %Vs, Vs/Ve; **3a: a diferença relaxada × restrita foi linear?** | `resultados.py` + relatório |
+| §3.1 itens 4 e 5 | opcionais, **sem uso de modelos de linguagem** | fora da Fase 3; não são redigidos com IA |
+| §3.2 | código sem o VictimSim; `cluster_*.txt` ordenados; PDF | `cluster_*.txt` já são gravados pela Fase 2; `main.py` mantém isso |
+
+Leituras do enunciado que valem para as tabelas:
+- **Desvio padrão de `sobr`** = desvio dos valores de `sobr` das vítimas, não o erro padrão da média. O exemplo da Tabela 1 prova:
+  média 0,5275 e desvio 0,36 com 15 vítimas; como erro padrão, o desvio dos valores seria 0,36·√15 ≈ 1,39, impossível para `sobr` ∈ [0, 1].
+- **Estados e `sobr` nas tabelas são os reais** do simulador (`env.tri`, `env.sobr`). O texto da Fase 2 (item 1c) já assume isso:
+  o planejamento usa os valores previstos, os reais só medem o resultado.
+- **Sequência k = socorrista k** (5 sequências por config). Os `cluster_k.txt` guardam a sequência **planejada**; o que o corte
+  deixou de fora aparece na Tabela 1, não nesses arquivos.
+
+## 2. Contratos que a Fase 3 consome (conferidos no código da `main`)
+
+- **C1** (Fase 1, `merge_maps`): `mapa.map_data[(x, y)] = (dificuldade, seq|NO_VICTIM, ações)`, coordenadas relativas à base.
+  Só tem células visitadas (livres, dificuldade conhecida); a base `(0, 0)` tem dificuldade 1 (conferido no `env`).
+  `vitimas[seq] = ((x, y), sinais)`.
+- **C2** (Fase 2, `planejar`): `{1..5: [seq]}`; o mestre chama `rescuers[k].do_rescue(mapa, vitimas, plano[k+1])` (`soc.py:42-43`).
+- Toda vítima do C2 está numa célula do mapa (o explorador pisou nela para ler os sinais), e todas as células do mapa
+  são alcançáveis a partir da base pelo próprio mapa (cada explorador anda em árvore a partir da base). O A\* sempre acha caminho.
+
+## 3. Fatos medidos que o desenho precisa respeitar
+
+| Fato | Valor | Consequência |
+|---|---|---|
+| Custo do passo no simulador | `(1,0 reto \| 1,5 diagonal) × dificuldade da célula de DESTINO` (`physical_agent._walk`) | ida e volta têm custos diferentes: a volta é um A\* próprio `(vítima → base)`, nunca a ida invertida |
+| Menor dificuldade no mapa explorado | 0,5 (relaxada e restrita) | `h` é escalada por `d_min` lido do mapa; com 1 a heurística superestima e o A\* deixa de ser ótimo |
+| Erro das dificuldades no mapa (deduzidas pelo explorador via `rtime`) | ≤ 2,2·10⁻¹³ | folga de 1e-6 no orçamento basta |
+| Diagonal no simulador | só testa a célula de destino (não as quinas) | o A\* também não testa quinas |
+| Relaxada (TLIM 2000) | maior trajeto estimado 933 (socorrista 1) | o corte não deve atuar: Vs/Ve ≈ 1 |
+| Restrita (TLIM 200) | 16 de 41 salvas seguindo a ordem da Fase 2 (seção 6) | o corte atua em 4 dos 5 socorristas; decisão D0 |
+| Tempo de CPU do planejamento | ~80 s na relaxada (Fase 2) | não consome TLIM (o simulador só desconta ações) |
+
+## 4. Passos
+
+| # | Passo | Arquivos | Verificação (critério para avançar) | Enunciado |
+|---|---|---|---|---|
+| 0 | Preparação | branch, submódulo `VictSim3` em `803a01e`, venv | Fases 1 e 2 reproduzem os números da `main` (seção 5) | n/a |
+| 1 | A\* | `astar.py`, `testar_astar.py` | (a) mesmo custo que um Dijkstra independente em 200 pares aleatórios do `mapa_completo()`, nos dois sentidos; (b) consistência conferida aresta por aresta, `h(n) ≤ c(n,n') + h(n')`, para alguns destinos; (c) soma do custo das ações devolvidas == custo devolvido | §2.6; 2a; 2b |
+| 2 | Plano de socorro com corte e retorno | `soc.py` (`montar_plano`, função pura) + teste em `testar_astar.py` ou `testar_socorro.py` | com `mapa_completo()` + `vitimas_reais()` + sequências da T4: TLIM 2000 sem corte; TLIM 200 com corte; sempre: custo total ≤ TLIM − folga, o plano termina na base (Σdx = Σdy = 0), vítimas marcadas == socorridas, **ordem da sequência preservada** | §1; §2.6; 1f |
+| 3 | Execução no simulador | `soc.py` (`do_rescue`, `deliberate`) | restrita e depois relaxada: 5 socorristas `ENDED`, nenhum `DEAD`; `env.saved` de cada um == socorridas planejadas; tempo consumido medido (`TLIM − rtime`) == custo planejado + nº de kits × `COST_FIRST_AID` | §1; §2.6 |
+| 4 | Configs e ponto de entrada | `gerar_cfg.py` (sai de `rodar_exploracao.escrever_cfg`), `main.py` (sai de `rodar_exploracao.py`) | `python main.py relaxada\|restrita` roda tudo sem janela, grava `cluster_*.txt` (como hoje) e `saida/<config>/resultados.json`; cfgs gerados idênticos aos versionados | §2.7; §3.2 |
+| 5 | Tabelas | `resultados.py` (reusa `metricas_exp.py`) | Tabela 1 por config e tabela acumulada em `saida/` (markdown + csv); salvas ⊆ encontradas; restritos sem criança (idade real de `env.signals`); nº por estado bate com o `print_acum_results` do simulador | 2c; 3 |
+| 6 | Rodada final | `saida/` | as 2 configs completas; números conferidos com os passos 3 e 5 | §2.7; 3a |
+| 7 | Relatório da Fase 3 | `docs/relatorio_fase3.md`; atualizar seção 0 e decisões do `plano_implementacao.md` | itens 1f, 2a, 2b, 2c, 3 e 3a redigidos com os números do passo 6; 4 e 5 ficam para o trio, sem IA | §3.1 |
+| 8 | PR para a `main` | n/a | revisão do grupo | n/a |
+
+### 4.1 Detalhes do passo 1 (A\*)
+
+- `AEstrela(mapa, custo_linha, custo_diag)`: guarda `d_min = min(dificuldade no mapa)` e um cache por par `(origem, destino)`.
+- Vizinhos: as 8 direções **na ordem de `AbstAgent.AC_INCR`**, só células presentes no mapa.
+- `g`: soma de `custo_base(dx, dy) × dificuldade(destino do passo)`, com `custo_base` vindo do cfg do agente (não fixar 1,0/1,5 no código).
+- `h(n) = d_min · [custo_linha·(Δx + Δy) + (custo_diag − 2·custo_linha)·min(Δx, Δy)]` (octil escalada).
+  - admissível: todo passo custa pelo menos `d_min × custo_base`, e a octil é o menor custo base entre dois pontos no grid de 8 vizinhos
+    (vale porque `custo_linha ≤ custo_diag ≤ 2·custo_linha`);
+  - consistente: a octil obedece à desigualdade triangular com passos de custo base, `octil(n) ≤ custo_base(n→n') + octil(n')`;
+    multiplicando por `d_min` e usando `d_min·custo_base ≤ c(n, n')`, sai `h(n) ≤ c(n, n') + h(n')`.
+- Saída: `(lista de (dx, dy), custo)`; mesma origem e destino → `([], 0)`.
+
+### 4.2 Detalhes do passo 2 (corte e retorno, decidido no planejamento)
+
+Os custos são determinísticos e o mapa é exato, então o corte é calculado antes de andar (`montar_plano`):
+
+```
+pos = base ; gasto = 0 ; acoes = [] ; socorridas = []
+para seq na sequência (na ordem da Fase 2):
+    ida,  c_ida  = A*(pos, vítima)
+    _,    c_volta = A*(vítima, base)
+    se gasto + c_ida + COST_FIRST_AID + c_volta <= TLIM − folga:
+        acoes += ida (último passo marcado com tem_vitima) ; gasto += c_ida + COST_FIRST_AID ; pos = vítima
+    senão: [decisão D1: pular a vítima ou parar aqui]
+acoes += A*(pos, base)
+```
+
+Invariante que garante o retorno: depois de cada vítima aceita, o orçamento restante cobre `A*(pos, base)`; ao recusar uma vítima,
+`pos` não muda e o invariante continua valendo. `deliberate` fica como no esqueleto: uma ação por chamada, `first_aid()` quando marcada,
+`return False` com o plano vazio (o agente está na base → `ENDED`).
+
+## 5. Estado de partida (passo 0, conferido em 2026-12-06)
+
+- `main` em `51f957d` (merge do PR #1 da Fase 2); simulador no submódulo `803a01e`.
+- Python: venv da T04 (3.14, sklearn 1.9.1, pygame-ce 2.5.8). Os `.joblib` foram treinados com sklearn 1.8.0.
+- Fase 1: relaxada 392/410 (sobreposição 0,538), restrita 41/410 (0,220); exploradores `ENDED`.
+- Fase 2: `testar_planejamento.py` passa (casos 0/1/2/3/8 vítimas; 410 sem repetição e restritos sem criança; sequências
+  **idênticas** às da T4). Rodando as duas configs, os `cluster_*.txt` regravados saem idênticos byte a byte aos versionados
+  (relaxada 131/131/26/62/42, restrita 15/12/5/4/5). O sklearn 1.9.1 avisa da versão dos `.joblib`, mas as previsões não mudaram.
+
+## 6. Estimativa do corte (sequências da Fase 2, custo exato sobre o mapa explorado)
+
+Dijkstra sobre o mapa do mestre (mesmo custo que o A\* vai achar), orçamento `ida + kit + volta ≤ TLIM`.
+
+| Config | Socorrista | Na sequência | Custo sem corte | Salvas seguindo a ordem (pular = parar) | Salvas em ordem gulosa por custo A\* (mesmas vítimas) |
+|---|---|---|---|---|---|
+| restrita (200) | 1 | 15 | 420,0 | 4 | 9 |
+| | 2 | 12 | 296,9 | 1 | 11 |
+| | 3 | 5 | 251,2 | 4 | 4 |
+| | 4 | 4 | 101,3 | 4 | 4 |
+| | 5 | 5 | 386,9 | 3 | 3 |
+| | **total** | **41** | | **16** | **31** |
+| relaxada (2000) | 1..5 | 131/131/26/62/42 | 933,0 / 784,4 / 229,6 / 406,6 / 296,4 | todas (392) | todas |
+
+- Na restrita, **36 das 41** vítimas cabem numa ida e volta direta da base; a geometria não é o gargalo.
+- A perda vem da **ordem**: o AG da T4 mede distância euclidiana e põe as crianças dos grupos graves primeiro (fase 1). Exemplo:
+  a 1ª vítima do socorrista 2 custa 142,2 de ida e volta (71 % do orçamento) e depois nenhuma outra cabe.
+- "Pular" e "parar" dão o mesmo resultado nos dados atuais: depois da primeira recusa, nenhuma vítima seguinte cabe.
+
+## 7. Decisões a fechar
+
+| # | Decisão | Proposta | Estado |
+|---|---|---|---|
+| D0 | Ordem do socorro quando o tempo não dá para todos (restrita): **seguir a sequência da Fase 2** (16 salvas, fiel à §2.6 "de acordo com a estratégia definida anteriormente") ou **melhorar a ordem** (até 31). Se for melhorar, o lugar certo é a Fase 2 (AG com custo A\* real e/ou ciente do TLIM), não a Fase 3 | seguir a sequência agora; levar ao trio a troca prioridade × quantidade (bom material para o item 3a) | **aceita** pelo responsável da Fase 3 (seguir a sequência); falta levar ao trio |
+| D1 | Vítima que não cabe no tempo: **pular** e tentar as seguintes, ou **parar** | pular (nos dados atuais dá o mesmo que parar; em geral salva mais e não muda a ordem) | **aceita** |
+| D2 | `sobr` média/desvio da Tabela 1: das vítimas **salvas** da sequência ou de todas as planejadas | salvas (é o que as colunas VD..PR e Total contam) | **aceita** |
+| D3 | Desvio padrão populacional (`ddof=0`) ou amostral (`ddof=1`) | populacional (definido com 1 vítima; declarar no relatório) | **aceita** |
+| D4 | "Custo do trajeto A\*": só caminhada ou também os kits | só caminhada (soma dos custos A\*); tempo total consumido numa coluna à parte | **aceita** |
+| D5 | `main.py` substitui `rodar_exploracao.py` (com `git mv`) | sim, um único ponto de entrada; avisar o grupo | **aceita**; avisar o grupo no passo 4 |
+| D6 | Estados reais nas tabelas (decisão 6 do plano geral) | reais (já assumido no texto da Fase 2) | **aceita** |
