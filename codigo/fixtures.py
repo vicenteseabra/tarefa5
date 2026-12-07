@@ -3,11 +3,12 @@
 
   vitimas_reais() -> contrato C1 com as 410 vítimas (para testar a Fase 2 sem a Fase 1)
   mapa_completo() -> Map com todas as células livres e suas dificuldades (para testar a Fase 3 sem a Fase 1)
+  custos_cfg()    -> COST_LINE, COST_DIAG, COST_READ, COST_FIRST_AID do cfg que os agentes leem
 
 Usa o próprio `Env` do simulador para ler os arquivos (mesmo parser, sem duplicar regras); o construtor só lê
 arquivos, não abre janela. Coordenadas relativas à base, como nos exploradores."""
 import comum   # coloca VictSim3 no sys.path
-from comum import ENV_DIR, VICT_DATA
+from comum import CFG, ENV_DIR, VICT_DATA
 import os
 from vs.constants import VS
 from vs.environment import Env
@@ -26,6 +27,11 @@ def vitimas_reais(env=None):
     env = env or ambiente()
     bx, by = env.dic["BASE"]
     return {seq: ((x - bx, y - by), env.signals[seq][:-2]) for seq, (x, y) in enumerate(env.victims)}
+
+
+def custos_cfg(arquivo=os.path.join(CFG, "relaxada", "soc_1.txt")):
+    """{COST_LINE, COST_DIAG, COST_READ, COST_FIRST_AID: valor} do mesmo arquivo de configuração que o agente lê."""
+    return {chave: float(valor) for chave, valor in (l.split() for l in open(arquivo) if l.startswith("COST_"))}
 
 
 def _vizinhanca(env, x, y):

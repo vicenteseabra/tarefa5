@@ -6,21 +6,14 @@
   (d) casos limite: origem == destino; célula fora do mapa.
 Falha com AssertionError se algo não vale."""
 import heapq
-import os
 import random
 import time
-from comum import CFG, SEED
-from fixtures import mapa_completo
+from comum import SEED
+from fixtures import custos_cfg, mapa_completo
 from astar import AEstrela, DIRECOES
 
 TOL = 1e-9
 BASE = (0, 0)
-
-
-def custos_cfg(arquivo=os.path.join(CFG, "relaxada", "soc_1.txt")):
-    """COST_LINE e COST_DIAG do mesmo arquivo de configuração que o socorrista lê."""
-    valores = dict(l.split() for l in open(arquivo) if l.startswith("COST_"))
-    return float(valores["COST_LINE"]), float(valores["COST_DIAG"])
 
 
 def dijkstra(celulas, fonte, custo_linha, custo_diag, reverso=False):
@@ -56,7 +49,8 @@ def seguir(astar, origem, acoes):
 
 if __name__ == "__main__":
     mapa = mapa_completo()
-    linha, diag = custos_cfg()
+    custos = custos_cfg()
+    linha, diag = custos["COST_LINE"], custos["COST_DIAG"]
     astar = AEstrela(mapa, linha, diag)
     celulas = astar.celulas
     print(f"mapa completo: {len(celulas)} células livres, d_min = {astar.d_min}, custos linha/diag = {linha}/{diag}")
