@@ -4,11 +4,11 @@ Rascunho das seções do relatório que cabem à Fase 2 (ver [divisao_em_fases.m
 Código: `codigo/planejamento.py` (`planejar(vitimas) -> {1..5: [seq, ...]}`), chamado pelo socorrista mestre ao
 receber o mapa do último explorador. Verificação: `python testar_planejamento.py`.
 
-Equipe: Thiago Moreira Gomes de Lima (RA 2413108) · [preencher nome e RA] · [preencher nome e RA]
+Equipe: Vicente do Nascimento Seabra (RA [preencher]) · Thiago Moreira Gomes de Lima (RA 2413108) · Pedro Augusto Scalcon (RA [preencher])
 
 Propositoras dos itens 1b a 1e: Thiago Moreira Gomes de Lima (RA 2413108); os outros dois membros acrescentam os seus nomes onde couber.
 
-## 1b. Tarefa 1 — Classificação (propositora: Thiago Moreira Gomes de Lima (RA 2413108); [preencher nome e RA])
+## 1b. Tarefa 1 — Classificação (propositora: Thiago Moreira Gomes de Lima (RA 2413108))
 
 **Técnica:** árvore de decisão CART (`DecisionTreeClassifier`, critério entropia, profundidade máxima 8,
 mínimo de 5 amostras por folha; 85 folhas), escolhida por validação cruzada estratificada (3 folds, F1 macro)
@@ -21,7 +21,7 @@ sinais vitais lidos pelo explorador (idade, fc, fr, pas, spo2, temp, pr, sg, fx,
 prioridade usa a `sobr` prevista pelo regressor (item 1c), que é contínua e ordena melhor as vítimas dentro de
 uma mesma classe.
 
-## 1c. Tarefa 2 — Regressão (propositora: Thiago Moreira Gomes de Lima (RA 2413108); [preencher nome e RA])
+## 1c. Tarefa 2 — Regressão (propositora: Thiago Moreira Gomes de Lima (RA 2413108))
 
 **Técnica:** árvore de regressão CART (`DecisionTreeRegressor`, erro quadrático, profundidade máxima 10,
 mínimo de 20 amostras por folha; 272 folhas), escolhida por validação cruzada (3 folds). MSE de validação
@@ -36,7 +36,7 @@ entradas do classificador. A `sobr` prevista é usada em três pontos:
 O planejamento só usa valores **previstos**: os valores reais de `tri` e `sobr` só aparecem nas tabelas de
 resultados, para medir o socorro.
 
-## 1d. Tarefa 3 — Agrupamento (propositora: Thiago Moreira Gomes de Lima (RA 2413108); [preencher nome e RA])
+## 1d. Tarefa 3 — Agrupamento (propositora: Thiago Moreira Gomes de Lima (RA 2413108))
 
 **Técnica:** K-Means com K = 7, sobre `(x_rel, y_rel, sobr)` padronizados (`StandardScaler`, média 0 e
 desvio 1) e `n_init = 10` com semente fixa. Na T3, K = 7 foi o cotovelo e a maior silhueta da varredura
@@ -55,7 +55,7 @@ curtos para quem os atende) com gravidade parecida (a prioridade de um grupo val
 4. As crianças dos grupos graves recebem a **fase 1**: os socorristas 1 e 2 as atendem antes de suas demais
    vítimas, para a criança grave não ser preterida por ter sido separada do seu grupo.
 
-## 1e. Tarefa 4 — Sequenciamento (propositora: Thiago Moreira Gomes de Lima (RA 2413108); [preencher nome e RA])
+## 1e. Tarefa 4 — Sequenciamento (propositora: Thiago Moreira Gomes de Lima (RA 2413108))
 
 **Técnica:** algoritmo genético, um por socorrista, que ordena as vítimas atribuídas a ele.
 - **Indivíduo:** permutação das vítimas; rota base → v₁ → … → vₙ → base.

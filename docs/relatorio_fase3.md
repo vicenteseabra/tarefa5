@@ -6,9 +6,9 @@ Código: `codigo/astar.py` (A\*), `codigo/soc.py` (`montar_plano`, `do_rescue`, 
 `testar_socorro.py` e `testar_integracao.py`. Os números são os da rodada final (passo 6 de [plano_fase3.md](plano_fase3.md));
 as tabelas abaixo são cópias de `saida/tabelas.md`, gerado por `resultados.py`.
 
-Equipe: Thiago Moreira Gomes de Lima (RA 2413108) · [preencher nome e RA] · [preencher nome e RA]
+Equipe: Vicente do Nascimento Seabra (RA [preencher]) · Thiago Moreira Gomes de Lima (RA 2413108) · Pedro Augusto Scalcon (RA [preencher])
 
-## 1f. Tarefa final — Realização do socorro (propositora: [preencher nome e RA])
+## 1f. Tarefa final — Realização do socorro (propositora: Pedro Augusto Scalcon)
 
 **Trajetória.** Quando o último explorador volta, o socorrista mestre (SOC_1) faz o planejamento (itens 1b a 1e) e
 entrega a cada socorrista o mapa fundido, as vítimas encontradas e a sua sequência de socorro. Cada socorrista então

@@ -1,0 +1,416 @@
+{
+ "exploracao": {
+  "relaxada": {
+   "linhas": [
+    {
+     "agente": 1,
+     "VD": 30,
+     "AM": 31,
+     "VM": 37,
+     "PR": 38,
+     "total": 136,
+     "tempo_sobrando": 10.064999999999145,
+     "estado": "ENDED"
+    },
+    {
+     "agente": 2,
+     "VD": 26,
+     "AM": 21,
+     "VM": 30,
+     "PR": 23,
+     "total": 100,
+     "tempo_sobrando": 9.730000000000928,
+     "estado": "ENDED"
+    },
+    {
+     "agente": 3,
+     "VD": 39,
+     "AM": 34,
+     "VM": 38,
+     "PR": 23,
+     "total": 134,
+     "tempo_sobrando": 10.675000000001091,
+     "estado": "ENDED"
+    },
+    {
+     "agente": 4,
+     "VD": 40,
+     "AM": 45,
+     "VM": 30,
+     "PR": 26,
+     "total": 141,
+     "tempo_sobrando": 10.445000000000164,
+     "estado": "ENDED"
+    },
+    {
+     "agente": 5,
+     "VD": 16,
+     "AM": 28,
+     "VM": 25,
+     "PR": 23,
+     "total": 92,
+     "tempo_sobrando": 10.389999999999873,
+     "estado": "ENDED"
+    }
+   ],
+   "acumulado": {
+    "VD": 95,
+    "AM": 103,
+    "VM": 103,
+    "PR": 91,
+    "total": 392
+   },
+   "soma_vi": 603,
+   "V": 392,
+   "sobreposicao": 0.5382653061224489
+  },
+  "restrita": {
+   "linhas": [
+    {
+     "agente": 1,
+     "VD": 1,
+     "AM": 3,
+     "VM": 4,
+     "PR": 2,
+     "total": 10,
+     "tempo_sobrando": 9.664999999999964,
+     "estado": "ENDED"
+    },
+    {
+     "agente": 2,
+     "VD": 5,
+     "AM": 0,
+     "VM": 2,
+     "PR": 1,
+     "total": 8,
+     "tempo_sobrando": 9.86000000000007,
+     "estado": "ENDED"
+    },
+    {
+     "agente": 3,
+     "VD": 4,
+     "AM": 3,
+     "VM": 3,
+     "PR": 1,
+     "total": 11,
+     "tempo_sobrando": 8.775000000000034,
+     "estado": "ENDED"
+    },
+    {
+     "agente": 4,
+     "VD": 5,
+     "AM": 5,
+     "VM": 1,
+     "PR": 1,
+     "total": 12,
+     "tempo_sobrando": 9.430000000000007,
+     "estado": "ENDED"
+    },
+    {
+     "agente": 5,
+     "VD": 2,
+     "AM": 2,
+     "VM": 2,
+     "PR": 3,
+     "total": 9,
+     "tempo_sobrando": 10.700000000000045,
+     "estado": "ENDED"
+    }
+   ],
+   "acumulado": {
+    "VD": 12,
+    "AM": 10,
+    "VM": 12,
+    "PR": 7,
+    "total": 41
+   },
+   "soma_vi": 50,
+   "V": 41,
+   "sobreposicao": 0.2195121951219512
+  }
+ },
+ "socorro": {
+  "relaxada": {
+   "linhas": [
+    {
+     "Seq.": 1,
+     "Agente": 1,
+     "VD": 54,
+     "AM": 52,
+     "VM": 22,
+     "PR": 3,
+     "Total": 131,
+     "Custo trajeto A*": 802.0300000000003,
+     "sobr média": 0.8017557251908397,
+     "sobr desvio": 0.17169332199700496,
+     "Na sequência": 131,
+     "Tempo consumido": 933.0299999999995
+    },
+    {
+     "Seq.": 2,
+     "Agente": 2,
+     "VD": 41,
+     "AM": 51,
+     "VM": 29,
+     "PR": 10,
+     "Total": 131,
+     "Custo trajeto A*": 653.4049999999997,
+     "sobr média": 0.7354198473282443,
+     "sobr desvio": 0.21233798329095127,
+     "Na sequência": 131,
+     "Tempo consumido": 784.4050000000002
+    },
+    {
+     "Seq.": 3,
+     "Agente": 3,
+     "VD": 0,
+     "AM": 0,
+     "VM": 9,
+     "PR": 17,
+     "Total": 26,
+     "Custo trajeto A*": 203.60000000000022,
+     "sobr média": 0.28807692307692306,
+     "sobr desvio": 0.11087134716103063,
+     "Na sequência": 26,
+     "Tempo consumido": 229.60000000000014
+    },
+    {
+     "Seq.": 4,
+     "Agente": 4,
+     "VD": 0,
+     "AM": 0,
+     "VM": 20,
+     "PR": 42,
+     "Total": 62,
+     "Custo trajeto A*": 344.64500000000044,
+     "sobr média": 0.297741935483871,
+     "sobr desvio": 0.113612518546362,
+     "Na sequência": 62,
+     "Tempo consumido": 406.645
+    },
+    {
+     "Seq.": 5,
+     "Agente": 5,
+     "VD": 0,
+     "AM": 0,
+     "VM": 23,
+     "PR": 19,
+     "Total": 42,
+     "Custo trajeto A*": 254.37499999999972,
+     "sobr média": 0.3795238095238095,
+     "sobr desvio": 0.15809810668653967,
+     "Na sequência": 42,
+     "Tempo consumido": 296.375
+    }
+   ],
+   "media": {
+    "Total": 78.4,
+    "Custo": 451.61100000000005
+   },
+   "desvio": {
+    "Total": 44.43692158554641,
+    "Custo": 234.67744457872385
+   },
+   "puladas": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "sobra": {
+    "1": 1066.9700000000005,
+    "2": 1215.5949999999998,
+    "3": 1770.3999999999999,
+    "4": 1593.355,
+    "5": 1703.625
+   },
+   "estados": [
+    "ENDED"
+   ]
+  },
+  "restrita": {
+   "linhas": [
+    {
+     "Seq.": 1,
+     "Agente": 1,
+     "VD": 1,
+     "AM": 3,
+     "VM": 0,
+     "PR": 0,
+     "Total": 4,
+     "Custo trajeto A*": 195.52499999999998,
+     "sobr média": 0.79,
+     "sobr desvio": 0.11683321445547924,
+     "Na sequência": 15,
+     "Tempo consumido": 199.52499999999998
+    },
+    {
+     "Seq.": 2,
+     "Agente": 2,
+     "VD": 0,
+     "AM": 0,
+     "VM": 1,
+     "PR": 0,
+     "Total": 1,
+     "Custo trajeto A*": 142.17499999999995,
+     "sobr média": 0.45,
+     "sobr desvio": 0.0,
+     "Na sequência": 12,
+     "Tempo consumido": 143.17499999999998
+    },
+    {
+     "Seq.": 3,
+     "Agente": 3,
+     "VD": 0,
+     "AM": 0,
+     "VM": 0,
+     "PR": 4,
+     "Total": 4,
+     "Custo trajeto A*": 177.42999999999998,
+     "sobr média": 0.225,
+     "sobr desvio": 0.033541019662496854,
+     "Na sequência": 5,
+     "Tempo consumido": 181.43
+    },
+    {
+     "Seq.": 4,
+     "Agente": 4,
+     "VD": 0,
+     "AM": 0,
+     "VM": 2,
+     "PR": 2,
+     "Total": 4,
+     "Custo trajeto A*": 97.27499999999998,
+     "sobr média": 0.3,
+     "sobr desvio": 0.13583077707206126,
+     "Na sequência": 4,
+     "Tempo consumido": 101.275
+    },
+    {
+     "Seq.": 5,
+     "Agente": 5,
+     "VD": 0,
+     "AM": 0,
+     "VM": 3,
+     "PR": 0,
+     "Total": 3,
+     "Custo trajeto A*": 128.52499999999998,
+     "sobr média": 0.6733333333333333,
+     "sobr desvio": 0.06944222218666554,
+     "Na sequência": 5,
+     "Tempo consumido": 131.525
+    }
+   ],
+   "media": {
+    "Total": 3.2,
+    "Custo": 148.18599999999998
+   },
+   "desvio": {
+    "Total": 1.16619037896906,
+    "Custo": 34.959431974790434
+   },
+   "puladas": {
+    "1": 11,
+    "2": 11,
+    "3": 1,
+    "4": 0,
+    "5": 2
+   },
+   "sobra": {
+    "1": 0.47500000000002274,
+    "2": 56.82500000000002,
+    "3": 18.569999999999993,
+    "4": 98.725,
+    "5": 68.475
+   },
+   "estados": [
+    "ENDED"
+   ]
+  }
+ },
+ "acumulada": {
+  "relaxada": {
+   "Config.": "Relaxada",
+   "Ve VD": 95,
+   "Ve AM": 103,
+   "Ve VM": 103,
+   "Ve PR": 91,
+   "Total Ve": 392,
+   "% Ve": 95.60975609756098,
+   "Sobreposição": 0.5382653061224489,
+   "Vs VD": 95,
+   "Vs AM": 103,
+   "Vs VM": 103,
+   "Vs PR": 91,
+   "Total Vs": 392,
+   "% Vs": 95.60975609756098,
+   "Vs/Ve": 1.0
+  },
+  "restrita": {
+   "Config.": "Restrita",
+   "Ve VD": 12,
+   "Ve AM": 10,
+   "Ve VM": 12,
+   "Ve PR": 7,
+   "Total Ve": 41,
+   "% Ve": 10.0,
+   "Sobreposição": 0.2195121951219512,
+   "Vs VD": 1,
+   "Vs AM": 3,
+   "Vs VM": 6,
+   "Vs PR": 6,
+   "Total Vs": 16,
+   "% Vs": 3.902439024390244,
+   "Vs/Ve": 0.3902439024390244
+  }
+ },
+ "celulas": {
+  "relaxada": 4787,
+  "restrita": 640
+ },
+ "comparacao": [
+  {
+   "Grandeza": "TLIM exploração",
+   "Relaxada": 4000,
+   "Restrita": 400,
+   "Relaxada / Restrita": 10.0
+  },
+  {
+   "Grandeza": "TLIM socorro",
+   "Relaxada": 2000,
+   "Restrita": 200,
+   "Relaxada / Restrita": 10.0
+  },
+  {
+   "Grandeza": "Células no mapa explorado",
+   "Relaxada": 4787,
+   "Restrita": 640,
+   "Relaxada / Restrita": 7.4796875
+  },
+  {
+   "Grandeza": "Ve (encontradas)",
+   "Relaxada": 392,
+   "Restrita": 41,
+   "Relaxada / Restrita": 9.560975609756097
+  },
+  {
+   "Grandeza": "Vs (salvas)",
+   "Relaxada": 392,
+   "Restrita": 16,
+   "Relaxada / Restrita": 24.5
+  },
+  {
+   "Grandeza": "Vs/Ve",
+   "Relaxada": 1.0,
+   "Restrita": 0.3902439024390244,
+   "Relaxada / Restrita": 2.5625
+  },
+  {
+   "Grandeza": "Custo A* somado dos 5 socorristas",
+   "Relaxada": 2258.0550000000003,
+   "Restrita": 740.9299999999998,
+   "Relaxada / Restrita": 3.047595589326928
+  }
+ ]
+}
