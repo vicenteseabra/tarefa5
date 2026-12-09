@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarefa 5 — Guia de estudo para a apresentação</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --ink:#1d2430; --mut:#5b6575; --line:#dde2ea;
+  --acc:#1f5fa8; --acc2:#e8f0fb; --ok:#2e7d4f; --okbg:#e7f4ec; --warn:#a15c00; --warnbg:#fff3df; --bad:#b3261e; --badbg:#fdeceb;
+  --code:#f1f3f7; --exp:#2c7fb8; --plan:#c0561a; --soc:#2e7d4f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--acc)}
+.layout{display:flex;min-height:100vh}
+nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;width:270px;flex:0 0 270px;background:#fff;border-right:1px solid var(--line);padding:18px 14px}
+nav h2{font-size:14px;margin:0 0 10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+nav a{display:block;text-decoration:none;color:var(--ink);padding:5px 9px;border-radius:6px;font-size:14px;line-height:1.35}
+nav a:hover{background:var(--acc2)}
+nav a.sub{padding-left:22px;font-size:13px;color:var(--mut)}
+nav a.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{flex:1;min-width:0;padding:28px 40px 80px;max-width:1040px}
+header.hero{background:linear-gradient(135deg,#17406f,#1f5fa8);color:#fff;border-radius:14px;padding:28px 30px;margin-bottom:26px}
+header.hero h1{margin:0 0 6px;font-size:28px;line-height:1.25}
+header.hero p{margin:4px 0;opacity:.93}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:22px 0}
+section>h2{margin-top:0;font-size:23px;border-bottom:2px solid var(--acc2);padding-bottom:8px}
+h3{margin:26px 0 8px;font-size:18px}
+h4{margin:18px 0 6px;font-size:15.5px;color:var(--acc)}
+p{margin:.55em 0}
+ul,ol{margin:.4em 0 .8em 1.2em;padding-left:.8em}
+li{margin:.25em 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px Consolas,"Cascadia Mono",monospace}
+pre{background:#14202e;color:#e6edf5;padding:14px 16px;border-radius:9px;overflow:auto;font:13px/1.5 Consolas,"Cascadia Mono",monospace}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.k{color:#8fc7ff}.c{color:#8ba3b8}.s{color:#c7e29b}
+table{border-collapse:collapse;margin:12px 0;font-size:14.5px;width:100%}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:600;background:#f6f8fb}
+.cap{font-size:13.5px;color:var(--mut);margin:-4px 0 14px;font-style:italic}
+.box{border-left:4px solid var(--acc);background:var(--acc2);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.box.ok{border-color:var(--ok);background:var(--okbg)}
+.box.warn{border-color:var(--warn);background:var(--warnbg)}
+.box.bad{border-color:var(--bad);background:var(--badbg)}
+.box b.t{display:block;margin-bottom:2px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat .v{font-size:26px;font-weight:700;color:var(--acc);line-height:1.15}
+.stat .l{font-size:13px;color:var(--mut)}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12.5px;font-weight:600;color:#fff;vertical-align:1px}
+.p1{background:var(--exp)}.p2{background:var(--plan)}.p3{background:var(--soc)}
+details{border:1px solid var(--line);border-radius:9px;margin:8px 0;background:#fff}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none}
+details>summary::before{content:"▸";display:inline-block;width:1.1em;color:var(--acc)}
+details[open]>summary::before{content:"▾"}
+details>div{padding:2px 16px 12px}
+figure{margin:14px 0;text-align:center}
+figure img{max-width:100%;border:1px solid var(--line);border-radius:8px}
+figcaption{font-size:13.5px;color:var(--mut);font-style:italic;margin-top:6px}
+.widget{border:1px dashed var(--acc);border-radius:10px;padding:12px 14px;background:#fbfdff;margin:14px 0}
+.widget h4{margin-top:0}
+.widget label{font-size:14px;margin-right:12px;display:inline-block;margin-bottom:6px}
+.widget input[type=number]{width:76px;padding:3px 6px;border:1px solid var(--line);border-radius:5px}
+.widget select{padding:3px 6px;border:1px solid var(--line);border-radius:5px}
+button{background:var(--acc);color:#fff;border:0;border-radius:7px;padding:6px 13px;font-size:14px;cursor:pointer;margin-right:6px}
+button.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+button:hover{filter:brightness(1.1)}
+.res{font-weight:600;margin-top:6px}
+canvas{border:1px solid var(--line);border-radius:6px;background:#fff;max-width:100%}
+.flow{width:100%;height:auto}
+.tag{font-size:12.5px;color:var(--mut)}
+.mut{color:var(--mut)}
+kbd{background:#eef2f7;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12.5px}
+footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
+@media (max-width:900px){
+  .layout{display:block} nav{position:static;height:auto;width:auto;border-right:0;border-bottom:1px solid var(--line)} main{padding:16px}
+}
+@media print{
+  nav{display:none} main{max-width:none;padding:0} section{break-inside:avoid-page;border:0;padding:8px 0} details{break-inside:avoid}
+  details>div{display:block} pre{white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav id="toc">
+  <h2>Índice</h2>
+  <a href="#visao">1. Visão geral</a>
+  <a href="#problema">2. O problema (enunciado)</a>
+  <a href="#simulador">3. O simulador: as regras do jogo</a>
+  <a href="#arquitetura">4. Arquitetura do sistema</a>
+  <a href="#fase1">5. Fase 1: Exploração</a>
+  <a class="sub" href="#f1-dfs">DFS online</a>
+  <a class="sub" href="#f1-volta">Garantia de retorno</a>
+  <a class="sub" href="#f1-coord">Coordenação e fusão</a>
+  <a class="sub" href="#f1-res">Resultados e sobreposição</a>
+  <a href="#fase2">6. Fase 2: Planejamento</a>
+  <a class="sub" href="#f2-cart">CART (T1 e T2)</a>
+  <a class="sub" href="#f2-km">K-Means (T3)</a>
+  <a class="sub" href="#f2-atr">Atribuição</a>
+  <a class="sub" href="#f2-ag">Algoritmo genético (T4)</a>
+  <a href="#fase3">7. Fase 3: Socorro com A*</a>
+  <a class="sub" href="#f3-g">g(n) e h(n)</a>
+  <a class="sub" href="#f3-prova">Admissível e consistente</a>
+  <a class="sub" href="#f3-plano">Corte e retorno</a>
+  <a href="#resultados">8. Resultados</a>
+  <a href="#linear">9. Foi linear? (item 3a)</a>
+  <a href="#historia">10. Como foi desenvolvido</a>
+  <a href="#testes">11. Verificação e testes</a>
+  <a href="#limites">12. Limitações e melhorias</a>
+  <a href="#etica">13. Itens 4 e 5 (opcionais)</a>
+  <a href="#roteiro">14. Roteiro da apresentação</a>
+  <a href="#qa">15. Perguntas prováveis</a>
+  <a href="#glossario">16. Glossário</a>
+  <a href="#rodar">17. Como rodar e onde está cada coisa</a>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>Projeto final — Sistema multiagente de socorro de vítimas</h1>
+  <p>Guia de estudo para a apresentação · UTFPR Curitiba · Sistemas Inteligentes · Prof. Tacla · Tarefa 5</p>
+  <p>Equipe: Vicente Seabra · Thiago Moreira Gomes de Lima · Pedro Scalcon · Cenário 75×75 com 410 vítimas, base em (30, 40)</p>
+</header>
+
+<!-- ======================================================= 1 -->
+<section id="visao">
+<h2>1. Visão geral em um minuto</h2>
+<p>O sistema tem <b>10 agentes</b> no simulador <b>VictimSim3</b>: 5 <b>exploradores</b> e 5 <b>socorristas</b>. Primeiro os exploradores
+vasculham o mapa (sem conhecê-lo), depois um socorrista “mestre” junta o que eles descobriram, <b>planeja</b> quem salva quem e em que ordem,
+e por fim os 5 socorristas vão buscar as vítimas, caminhando com <b>A*</b>, deixam o kit de primeiros socorros e <b>voltam à base antes de o tempo acabar</b>.</p>
+
+<div class="grid g3">
+  <div class="box"><b class="t"><span class="pill p1">Fase 1</span> Exploração</b>
+    DFS online. Cada explorador anda em profundidade, desempilha nos becos e reserva tempo exato para voltar. Entrega o mapa e as vítimas lidas.</div>
+  <div class="box"><b class="t"><span class="pill p2">Fase 2</span> Planejamento</b>
+    CART prevê gravidade (<code>tri</code>) e sobrevivência (<code>sobr</code>); K-Means agrupa; regras atribuem grupos a socorristas; um AG ordena cada lista.</div>
+  <div class="box"><b class="t"><span class="pill p3">Fase 3</span> Socorro</b>
+    A* entre base e vítimas, corte por tempo (só vai se ainda der para voltar) e retorno à base. Depois, tabelas de resultado.</div>
+</div>
+
+<h3>Os números que você precisa saber de cabeça</h3>
+<div class="grid g4">
+  <div class="stat"><div class="v">392 / 410</div><div class="l">vítimas encontradas, relaxada (95,6 %)</div></div>
+  <div class="stat"><div class="v">392</div><div class="l">vítimas salvas, relaxada (Vs/Ve = 1,00)</div></div>
+  <div class="stat"><div class="v">41 / 410</div><div class="l">encontradas, restrita (10,0 %)</div></div>
+  <div class="stat"><div class="v">16</div><div class="l">salvas, restrita (3,9 %; Vs/Ve = 0,39)</div></div>
+  <div class="stat"><div class="v">0,538</div><div class="l">sobreposição, relaxada</div></div>
+  <div class="stat"><div class="v">0,220</div><div class="l">sobreposição, restrita</div></div>
+  <div class="stat"><div class="v">4787 / 640</div><div class="l">células do mapa fundido (relaxada / restrita)</div></div>
+  <div class="stat"><div class="v">20 / 20</div><div class="l">agentes terminaram na base (nenhum DEAD)</div></div>
+</div>
+
+<div class="box ok"><b class="t">A frase-resumo do item 3a (“foi linear?”)</b>
+Não. O tempo caiu 10 vezes. A <b>exploração</b> caiu quase linearmente (392 → 41, fator 9,6), mas o <b>socorro</b> caiu 24,5 vezes (392 → 16), porque na restrita
+o tempo vira o gargalo: custo fixo de ida e volta + vítimas prioritárias distantes no começo da sequência. Veja a <a href="#linear">seção 9</a>.</div>
+</section>
+
+<!-- ======================================================= 2 -->
+<section id="problema">
+<h2>2. O problema (o que o enunciado pede)</h2>
+<ul>
+  <li><b>Cenário:</b> <code>75x75_410v</code>, 410 vítimas, base em (30, 40), dificuldade das células em ]0, 3].</li>
+  <li><b>5 exploradores</b> com estratégia baseada em <b>online DFS</b>: contar vítimas encontradas por estado (VD, AM, VM, PR), por explorador e no acumulado; calcular a <b>sobreposição</b>.</li>
+  <li><b>5 socorristas:</b> os 1 e 2 salvam qualquer idade; os 3, 4 e 5 só salvam <b>maiores de 12 anos</b>.</li>
+  <li>Aproveitar as <b>tarefas anteriores</b> (T1 classificação, T2 regressão, T3 agrupamento, T4 sequenciamento) e escolher uma estratégia de atribuição de grupos a socorristas.</li>
+  <li><b>Socorro:</b> sair da base, salvar as vítimas dos seus grupos na ordem planejada, voltar à base dentro do tempo. O caminho <b>deve</b> ser feito por <b>A*</b>.
+      Uma vítima só conta como socorrida quando o kit é deixado na posição dela (<code>first_aid()</code>).</li>
+  <li><b>Duas configurações</b> (tempo limite de exploração / de socorro, por agente):</li>
+</ul>
+<table style="max-width:480px"><tr><th>Config.</th><th class="n">Exploração</th><th class="n">Socorro</th></tr>
+<tr><td>1 — Relaxada</td><td class="n">4000</td><td class="n">2000</td></tr>
+<tr><td>2 — Restrita</td><td class="n">400</td><td class="n">200</td></tr></table>
+
+<h3>O que foi entregue</h3>
+<table>
+<tr><th>Item</th><th>Onde</th></tr>
+<tr><td>Códigos (sem o VictimSim)</td><td><code>entrega/codigo/</code> + cenário e <code>cfg/</code></td></tr>
+<tr><td>Arquivos <code>cluster_*.txt</code> ordenados</td><td><code>entrega/saida/relaxada/</code> e <code>entrega/saida/restrita/</code></td></tr>
+<tr><td>Relatório em PDF (e DOCX editável)</td><td><code>entrega/relatorio.pdf</code>, <code>entrega/relatorio.docx</code></td></tr>
+</table>
+<p>O relatório tem: 1 Síntese das técnicas (1a–1f, com a propositora de cada uma), 2 A* (g, h, resultados — Tabela 1), 3 Resultados acumulados (e 3a: foi linear?), e os itens 4 e 5 (opcionais, <b>sem uso de modelos de linguagem</b>).</p>
+</section>
+
+<!-- ======================================================= 3 -->
+<section id="simulador">
+<h2>3. O simulador: as regras do jogo</h2>
+<p>Quase todas as decisões do projeto vêm de poucas regras do VictimSim3. Vale conhecê-las bem, porque são a base das respostas “por quê?”.</p>
+
+<table>
+<tr><th>Regra</th><th>Consequência no nosso projeto</th></tr>
+<tr><td><b>Custo de um passo</b> = custo base (1,0 em linha reta, 1,5 na diagonal) × <b>dificuldade da célula de DESTINO</b>.</td>
+    <td>Ir de A para B e voltar de B para A <b>custam diferente</b> (cada um paga a dificuldade da célula em que chega). A volta precisa de busca própria no A*, e o explorador soma o custo exato de volta passo a passo.</td></tr>
+<tr><td><b>Ler sinais vitais</b> (<code>read_vital_signals</code>) custa 2,0. <b>Deixar o kit</b> (<code>first_aid</code>) custa 1,0. Olhar os 8 vizinhos (<code>check_walls_and_lim</code>) é <b>de graça</b>.</td>
+    <td>O DFS pode consultar os vizinhos à vontade; a leitura de vítima entra na margem de segurança (11,0) do explorador; o kit entra no orçamento do socorrista.</td></tr>
+<tr><td>Tempo acabou fora da base, ou agente fora da base ao fim → <b>DEAD</b>. Terminou na base → <b>ENDED</b>.</td>
+    <td>Por isso “voltar à base a tempo” é o requisito central das duas fases ativas. Nos 20 agentes (10 por config.) o resultado foi ENDED.</td></tr>
+<tr><td>A <b>dificuldade</b> não é informada: o explorador a descobre pela diferença de tempo (<code>rtime</code>) antes e depois do passo.</td>
+    <td>No mapa, <code>dificuldade = tempo gasto / custo base</code>. O erro numérico é ≤ 2,2·10⁻¹³ → basta uma folga de 10⁻⁶ no orçamento do socorrista.</td></tr>
+<tr><td>Diagonal: o simulador só testa a célula de <b>destino</b> (não as quinas).</td><td>O A* também só olha o destino do passo.</td></tr>
+<tr><td>Cada agente tem o <b>seu</b> <code>rtime</code> (tempo restante). O planejamento (CPU) <b>não consome</b> tempo simulado.</td>
+    <td>O AG pode levar ~80 s de relógio sem gastar nada do TLIM dos agentes.</td></tr>
+<tr><td>A vítima só é “lida” se o explorador pisar na célula dela.</td><td>Toda vítima do contrato C1 está numa célula do mapa → o A* sempre acha caminho até ela.</td></tr>
+<tr><td>Dificuldade mínima no cenário: <b>0,5</b> (há células “mais fáceis” que o normal).</td><td>A heurística do A* usa <code>d_min</code> lido do mapa, não 1. Com 1, ela superestimaria e o A* deixaria de ser ótimo.</td></tr>
+</table>
+
+<div class="widget" id="w-assim">
+  <h4>Experimente: o custo de ida é diferente do de volta</h4>
+  <label>dificuldade da célula A <input type="number" id="as-a" value="1" step="0.1" min="0.5" max="3"></label>
+  <label>dificuldade da célula B <input type="number" id="as-b" value="2" step="0.1" min="0.5" max="3"></label>
+  <label>passo <select id="as-t"><option value="1">reto (1,0)</option><option value="1.5">diagonal (1,5)</option></select></label>
+  <div class="res" id="as-out"></div>
+</div>
+</section>
+
+<!-- ======================================================= 4 -->
+<section id="arquitetura">
+<h2>4. Arquitetura do sistema</h2>
+<p>Pipeline de três fases, ligadas por dois <b>contratos de dados</b> simples. Foi isso que permitiu dividir o trabalho em trio sem um atrapalhar o outro.</p>
+
+<svg class="flow" viewBox="0 0 980 330" role="img" aria-label="Pipeline em três fases">
+  <defs><marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#5b6575"/></marker></defs>
+  <g font-family="Segoe UI,Arial" font-size="14">
+    <rect x="10" y="40" width="270" height="200" rx="12" fill="#e5f1f9" stroke="#2c7fb8" stroke-width="2"/>
+    <text x="145" y="66" text-anchor="middle" font-weight="700" fill="#1b5b86">FASE 1 · Exploração</text>
+    <text x="145" y="92" text-anchor="middle">5 exploradores (EXP_1..5)</text>
+    <text x="145" y="114" text-anchor="middle">DFS online + pilha</text>
+    <text x="145" y="136" text-anchor="middle">retorno garantido (margem 11,0)</text>
+    <text x="145" y="158" text-anchor="middle">direções iniciais ⌊8i/5⌋</text>
+    <text x="145" y="190" text-anchor="middle" fill="#5b6575">exp.py · mapa.py · metricas_exp.py</text>
+    <text x="145" y="214" text-anchor="middle" fill="#5b6575">entrega ao mestre: merge_maps</text>
+
+    <rect x="355" y="40" width="270" height="200" rx="12" fill="#fbeadf" stroke="#c0561a" stroke-width="2"/>
+    <text x="490" y="66" text-anchor="middle" font-weight="700" fill="#8e3d0f">FASE 2 · Planejamento</text>
+    <text x="490" y="92" text-anchor="middle">mestre SOC_1: planejar(vitimas)</text>
+    <text x="490" y="114" text-anchor="middle">CART → sobr, tri</text>
+    <text x="490" y="136" text-anchor="middle">K-Means (K=7) → atribuição</text>
+    <text x="490" y="158" text-anchor="middle">AG por socorrista → ordem</text>
+    <text x="490" y="190" text-anchor="middle" fill="#5b6575">planejamento.py · atribuicao.py · ag.py</text>
+    <text x="490" y="214" text-anchor="middle" fill="#5b6575">saída: cluster_1..5.txt</text>
+
+    <rect x="700" y="40" width="270" height="200" rx="12" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="2"/>
+    <text x="835" y="66" text-anchor="middle" font-weight="700" fill="#1d5c37">FASE 3 · Socorro</text>
+    <text x="835" y="92" text-anchor="middle">5 socorristas (SOC_1..5)</text>
+    <text x="835" y="114" text-anchor="middle">A* base → vítimas → base</text>
+    <text x="835" y="136" text-anchor="middle">corte por tempo (pula se não volta)</text>
+    <text x="835" y="158" text-anchor="middle">first_aid() na posição da vítima</text>
+    <text x="835" y="190" text-anchor="middle" fill="#5b6575">astar.py · soc.py · resultados.py</text>
+    <text x="835" y="214" text-anchor="middle" fill="#5b6575">saída: Tabela 1 e acumulada</text>
+
+    <line x1="282" y1="140" x2="352" y2="140" stroke="#5b6575" stroke-width="2.5" marker-end="url(#ar)"/>
+    <line x1="627" y1="140" x2="697" y2="140" stroke="#5b6575" stroke-width="2.5" marker-end="url(#ar)"/>
+    <text x="317" y="128" text-anchor="middle" font-weight="700" fill="#5b6575">C1</text>
+    <text x="662" y="128" text-anchor="middle" font-weight="700" fill="#5b6575">C2</text>
+    <text x="490" y="290" text-anchor="middle" fill="#1d2430">C1 = mapa fundido + vítimas lidas · C2 = {1..5: [seq, seq, ...]} (sequência de cada socorrista)</text>
+    <text x="490" y="312" text-anchor="middle" fill="#5b6575" font-size="12.5">main.py liga tudo: gera cfg, roda o simulador, grava saida/&lt;config&gt;/ e chama resultados.py</text>
+  </g>
+</svg>
+
+<h3>Os dois contratos</h3>
+<table>
+<tr><th>Contrato</th><th>Formato</th><th>Quem produz → quem consome</th></tr>
+<tr><td><b>C1</b></td><td><code>mapa.map_data[(x, y)] = (dificuldade, seq|NO_VICTIM, ações)</code> e <code>vitimas[seq] = ((x, y), sinais)</code>. Coordenadas <b>relativas à base</b> (base = (0, 0)). O mapa só tem células visitadas (livres, com dificuldade conhecida).</td>
+    <td>Exploradores → mestre (<code>merge_maps</code>) → Fase 2 e A*</td></tr>
+<tr><td><b>C2</b></td><td><code>{1..5: [seq, ...]}</code>. Toda vítima em <b>exatamente uma</b> lista; os agentes 3, 4 e 5 sem criança (idade ≤ 12).</td>
+    <td>Fase 2 (<code>planejar</code>) → <code>rescuers[k].do_rescue(...)</code></td></tr>
+</table>
+
+<h3>Quem é quem no código</h3>
+<table>
+<tr><th>Arquivo</th><th>Papel</th></tr>
+<tr><td><code>comum.py</code></td><td>Constantes e caminhos num lugar só (base, K=7, parâmetros do AG, λ, sementes, TLIMs das configs). Também coloca o VictSim3 no <code>sys.path</code>.</td></tr>
+<tr><td><code>exp.py</code> / <code>mapa.py</code></td><td>Classe <code>Explorer</code> (DFS online) e <code>Map</code> (cópia do esqueleto do professor).</td></tr>
+<tr><td><code>soc.py</code></td><td>Classe <code>Rescuer</code>: o mestre (SOC_1) funde mapas e chama o planejamento; todos montam o plano com A* (<code>montar_plano</code>) e o executam em <code>deliberate</code>.</td></tr>
+<tr><td><code>planejamento.py</code> · <code>atribuicao.py</code> · <code>ag.py</code></td><td>Função pura <code>planejar(vitimas)</code>: CART → K-Means → atribuição → AG. Não conhece o simulador.</td></tr>
+<tr><td><code>astar.py</code></td><td>Classe <code>AEstrela</code> (g, h octil escalada, cache).</td></tr>
+<tr><td><code>metricas_exp.py</code> · <code>resultados.py</code></td><td>Sobreposição e as tabelas (Tabela 1 por config, acumulada, comparação).</td></tr>
+<tr><td><code>main.py</code> · <code>gerar_cfg.py</code> · <code>fixtures.py</code></td><td>Ponto de entrada; gera os arquivos de configuração dos agentes; dados auxiliares dos testes.</td></tr>
+</table>
+
+<h3>Como os agentes se coordenam (sem conversar muito)</h3>
+<ul>
+  <li><b>Exploração:</b> sem comunicação. A coordenação é <i>implícita</i>: cada explorador começa por uma direção diferente.</li>
+  <li><b>Planejamento:</b> <b>centralizado</b> no mestre SOC_1. Os 5 exploradores chamam <code>merge_maps</code> ao terminar; quando o quinto chega, o mestre planeja e chama <code>do_rescue</code> nos 5 socorristas.</li>
+  <li><b>Socorro:</b> sem comunicação. Cada vítima pertence a um só socorrista, então não há disputa.</li>
+</ul>
+</section>
+
+<!-- ======================================================= 5 -->
+<section id="fase1">
+<h2>5. Fase 1 — Exploração <span class="pill p1">exp.py</span></h2>
+
+<h3 id="f1-dfs">5.1 DFS online: a ideia</h3>
+<p>“Online” significa que o agente <b>não conhece o ambiente</b>: ele descobre as células ao andar. Em cada célula o explorador:</p>
+<ol>
+  <li>consulta os 8 vizinhos com <code>check_walls_and_lim</code> (grátis);</li>
+  <li>anda para o <b>primeiro vizinho livre e ainda não visitado</b>, na <b>sua</b> ordem de prioridade de direções;</li>
+  <li>se pisou numa vítima: <code>read_vital_signals</code> (custa 2,0) e guarda a vítima;</li>
+  <li>registra a célula no seu <code>Map</code> com a dificuldade medida;</li>
+  <li>se não há vizinho novo (<b>beco</b>), <b>desempilha</b> e dá o passo inverso (<i>backtrack</i>).</li>
+</ol>
+<p>A pilha guarda <b>só o caminho da base até a posição atual</b>: cada elemento é <code>(dx, dy, custo_do_retorno_desse_passo)</code>. Por isso o próprio backtrack já é o caminho de volta (e a mesma operação <code>_recuar</code> serve às duas coisas).</p>
+
+<div class="widget" id="w-dfs">
+  <h4>Simulação didática do DFS online (grade pequena, dificuldade 1 em tudo)</h4>
+  <p class="tag">Preto = parede · azul claro = visitada · azul escuro = pilha (caminho até a base) · losango laranja = vítima · verde = vítima lida · ★ = explorador.
+     Margem de retorno aqui = 2·1,5·1 + 2,0 = 5,0 (no projeto real é 2·1,5·3 + 2,0 = 11,0, porque a dificuldade máxima é 3).</p>
+  <label>direção inicial <select id="d-ini"></select></label>
+  <label>tempo (TLIM) <input type="number" id="d-t" value="60" min="10" max="400"></label><br>
+  <button id="d-step">Passo</button><button id="d-auto" class="sec">Auto ▶</button><button id="d-reset" class="sec">Reiniciar</button>
+  <div style="margin:8px 0"><canvas id="d-cv" width="448" height="280"></canvas></div>
+  <div class="res" id="d-st"></div>
+</div>
+
+<h3 id="f1-volta">5.2 Como o retorno à base é garantido</h3>
+<p>Voltar de B para A custa o custo base do passo × a dificuldade de <b>A</b> (célula de destino da volta), que o explorador já conhece. Então:</p>
+<ul>
+  <li>ao <b>empilhar</b> o passo A→B, soma-se em <code>custo_volta</code> o custo exato de B→A;</li>
+  <li>ao <b>desempilhar</b>, subtrai-se;</li>
+  <li>o explorador só dá mais um passo para a frente se, <b>no pior caso</b>, ainda sobrar tempo para esse passo + a leitura de uma vítima + a volta desse passo. Esse pior caso é a <b>folga mínima</b>:</li>
+</ul>
+<pre><code><span class="c"># exp.py</span>
+self.folga_minima = 2 * self.COST_DIAG * DIF_MAX + self.COST_READ     <span class="c"># 2 · 1,5 · 3 + 2,0 = 11,0</span>
+
+<span class="c"># deliberate(): quando a folga acaba, vira "só desempilha"</span>
+if not self.voltando and self.get_rtime() - self.custo_volta &lt; self.folga_minima:
+    self.voltando = True</code></pre>
+<p>Pior caso explicado: <code>1,5 × 3</code> é o passo diagonal na célula mais difícil; o fator 2 conta a ida <i>e</i> a volta desse passo; <code>+ 2,0</code> é a leitura da vítima. Como a pilha esvazia até a base, o explorador termina em <b>ENDED</b>. Em nossa rodada, todos voltaram com cerca de 10 de tempo sobrando (é o preço da margem conservadora).</p>
+<div class="box warn"><b class="t">Detalhe que costuma cair em pergunta</b>
+O explorador não sabe se uma célula é difícil antes de pisar nela. Por isso a margem usa <b>DIF_MAX = 3</b> (o pior que o cenário permite). Já o custo da <i>volta</i> é exato, porque a dificuldade das células já visitadas é conhecida.</div>
+
+<h3 id="f1-coord">5.3 Coordenação e fusão dos mapas</h3>
+<ul>
+  <li><b>Sem comunicar:</b> o explorador <i>i</i> (0 a 4) varre as direções em ordem circular <b>começando em ⌊8i/5⌋</b> → direções iniciais 0, 1, 3, 4, 6 (cima, cima-direita, baixo-direita, baixo, esquerda). Cada um “abre caminho” para um setor diferente a partir da base.</li>
+  <li><b>Fusão:</b> ao acabar, cada explorador chama <code>merge_maps</code> no mestre (SOC_1): as células <i>ainda ausentes</i> entram no mapa do mestre e as vítimas são unidas (<code>dict.update</code>). O mestre guarda quem já entregou.</li>
+  <li>Quando o <b>último</b> entrega, o mestre roda <code>planejar</code> e chama <code>do_rescue</code> nos 5 socorristas.</li>
+</ul>
+<pre><code>self.ordem = ordem_direcoes(indice)        <span class="c"># [(inicio + k) % 8 for k in range(8)], inicio = (indice*8)//5</span></code></pre>
+
+<h3 id="f1-res">5.4 Resultados e sobreposição</h3>
+<p><b>Sobreposição</b> = (ΣVeᵢ / Ve) − 1, onde Veᵢ = vítimas achadas pelo explorador <i>i</i> e Ve = vítimas distintas. É 0 se nenhuma vítima foi lida duas vezes.</p>
+<table>
+<tr><th>Config.</th><th class="n">ΣVeᵢ</th><th class="n">Ve</th><th class="n">Sobreposição</th><th>Leitura</th></tr>
+<tr><td>Relaxada</td><td class="n">603</td><td class="n">392</td><td class="n">0,538</td><td>cada vítima encontrada foi lida, em média, 1,54 vez</td></tr>
+<tr><td>Restrita</td><td class="n">50</td><td class="n">41</td><td class="n">0,220</td><td>cada explorador mal passa do setor que abriu</td></tr>
+</table>
+
+<div class="widget" id="w-sob">
+  <h4>Calculadora de sobreposição</h4>
+  <label>ΣVeᵢ <input type="number" id="so-s" value="603"></label>
+  <label>Ve (distintas) <input type="number" id="so-v" value="392"></label>
+  <div class="res" id="so-out"></div>
+  <p class="tag">Exemplo do enunciado: 3, 2 e 5 vítimas de um total de 8 → (3+2+5)/8 − 1 = 0,25.</p>
+</div>
+
+<div class="grid g2">
+<div>
+<p class="cap" style="margin-bottom:2px">Tabela 0a — Exploração, relaxada (TLIM = 4000)</p>
+<table>
+<tr><th>Expl.</th><th class="n">VD</th><th class="n">AM</th><th class="n">VM</th><th class="n">PR</th><th class="n">Total</th></tr>
+<tr><td>1</td><td class="n">30</td><td class="n">31</td><td class="n">37</td><td class="n">38</td><td class="n">136</td></tr>
+<tr><td>2</td><td class="n">26</td><td class="n">21</td><td class="n">30</td><td class="n">23</td><td class="n">100</td></tr>
+<tr><td>3</td><td class="n">39</td><td class="n">34</td><td class="n">38</td><td class="n">23</td><td class="n">134</td></tr>
+<tr><td>4</td><td class="n">40</td><td class="n">45</td><td class="n">30</td><td class="n">26</td><td class="n">141</td></tr>
+<tr><td>5</td><td class="n">16</td><td class="n">28</td><td class="n">25</td><td class="n">23</td><td class="n">92</td></tr>
+<tr class="tot"><td>Acum.</td><td class="n">95</td><td class="n">103</td><td class="n">103</td><td class="n">91</td><td class="n">392</td></tr>
+</table></div>
+<div>
+<p class="cap" style="margin-bottom:2px">Tabela 0b — Exploração, restrita (TLIM = 400)</p>
+<table>
+<tr><th>Expl.</th><th class="n">VD</th><th class="n">AM</th><th class="n">VM</th><th class="n">PR</th><th class="n">Total</th></tr>
+<tr><td>1</td><td class="n">1</td><td class="n">3</td><td class="n">4</td><td class="n">2</td><td class="n">10</td></tr>
+<tr><td>2</td><td class="n">5</td><td class="n">0</td><td class="n">2</td><td class="n">1</td><td class="n">8</td></tr>
+<tr><td>3</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">1</td><td class="n">11</td></tr>
+<tr><td>4</td><td class="n">5</td><td class="n">5</td><td class="n">1</td><td class="n">1</td><td class="n">12</td></tr>
+<tr><td>5</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">3</td><td class="n">9</td></tr>
+<tr class="tot"><td>Acum.</td><td class="n">12</td><td class="n">10</td><td class="n">12</td><td class="n">7</td><td class="n">41</td></tr>
+</table></div>
+</div>
+<p>Os números por estado (VD/AM/VM/PR) são os <b>reais</b> do simulador (<code>env.tri</code>), não previsões. O mapa fundido tem <b>4787</b> células (relaxada) e <b>640</b> (restrita) de 5070 células livres no cenário.</p>
+
+<h3>Por que DFS (e não BFS ou aleatório)?</h3>
+<ul>
+  <li>O enunciado pede <b>online DFS</b>.</li>
+  <li>O DFS vai fundo e o <b>backtrack já é o retorno</b>: não precisa de planejamento de volta, só de contabilidade de custo.</li>
+  <li>Memória mínima: uma pilha de passos + o mapa.</li>
+</ul>
+<div class="box warn"><b class="t">Ponto fraco (assuma na apresentação)</b>
+A coordenação por direção inicial é simples: não impede que dois exploradores entrem na mesma região depois (a sobreposição 0,538 na relaxada mostra isso). Uma melhoria seria dividir o mapa em setores com comunicação, ou o explorador evitar áreas já mapeadas por colegas.</div>
+</section>
+
+<!-- ======================================================= 6 -->
+<section id="fase2">
+<h2>6. Fase 2 — Planejamento <span class="pill p2">planejamento.py</span></h2>
+<p>Uma <b>função pura</b>: <code>planejar(vitimas) → {1..5: [seq, ...]}</code>. Roda no mestre depois do último <code>merge_maps</code> e <b>não gasta tempo simulado</b> (~80 s de CPU com ~400 vítimas). São quatro etapas, cada uma vinda de uma tarefa anterior:</p>
+<ol>
+  <li><b>T1 + T2 (CART):</b> a partir dos sinais vitais, prevê <code>tri</code> e <code>sobr</code> de cada vítima encontrada.</li>
+  <li><b>T3 (K-Means):</b> agrupa por (x_rel, y_rel, sobr) padronizados, K = min(7, nº de vítimas).</li>
+  <li><b>Atribuição</b> (<code>atribuicao.py</code>): decide qual grupo vai para qual socorrista, respeitando a regra da idade.</li>
+  <li><b>T4 (AG):</b> um algoritmo genético por socorrista ordena as suas vítimas.</li>
+</ol>
+
+<div class="box"><b class="t">Previsto × real: regra de ouro</b>
+O planejamento só pode usar o que o explorador <b>leu</b> (posição e sinais vitais) e as <b>previsões</b> dos modelos. Os valores <b>reais</b> de <code>tri</code> e <code>sobr</code> só aparecem nas tabelas de resultado, para medir o desempenho. A idade e a posição vêm do que o explorador leu (não são previstas).</div>
+
+<h3 id="f2-cart">6.1 T1 e T2 — Árvores CART (classificação e regressão)</h3>
+<table>
+<tr><th></th><th>Classificador (T1)</th><th>Regressor (T2)</th></tr>
+<tr><td>Técnica</td><td><code>DecisionTreeClassifier</code>, critério entropia, profundidade máx. 8, mín. 5 amostras por folha (85 folhas)</td><td><code>DecisionTreeRegressor</code>, erro quadrático, profundidade máx. 10, mín. 20 por folha (272 folhas)</td></tr>
+<tr><td>Alvo</td><td><code>tri</code>: VD / AM / VM / PR (0..3)</td><td><code>sobr</code>: probabilidade de sobrevivência, em [0, 1]</td></tr>
+<tr><td>Entradas</td><td colspan="2"><code>idade, fc, fr, pas, spo2, temp, pr, sg, fx, queim</code> (sinais[1:11]). <b>Não</b> entram id, gcs, avpu, tri nem sobr.</td></tr>
+<tr><td>Escolha</td><td>Validação cruzada estratificada (3 folds, F1 macro) entre modelos sub/equilibrado/sobreajustado</td><td>Validação cruzada (3 folds)</td></tr>
+<tr><td>Desempenho</td><td>F1 macro de validação 0,938 ± 0,006; <b>teste cego</b> (1300 vítimas): F1 macro 0,952, acurácia 0,953</td><td>MSE de validação 0,0027; teste cego: MSE 0,0027 (RMSE 0,052)</td></tr>
+<tr><td>Uso no sistema</td><td>A <code>tri</code> prevista é calculada mas <b>não decide nada</b> (a prioridade usa <code>sobr</code>, que é contínua e ordena melhor dentro de uma mesma classe)</td><td><code>sobr</code> prevista entra em 3 lugares: feature do K-Means, ordenação dos grupos por prioridade, peso de urgência <code>w = 1 − sobr</code> no AG</td></tr>
+</table>
+<p><b>Por que árvores?</b> Interpretáveis, rápidas, não precisam de normalizar as entradas e foram as escolhidas nas tarefas T1 e T2 (propostas de Thiago). Os modelos ficam salvos em <code>codigo/modelos/*.joblib</code> (treinados com scikit-learn 1.8.0).</p>
+
+<h3 id="f2-km">6.2 T3 — K-Means (agrupamento)</h3>
+<ul>
+  <li>Features: <code>x_rel, y_rel, sobr</code>, <b>padronizadas</b> (<code>StandardScaler</code>: média 0, desvio 1) — sem isso, a posição (escala 0–75) dominaria a sobr (0–1).</li>
+  <li><b>K = 7</b> (escolhido na T3: cotovelo e maior silhueta na varredura K = 2..12). <code>n_init = 10</code>, semente fixa (42).</li>
+  <li>Com poucas vítimas (restrita, 41), K = min(7, n).</li>
+  <li><b>Por que agrupar posição + gravidade ao mesmo tempo?</b> Grupos compactos no mapa (trajetos curtos para quem atende) com gravidade parecida (a prioridade do grupo vale para todas as vítimas dele).</li>
+</ul>
+
+<h3 id="f2-atr">6.3 Atribuição dos grupos aos socorristas</h3>
+<ol>
+  <li>Ordena os grupos por <b>sobr média crescente</b> (menor sobr = mais grave = mais urgente).</li>
+  <li>Os <b>3 grupos mais graves</b> (m = nº de socorristas restritos) vão um para cada socorrista restrito (3, 4, 5), que leva <b>só os maiores de 12 anos</b> do grupo.</li>
+  <li>As <b>crianças</b> (idade ≤ 12) desses 3 grupos e os 4 grupos restantes vão para os socorristas 1 e 2. A divisão entre 1 e 2 é a que minimiza a diferença de carga (nº de vítimas) e, em empate, a diferença de crianças críticas, por <b>busca exaustiva</b> (2⁷ combinações — viável porque são poucos grupos).</li>
+  <li>Vítimas têm uma <b>fase</b>: <b>1</b> = crianças dos grupos críticos (atendidas <i>antes</i> pelos agentes 1 e 2, para não inverter a prioridade ao separá-las do grupo); <b>2</b> = demais.</li>
+</ol>
+<p>Depois da atribuição, <code>verificar</code> afirma (com <code>assert</code>): nenhuma vítima repetida, nenhuma perdida, nenhum restrito com criança.</p>
+
+<h3 id="f2-ag">6.4 T4 — Algoritmo genético (sequenciamento)</h3>
+<p>Um AG <b>por socorrista</b>, para ordenar as vítimas dele.</p>
+<table>
+<tr><th>Elemento</th><th>Como está no código</th></tr>
+<tr><td>Indivíduo</td><td>Permutação das vítimas. Rota: base → v₁ → … → vₙ → base.</td></tr>
+<tr><td>Aptidão (minimizar)</td><td><b>custo = D + λ·L</b>, com λ = 1.<br>
+ <b>D</b> = distância euclidiana total da rota (ida e volta à base).<br>
+ <b>L</b> = latência ponderada = (1/n)·Σ w<sub>k</sub>·c<sub>k</sub>, com w<sub>k</sub> = 1 − sobr<sub>k</sub> (urgência) e c<sub>k</sub> = distância percorrida da base até a vítima k. Atrasar uma vítima grave custa mais (critério de soma ponderada dos tempos de conclusão).</td></tr>
+<tr><td>Seleção</td><td>Torneio de 3</td></tr>
+<tr><td>Cruzamento</td><td>OX (<i>order crossover</i>), pc = 0,9 — preserva permutação válida</td></tr>
+<tr><td>Mutação</td><td>pm = 0,3 por indivíduo: troca de duas posições ou inversão de trecho (50 % cada)</td></tr>
+<tr><td>Elitismo</td><td>2 melhores passam direto</td></tr>
+<tr><td>População / gerações</td><td>200 / até 500, com parada antecipada após 150 gerações sem melhora</td></tr>
+<tr><td>Semente gulosa</td><td>O indivíduo 0 da população inicial é a rota do <b>vizinho mais próximo</b> (respeitando fases) — o AG nunca é pior que a heurística gulosa</td></tr>
+<tr><td>Restrição de fase</td><td>Fase 1 antes da fase 2. Indivíduo que viola é <b>reparado</b> por ordenação estável por fase</td></tr>
+<tr><td>Execuções</td><td>5 sementes (42..46) por socorrista; vale a de <b>menor custo</b></td></tr>
+</table>
+<div class="box warn"><b class="t">Aproximação assumida (importante para a discussão)</b>
+O AG mede distância <b>euclidiana</b>: sem obstáculos, sem dificuldade das células, e sem saber o tempo limite. O custo real do trajeto só é conhecido depois, pelo A* (Fase 3). Esta diferença é a causa principal de salvarmos 16 em vez de 31 na restrita (seção 9).</div>
+</section>
+
+<!-- ======================================================= 7 -->
+<section id="fase3">
+<h2>7. Fase 3 — Socorro com A* <span class="pill p3">astar.py · soc.py</span></h2>
+
+<h3 id="f3-g">7.1 A parametrização do A*</h3>
+<p><b>Grafo:</b> as células do mapa fundido (só as visitadas, logo livres e de dificuldade conhecida), com os 8 vizinhos na mesma ordem do simulador.</p>
+<p><b>Função de custo g(n)</b> — soma, desde a origem, dos custos exatamente como o simulador cobra:</p>
+<pre><code>c(n → n') = custo_base(n → n') × dificuldade(n')          <span class="c"># custo_base: 1,0 reto · 1,5 diagonal</span></code></pre>
+<p>Como a dificuldade é a do <b>destino</b>, c(a→b) ≠ c(b→a). Por isso o caminho de volta (vítima → base) é uma <b>busca própria</b>, não a ida invertida.</p>
+<p><b>Heurística h(n)</b> — distância <b>octil</b> até o destino, escalada pela <b>menor dificuldade do mapa</b>:</p>
+<pre><code>h(n) = d_min × [ custo_linha·(Δx + Δy) + (custo_diag − 2·custo_linha)·min(Δx, Δy) ]
+     = d_min × [ max(Δx,Δy) + 0,5·min(Δx,Δy) ]             <span class="c"># com custo_linha = 1,0 e custo_diag = 1,5</span></code></pre>
+<p>Octil = o menor custo base entre duas células numa grade de 8 vizinhos sem obstáculos: <i>min(Δx, Δy)</i> passos diagonais e o resto em linha reta. <code>d_min</code> é <b>lido do mapa</b> (0,5 nas duas configs).</p>
+<ul>
+  <li>Desempate da fila de prioridade: ordem de inserção (<code>count()</code>) → resultado determinístico.</li>
+  <li><b>Cache</b> por par (origem, destino): cada busca custa ~7 ms.</li>
+  <li><code>assert custo_linha ≤ custo_diag ≤ 2·custo_linha</code>: é a condição para a octil ser admissível.</li>
+</ul>
+
+<h3 id="f3-prova">7.2 Por que h é admissível e consistente</h3>
+<div class="box ok"><b class="t">Consistência (o que se prova)</b>
+Para vizinhos n e n′: octil(n) ≤ custo_base(n→n′) + octil(n′), pela <b>desigualdade triangular</b> (o custo base de um passo é a própria octil entre os vizinhos). Multiplicando por d_min e usando <b>d_min·custo_base(n→n′) ≤ c(n→n′)</b> (porque toda célula tem dificuldade ≥ d_min), sai
+<br><b>h(n) ≤ c(n→n′) + h(n′)</b>.</div>
+<div class="box ok"><b class="t">Admissibilidade (consequência)</b>
+Com h(destino) = 0 e consistência, somando a desigualdade ao longo de qualquer caminho até o destino, h(n) ≤ custo real mínimo de n ao destino. Logo h nunca superestima.</div>
+<div class="box warn"><b class="t">Por que d_min e não 1?</b>
+Há células com dificuldade 0,5 (478 no cenário têm dificuldade &lt; 1). Com h usando 1, atravessar uma região “fácil” custaria menos que a heurística supõe → <b>superestima</b> → o A* poderia não devolver o caminho ótimo. Usar o mínimo real do mapa mantém a heurística segura e ainda bem informada.</div>
+<p>Como h é consistente, um nó retirado da fila já tem g ótimo e <b>nunca é reaberto</b> (por isso basta um conjunto <i>fechado</i>).</p>
+
+<h3 id="f3-plano">7.3 Trajetória, interrupção e retorno (item 1f)</h3>
+<p>Os custos são <b>determinísticos</b> e o mapa é exato (as células do caminho foram todas pisadas por exploradores), então o corte é decidido <b>antes de andar</b>, em <code>montar_plano</code>:</p>
+<pre><code>pos = base ; caminhada = 0 ; ações = [] ; socorridas = []
+<span class="k">para</span> seq <span class="k">na</span> sequência (ordem da Fase 2):
+    ida,  c_ida   = A*(pos, vítima)
+    _,    c_volta = A*(vítima, base)                 <span class="c"># busca própria: custo não é simétrico</span>
+    gasto = caminhada + c_kit × len(socorridas)
+    <span class="k">se</span> gasto + c_ida + c_kit + c_volta &lt;= TLIM − folga:
+        ações += ida (último passo marcado com “deixar kit”)
+        caminhada += c_ida ; socorridas += [seq] ; pos = vítima
+    <span class="k">senão</span>: pula a vítima (puladas += [seq]) e tenta a próxima
+ações += A*(pos, base)                               <span class="c"># retorno final</span></code></pre>
+<ul>
+  <li><b>Invariante que garante o retorno:</b> depois de aceitar cada vítima, o orçamento restante ainda cobre <code>A*(pos, base)</code>. Ao recusar uma, <code>pos</code> não muda e o invariante continua valendo. Logo o retorno final <b>sempre cabe</b>.</li>
+  <li><b>Interrupção:</b> não é “parar no meio do caminho”: a vítima só entra no plano se der para ir, deixar o kit e voltar dela à base.</li>
+  <li><b>Pular × parar (decisão D1):</b> pulamos e tentamos a próxima; nos dados atuais dá o mesmo que parar (depois da primeira recusa, nenhuma seguinte cabe), mas em geral salva igual ou mais.</li>
+  <li><b>Execução (<code>deliberate</code>):</b> uma ação por ciclo: <code>walk(dx, dy)</code> e, se marcado, <code>first_aid()</code>. Plano vazio = socorrista está na base → <b>ENDED</b>.</li>
+  <li><b>Folga de 10⁻⁶</b> no orçamento: as dificuldades do mapa têm erro de ponto flutuante ~10⁻¹³.</li>
+  <li>O planejamento do socorrista (A*) <b>não consome tempo simulado</b>: só as ações consomem.</li>
+</ul>
+
+<div class="widget" id="w-corte">
+  <h4>Calculadora do corte (a regra de “cabe ou pula”)</h4>
+  <label>TLIM <input type="number" id="ct-t" value="200"></label>
+  <label>já gasto <input type="number" id="ct-g" value="0" step="0.1"></label>
+  <label>custo ida <input type="number" id="ct-i" value="71.1" step="0.1"></label>
+  <label>custo volta <input type="number" id="ct-v" value="71.1" step="0.1"></label>
+  <label>kit <input type="number" id="ct-k" value="1" step="0.1"></label>
+  <div class="res" id="ct-out"></div>
+  <p class="tag">Valores iniciais: a 1ª vítima do socorrista 2 na restrita custa ~142,2 entre ida e volta (71 % do orçamento). Depois dela, nenhuma outra cabe — por isso ele salvou só 1 de 12.</p>
+</div>
+</section>
+
+<!-- ======================================================= 8 -->
+<section id="resultados">
+<h2>8. Resultados</h2>
+
+<h3>Tabela 1 — Socorro, relaxada (TLIM socorro = 2000)</h3>
+<table>
+<tr><th class="n">Seq.</th><th class="n">Agente</th><th class="n">VD</th><th class="n">AM</th><th class="n">VM</th><th class="n">PR</th><th class="n">Total</th><th class="n">Custo A*</th><th class="n">sobr média</th><th class="n">sobr desvio</th><th class="n">Na sequência</th><th class="n">Tempo usado</th></tr>
+<tr><td class="n">1</td><td class="n">1</td><td class="n">54</td><td class="n">52</td><td class="n">22</td><td class="n">3</td><td class="n">131</td><td class="n">802,03</td><td class="n">0,8018</td><td class="n">0,1717</td><td class="n">131</td><td class="n">933,03</td></tr>
+<tr><td class="n">2</td><td class="n">2</td><td class="n">41</td><td class="n">51</td><td class="n">29</td><td class="n">10</td><td class="n">131</td><td class="n">653,40</td><td class="n">0,7354</td><td class="n">0,2123</td><td class="n">131</td><td class="n">784,41</td></tr>
+<tr><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">9</td><td class="n">17</td><td class="n">26</td><td class="n">203,60</td><td class="n">0,2881</td><td class="n">0,1109</td><td class="n">26</td><td class="n">229,60</td></tr>
+<tr><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n">20</td><td class="n">42</td><td class="n">62</td><td class="n">344,65</td><td class="n">0,2977</td><td class="n">0,1136</td><td class="n">62</td><td class="n">406,64</td></tr>
+<tr><td class="n">5</td><td class="n">5</td><td class="n">0</td><td class="n">0</td><td class="n">23</td><td class="n">19</td><td class="n">42</td><td class="n">254,37</td><td class="n">0,3795</td><td class="n">0,1581</td><td class="n">42</td><td class="n">296,38</td></tr>
+<tr class="tot"><td colspan="6">μ ± σ</td><td class="n">78,40 ± 44,44</td><td class="n">451,61 ± 234,68</td><td colspan="4"></td></tr>
+</table>
+
+<h3>Tabela 1 — Socorro, restrita (TLIM socorro = 200)</h3>
+<table>
+<tr><th class="n">Seq.</th><th class="n">Agente</th><th class="n">VD</th><th class="n">AM</th><th class="n">VM</th><th class="n">PR</th><th class="n">Total</th><th class="n">Custo A*</th><th class="n">sobr média</th><th class="n">sobr desvio</th><th class="n">Na sequência</th><th class="n">Tempo usado</th></tr>
+<tr><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">4</td><td class="n">195,52</td><td class="n">0,7900</td><td class="n">0,1168</td><td class="n">15</td><td class="n">199,52</td></tr>
+<tr><td class="n">2</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td class="n">142,17</td><td class="n">0,4500</td><td class="n">0,0000</td><td class="n">12</td><td class="n">143,17</td></tr>
+<tr><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">4</td><td class="n">4</td><td class="n">177,43</td><td class="n">0,2250</td><td class="n">0,0335</td><td class="n">5</td><td class="n">181,43</td></tr>
+<tr><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">2</td><td class="n">4</td><td class="n">97,27</td><td class="n">0,3000</td><td class="n">0,1358</td><td class="n">4</td><td class="n">101,28</td></tr>
+<tr><td class="n">5</td><td class="n">5</td><td class="n">0</td><td class="n">0</td><td class="n">3</td><td class="n">0</td><td class="n">3</td><td class="n">128,52</td><td class="n">0,6733</td><td class="n">0,0694</td><td class="n">5</td><td class="n">131,53</td></tr>
+<tr class="tot"><td colspan="6">μ ± σ</td><td class="n">3,20 ± 1,17</td><td class="n">148,19 ± 34,96</td><td colspan="4"></td></tr>
+</table>
+<p class="cap">“Total” = vítimas salvas (conferidas com <code>env.saved</code>). “sobr média/desvio” são os <b>reais</b>, das vítimas salvas, com desvio <b>populacional</b> (ddof = 0, definido com 1 vítima). “Custo A*” = só a caminhada; “Tempo usado” = caminhada + kits, segundo o simulador. Os nomes das colunas “Na sequência” e “Tempo usado” são extras (não pedidas no enunciado).</p>
+
+<h3>Tabela 2 — Resultados acumulados do sistema</h3>
+<table>
+<tr><th rowspan="2">Config.</th><th colspan="7" style="text-align:center">EXPLORAÇÃO</th><th colspan="7" style="text-align:center">SOCORRO</th></tr>
+<tr><th class="n">VD</th><th class="n">AM</th><th class="n">VM</th><th class="n">PR</th><th class="n">Total Ve</th><th class="n">% Ve</th><th class="n">Sobrep.</th><th class="n">VD</th><th class="n">AM</th><th class="n">VM</th><th class="n">PR</th><th class="n">Total Vs</th><th class="n">% Vs</th></tr>
+<tr><td>Relaxada</td><td class="n">95</td><td class="n">103</td><td class="n">103</td><td class="n">91</td><td class="n">392</td><td class="n">95,6</td><td class="n">0,538</td><td class="n">95</td><td class="n">103</td><td class="n">103</td><td class="n">91</td><td class="n">392</td><td class="n">95,6</td></tr>
+<tr><td>Restrita</td><td class="n">12</td><td class="n">10</td><td class="n">12</td><td class="n">7</td><td class="n">41</td><td class="n">10,0</td><td class="n">0,220</td><td class="n">1</td><td class="n">3</td><td class="n">6</td><td class="n">6</td><td class="n">16</td><td class="n">3,9</td></tr>
+</table>
+<p>Vs/Ve: <b>1,000</b> na relaxada e <b>0,390</b> na restrita. Percentuais sobre as 410 vítimas do cenário.</p>
+
+<h3>O mapa fundido da rodada restrita</h3>
+<figure>
+  <img src="figuras/mapa_restrita.png" alt="Mapa fundido da rodada restrita">
+  <figcaption>Células exploradas coloridas pela dificuldade; vítimas coloridas pela gravidade real (VD verde, AM amarelo, VM vermelho, PR preto). Círculos = 16 salvas; quadrados = 25 encontradas e não salvas; pontos cinza = 369 não encontradas.</figcaption>
+</figure>
+<p><b>Como ler a figura:</b></p>
+<ul>
+  <li>A exploração restrita ficou em <b>corredores estreitos</b> saindo da base (estrela em (30, 40)): 640 de 5625 células. As vítimas encontradas estão ao longo desses corredores.</li>
+  <li>As <b>salvas (círculos)</b> tendem a estar mais perto da base que as <b>não salvas (quadrados)</b>: distância em linha reta mediana de 33 contra 42. A diferença é moderada, sem fronteira nítida: quem decide é a <b>ordem da sequência</b> e o custo real do caminho, não só a distância (é a raiz do 16 × 31 da seção 9).</li>
+  <li>Os pontos cinza (369) são vítimas que ninguém viu em 400 unidades de tempo. O gargalo da restrita é, antes de tudo, a <b>exploração</b>.</li>
+</ul>
+<p>A figura foi gerada por <code>docs/mapa_fundido.py</code> a partir de uma rodada refeita (mapa idêntico ao original: 640 células, 41 achadas, 16 salvas, <code>cluster_*.txt</code> iguais).</p>
+</section>
+
+<!-- ======================================================= 9 -->
+<section id="linear">
+<h2>9. A diferença entre relaxada e restrita foi linear? (item 3a)</h2>
+<table>
+<tr><th>Grandeza</th><th class="n">Relaxada</th><th class="n">Restrita</th><th class="n">Relaxada / Restrita</th></tr>
+<tr><td>TLIM exploração</td><td class="n">4000</td><td class="n">400</td><td class="n">10,00</td></tr>
+<tr><td>TLIM socorro</td><td class="n">2000</td><td class="n">200</td><td class="n">10,00</td></tr>
+<tr><td>Células no mapa explorado</td><td class="n">4787</td><td class="n">640</td><td class="n">7,48</td></tr>
+<tr><td>Ve (encontradas)</td><td class="n">392</td><td class="n">41</td><td class="n">9,56</td></tr>
+<tr><td>Vs (salvas)</td><td class="n">392</td><td class="n">16</td><td class="n">24,50</td></tr>
+<tr><td>Vs/Ve</td><td class="n">1,00</td><td class="n">0,39</td><td class="n">2,56</td></tr>
+<tr><td>Custo A* somado dos 5 socorristas</td><td class="n">2258,06</td><td class="n">740,93</td><td class="n">3,05</td></tr>
+</table>
+<p><b>Resposta curta: não.</b> O tempo limite é 10× menor, mas exploração e socorro reagem de modos diferentes.</p>
+
+<h3>Exploração: quase linear</h3>
+<ul>
+  <li>As vítimas encontradas caem <b>9,6×</b> (392 → 41), perto do fator 10: o DFS avança um passo por vez e cada explorador usa quase todo o tempo (volta à base com ~10 de sobra), então o que se explora cresce com o tempo.</li>
+  <li>A <b>área</b> cresce menos que o tempo (7,5×): com mais tempo os exploradores refazem caminhos no backtracking e entram na região uns dos outros — a sobreposição sobe de 0,22 para 0,54.</li>
+  <li>As vítimas crescem um pouco mais que a área porque a região perto da base tem menos vítimas por célula (41/640 = 0,064) do que a área da relaxada (392/4787 = 0,082).</li>
+  <li>Na relaxada a exploração já está perto do teto (95,6 %): mais tempo renderia pouco.</li>
+</ul>
+
+<h3>Socorro: não linear (efeito de limiar)</h3>
+<ul>
+  <li>Salvas caem <b>24,5×</b> (392 → 16) e Vs/Ve cai de 1,00 para 0,39.</li>
+  <li><b>Relaxada:</b> o socorro não é gargalo. O socorrista mais carregado usa 933 dos 2000 e todas as encontradas são salvas — mais tempo não salvaria ninguém a mais.</li>
+  <li><b>Restrita:</b> o tempo vira gargalo por <b>dois motivos</b>:</li>
+</ul>
+<ol>
+  <li><b>Custo fixo de ir e voltar.</b> Cada socorrista paga a viagem até a primeira vítima e a volta, qualquer que seja o número de vítimas. A mediana do custo base → vítima é 49,4; a mais distante custa 126,5; e <b>5 das 41</b> vítimas não cabem nem numa ida e volta direta (36 cabem).</li>
+  <li><b>Ordem da sequência.</b> A estratégia põe primeiro as mais graves (nos socorristas 1 e 2, as crianças dos grupos críticos) e o AG ordena por distância em linha reta, sem considerar obstáculos nem o tempo. Uma vítima distante no começo consome quase todo o orçamento. Com as <b>mesmas vítimas por socorrista</b>, apenas reordenadas pelo custo A* real, uma estimativa dá <b>31 salvas em vez de 16</b> (por socorrista: 9, 11, 4, 4, 3 em vez de 4, 1, 4, 4, 3).</li>
+</ol>
+<div class="box"><b class="t">Conclusão para falar</b>
+O socorro tem comportamento de <b>limiar</b>: acima de certo tempo, tudo que foi encontrado é salvo (Vs/Ve = 1); abaixo dele, as salvas caem mais rápido que o tempo, porque o custo fixo da viagem e as vítimas prioritárias distantes ocupam uma fração cada vez maior do orçamento. E há uma <b>troca (trade-off) embutida na estratégia</b>: priorizar os mais graves custa vítimas salvas quando o tempo é escasso — na restrita, 12 das 16 salvas são VM ou PR.</div>
+
+<h4>Conferência dos números do 3a (feita sobre o mapa fundido refeito)</h4>
+<table style="max-width:640px">
+<tr><th>Afirmação</th><th class="n">Valor</th></tr>
+<tr><td>Vítimas encontradas</td><td class="n">41</td></tr>
+<tr><td>Custo base→vítima: mínimo / mediana / máximo</td><td class="n">2,65 / 49,4 / 126,5</td></tr>
+<tr><td>Vítimas que cabem numa ida e volta direta (≤ 200)</td><td class="n">36 de 41</td></tr>
+<tr><td>Salvas seguindo a ordem da Fase 2 (por socorrista 1..5)</td><td class="n">4 / 1 / 4 / 4 / 3 = 16</td></tr>
+<tr><td>Salvas em ordem gulosa pelo custo A* (mesmas vítimas)</td><td class="n">9 / 11 / 4 / 4 / 3 = 31</td></tr>
+</table>
+</section>
+
+<!-- ======================================================= 10 -->
+<section id="historia">
+<h2>10. Como o trabalho foi desenvolvido</h2>
+
+<h3>10.1 Ponto de partida</h3>
+<p>A Tarefa 5 é a <b>integração</b> do semestre. Já existiam as tarefas individuais: T1 (classificador de <code>tri</code>), T2 (regressor de <code>sobr</code>), T3 (K-Means e estratégia de atribuição) e T4 (AG de sequenciamento, com os parâmetros finais e λ = 1). A decisão foi <b>reusar</b> o que já funcionava (modelos <code>.joblib</code>, <code>atribuicao.py</code>, <code>ag.py</code>), e escrever de novo só o que era novo: exploração, A*, socorro e tabelas.</p>
+
+<h3>10.2 Divisão em três fases (trio)</h3>
+<table>
+<tr><th>Fase</th><th>Escopo</th><th>Entrega (contrato)</th></tr>
+<tr><td><span class="pill p1">1</span> Exploração</td><td>DFS online dos 5 exploradores, mapa, métricas de exploração e sobreposição, fusão no mestre</td><td>C1 (mapa + vítimas)</td></tr>
+<tr><td><span class="pill p2">2</span> Planejamento</td><td>CART, K-Means, atribuição e AG numa função pura <code>planejar</code>; <code>cluster_*.txt</code></td><td>C2 (sequência por socorrista)</td></tr>
+<tr><td><span class="pill p3">3</span> Socorro</td><td>A*, corte por tempo e retorno, execução, Tabela 1 e acumulada, relatório do socorro</td><td>resultados</td></tr>
+</table>
+<p>Os contratos C1 e C2 foram combinados <b>antes</b> de codar, de modo que cada fase podia ser desenvolvida e testada sozinha (com <code>fixtures.py</code> fazendo o papel das fases vizinhas: mapa completo e vítimas reais).</p>
+
+<h3>10.3 Princípios do plano de implementação</h3>
+<ul>
+  <li><b>KISS:</b> a solução mais simples que cumpre o enunciado (ex.: o corte do tempo é uma conta antes de andar, não um sistema de replanejamento).</li>
+  <li><b>DRY:</b> constantes só em <code>comum.py</code>; uma função só para o custo do passo; a fórmula da sobreposição em um lugar (<code>metricas_exp.sobreposicao</code>); backtrack e retorno são a mesma operação.</li>
+  <li><b>Clean code:</b> funções pequenas e puras onde possível (<code>planejar</code>, <code>montar_plano</code>), sem acoplar o planejamento ao simulador, docstrings que explicam o <i>porquê</i>.</li>
+  <li>Cada passo só termina quando a <b>verificação</b> dele passa e foi <b>conferido com o enunciado</b>.</li>
+</ul>
+
+<h3>10.4 Cronologia resumida</h3>
+<ol>
+  <li><b>Plano:</b> divisão em fases e plano de implementação (<code>docs/divisao_em_fases.md</code>, <code>docs/plano_implementacao.md</code>), com a lista de decisões em aberto.</li>
+  <li><b>Fase 1:</b> explorador DFS com pilha e custo de volta exato; métricas; verificação de que todos voltam ao ENDED.</li>
+  <li><b>Fase 2:</b> <code>planejar</code> reproduzindo <b>exatamente</b> as sequências da T4 com as 410 vítimas (teste sem simulador).</li>
+  <li><b>Fase 3</b> (passos 0–8 do <code>plano_fase3.md</code>): A* testado contra Dijkstra → <code>montar_plano</code> → execução no simulador → <code>main.py</code> e cfgs → tabelas → rodada final → relatório → PR.</li>
+  <li><b>Relatório:</b> DOCX/PDF em português, com tabelas geradas por script a partir de <code>resultados.json</code> (sem copiar números à mão).</li>
+  <li><b>Mapa fundido da restrita:</b> rodada refeita numa cópia isolada para gerar a figura e conferir os números do 3a.</li>
+</ol>
+
+<h3>10.5 Decisões tomadas (e por quê)</h3>
+<table>
+<tr><th>#</th><th>Decisão</th><th>Justificativa</th></tr>
+<tr><td>D0</td><td>Socorro <b>segue a sequência da Fase 2</b> mesmo quando o tempo não dá para todos (restrita: 16 salvas)</td><td>Fiel ao enunciado (“de acordo com a estratégia definida anteriormente”). Melhorar a ordem (até 31) é trabalho da Fase 2 (AG ciente do tempo/A*), não da Fase 3. <i>Aberta para o trio rediscutir; bom material para o 3a.</i></td></tr>
+<tr><td>D1</td><td>Vítima que não cabe: <b>pular</b> e tentar a próxima</td><td>Nos dados atuais dá o mesmo que parar; em geral salva igual ou mais e não muda a ordem.</td></tr>
+<tr><td>D2</td><td><code>sobr</code> média/desvio das vítimas <b>salvas</b></td><td>É o que as colunas VD..PR e Total contam.</td></tr>
+<tr><td>D3</td><td>Desvio <b>populacional</b> (ddof = 0)</td><td>Definido mesmo com 1 vítima (o exemplo do enunciado prova que é desvio dos valores, não erro padrão).</td></tr>
+<tr><td>D4</td><td>“Custo do trajeto A*” = só a caminhada</td><td>Os kits ficam numa coluna à parte (“Tempo usado”).</td></tr>
+<tr><td>D5</td><td><code>main.py</code> substitui <code>rodar_exploracao.py</code></td><td>Um único ponto de entrada (renomeado com <code>git mv</code> para preservar o histórico).</td></tr>
+<tr><td>D6</td><td>Tabelas com estados <b>reais</b></td><td>O planejamento usa previstos; os reais só medem o resultado.</td></tr>
+</table>
+
+<h3>10.6 Armadilhas encontradas pelo caminho</h3>
+<ul>
+  <li><b>Dificuldade mínima 0,5:</b> a heurística com <code>h = octil</code> (d_min = 1) seria inadmissível. Corrigido lendo <code>d_min</code> do mapa.</li>
+  <li><b>Custo assimétrico:</b> a volta não é a ida invertida (custo da célula de <i>destino</i>). A* próprio para a volta; no explorador, custo de retorno guardado por passo na pilha.</li>
+  <li><b>Índices de vítima:</b> <code>seq</code> de <code>check_for_victim</code> é 0-based, mas <code>sinais[0]</code> (id) é 1-based.</li>
+  <li><b>Cenário:</b> <code>env_config.txt</code> com <code>BASE 30, 40</code> (espaço) não é lido pelo simulador; a cópia do cenário usa <code>BASE 30,40</code>.</li>
+  <li><b><code>env.run()</code> termina com <code>input()</code>:</b> o <code>main.py</code> responde sozinho e roda sem janela (SDL dummy).</li>
+  <li><b>Arredondamento:</b> <code>DataFrame.to_json</code> trunca em 10 casas e mudava um arredondamento (195,53 × 195,52); o relatório usa <code>to_dict</code>.</li>
+  <li><b>Versão do scikit-learn:</b> os <code>.joblib</code> foram treinados com 1.8.0; outra versão avisa, mas as previsões não mudaram.</li>
+</ul>
+
+<h3>10.7 Reprodutibilidade</h3>
+<p>Tudo que é aleatório tem <b>semente fixa</b> (K-Means 42, AG 42–46, explorações determinísticas). Rodar de novo regrava os <code>cluster_*.txt</code> <b>idênticos byte a byte</b>, e a rodada refeita do mapa restrito reproduziu as 36 conferências (estados, salvas, sequências, custos, clusters).</p>
+</section>
+
+<!-- ======================================================= 11 -->
+<section id="testes">
+<h2>11. Verificação e testes</h2>
+<table>
+<tr><th>Script</th><th>O que confere</th></tr>
+<tr><td><code>testar_astar.py</code> (~5 s)</td><td>400 buscas (200 pares × 2 sentidos) com o <b>mesmo custo de um Dijkstra independente</b>; as ações devolvidas chegam ao destino e somam o custo; <b>h consistente em todas as arestas</b> e admissível em todas as células para 6 destinos; casos-limite.</td></tr>
+<tr><td><code>testar_socorro.py</code> (~15 s)</td><td>40 planos (5 sequências × 8 TLIMs de 0 a 2000): terminam na base, gastam ≤ TLIM − folga, kits nas posições certas, <b>ordem da sequência preservada</b>, cada vítima pulada realmente não cabia; casos-limite (sequência vazia, TLIM 0).</td></tr>
+<tr><td><code>testar_planejamento.py</code></td><td>Casos com 0, 1, 2, 3 e 8 vítimas; 410 vítimas sem repetição e restritos sem criança; sequências <b>idênticas</b> às da T4.</td></tr>
+<tr><td><code>testar_integracao.py</code></td><td>Roda o simulador: os 10 agentes ENDED; o socorrista k salvou exatamente o planejado (<code>env.saved</code>); tempo consumido = tempo planejado (tolerância 10⁻⁹); salvas ⊆ encontradas; restritos sem criança (idade real).</td></tr>
+<tr><td><code>resultados.py</code></td><td>Antes de gerar tabelas: todos ENDED, nenhuma vítima salva duas vezes, salvas ⊆ encontradas, restritos sem criança. Conferido contra o que o próprio VictimSim imprime (<code>print_results</code> / <code>print_acum_results</code>).</td></tr>
+</table>
+<div class="box ok"><b class="t">Se perguntarem “como vocês sabem que o A* está certo?”</b>
+Comparamos com um Dijkstra independente em 400 buscas (mesmo custo em todas), conferimos a consistência de h aresta por aresta e verificamos que a soma dos custos das ações devolvidas é igual ao custo devolvido.</div>
+</section>
+
+<!-- ======================================================= 12 -->
+<section id="limites">
+<h2>12. Limitações e melhorias possíveis</h2>
+<table>
+<tr><th>Limitação</th><th>Efeito</th><th>Melhoria</th></tr>
+<tr><td>AG usa distância euclidiana e não conhece o TLIM</td><td>Na restrita, 16 salvas em vez de ~31 (mesmas vítimas)</td><td>AG com custo A* real e/ou penalização por tempo; escolher o subconjunto que cabe, não só a ordem</td></tr>
+<tr><td>Prioridade de gravidade primeiro (crianças graves na fase 1)</td><td>Com tempo escasso, uma vítima grave distante gasta o orçamento (ex.: SOC_2 salvou 1 de 12)</td><td>Ponderar prioridade × custo de acesso (valor por unidade de tempo)</td></tr>
+<tr><td>Exploração sem comunicação</td><td>Sobreposição 0,538 (relaxada); na restrita sobram 369 vítimas não vistas</td><td>Dividir setores com mapas compartilhados; fronteiras compartilhadas; exploração ciente da distância à base</td></tr>
+<tr><td>Margem de retorno conservadora (11,0)</td><td>Cada explorador volta com ~10 de tempo sobrando</td><td>Margem dependente da dificuldade máxima já observada na vizinhança</td></tr>
+<tr><td>Planejamento centralizado no mestre</td><td>Ponto único de falha (se o SOC_1 falhasse, ninguém planejaria)</td><td>Replicar o plano ou eleger outro mestre</td></tr>
+<tr><td><code>tri</code> prevista não é usada</td><td>Capacidade de classificação ociosa</td><td>Usar <code>tri</code> para definir fases/prioridades em empates</td></tr>
+<tr><td>Erros dos modelos (F1 0,95; RMSE 0,052)</td><td>Vítimas podem ser agrupadas/priorizadas com sobr ligeiramente errada</td><td>Incorporar incerteza; ou ler <code>sobr</code>/<code>tri</code> reais se o simulador permitir</td></tr>
+</table>
+<p>Quando for apresentar, vale assumir as limitações antes de ser perguntado: mostra que o grupo entende onde está o ganho (a análise 31 × 16 do 3a é o melhor exemplo).</p>
+</section>
+
+<!-- ======================================================= 13 -->
+<section id="etica">
+<h2>13. Itens 4 e 5 do relatório (opcionais)</h2>
+<div class="box warn"><b class="t">Atenção</b>
+O enunciado diz: <b>“Não usar modelos de linguagem para responder as questões 4 e 5”</b>. Elas são opcionais e não valem nota. Por isso este guia <b>não</b> traz análise ética nem resposta para elas — são do trio, a partir das leituras da disciplina (agência moral, status moral, delegação, vieses discriminatórios).</div>
+<p>Para o grupo se preparar, estes são apenas <b>fatos técnicos</b> do sistema, extraídos do código, onde já há critérios que tratam vítimas de forma diferente (material de consulta, sem juízo):</p>
+<ul>
+  <li>A prioridade entre grupos vem da <code>sobr</code> <b>prevista</b> (menor = mais urgente), com erro de modelo conhecido (RMSE 0,052 no teste).</li>
+  <li>Os socorristas 3, 4 e 5 só atendem maiores de 12 anos (regra do enunciado); as crianças dos grupos mais graves ficam com os socorristas 1 e 2, na fase 1.</li>
+  <li>Quem não for encontrado na exploração não entra no planejamento (na restrita, 369 de 410 não foram vistas).</li>
+  <li>Quando o tempo não dá, a vítima que não cabe é pulada (e a ordem da sequência é fixa).</li>
+  <li>O sistema recebe configurações (TLIMs, parâmetros do AG, λ) definidas por quem o opera.</li>
+</ul>
+</section>
+
+<!-- ======================================================= 14 -->
+<section id="roteiro">
+<h2>14. Roteiro sugerido para a apresentação</h2>
+<p class="mut">Sugestão para ~15 minutos com 3 pessoas (ajuste ao tempo que o professor der). Uma fala por fase combina com o jeito que o trabalho foi dividido; quem fez cada fase fala dela.</p>
+<table>
+<tr><th>Tempo</th><th>Quem</th><th>Conteúdo</th><th>Mostrar</th></tr>
+<tr><td>0:00–1:30</td><td>qualquer um</td><td>Problema, 10 agentes, 3 fases, 2 configs. Frase-resumo.</td><td>Diagrama da seção 4</td></tr>
+<tr><td>1:30–5:00</td><td>Fase 1</td><td>DFS online, pilha, garantia de retorno (margem 11,0), direções iniciais, fusão no mestre, sobreposição 0,538 e 0,220.</td><td>Tabelas 0a/0b; simulação DFS</td></tr>
+<tr><td>5:00–9:00</td><td>Fase 2</td><td>CART prevê sobr/tri → K-Means K=7 → atribuição (grupos críticos para 3,4,5; crianças para 1,2) → AG (D+λL). Previsto × real.</td><td>Seção 6, fórmula do AG</td></tr>
+<tr><td>9:00–12:30</td><td>Fase 3</td><td>g, h octil escalada por d_min, admissível/consistente; corte antes de andar; invariante do retorno; Tabela 1.</td><td>Seção 7; mapa fundido</td></tr>
+<tr><td>12:30–14:30</td><td>todos</td><td>Resultados acumulados e 3a: “não foi linear” (exploração quase linear, socorro em limiar; 16 × 31).</td><td>Tabelas 2 e 3</td></tr>
+<tr><td>14:30–15:00</td><td>qualquer um</td><td>Limitações e melhorias (AG ciente do tempo).</td><td>Seção 12</td></tr>
+</table>
+<h3>Os 7 pontos que não podem faltar</h3>
+<ol>
+  <li>O custo do passo depende da célula de <b>destino</b> → ida ≠ volta.</li>
+  <li>O explorador reserva <b>exatamente</b> o custo de voltar + margem de pior caso (11,0).</li>
+  <li>O planejamento usa <b>previsões</b>; os valores reais só medem o resultado.</li>
+  <li>A* com <b>h octil × d_min</b>: admissível e consistente (por quê).</li>
+  <li>Corte feito <b>antes de andar</b> com invariante “sempre sobra para voltar”.</li>
+  <li>Resultados: 392/392 na relaxada; 41 achadas / 16 salvas na restrita.</li>
+  <li>3a: <b>não linear</b>; o limiar do socorro; 16 × 31 mostra onde melhorar.</li>
+</ol>
+</section>
+
+<!-- ======================================================= 15 -->
+<section id="qa">
+<h2>15. Perguntas prováveis (com respostas)</h2>
+<p class="mut">Clique na pergunta para ver a resposta. Tente responder em voz alta antes de abrir.</p>
+
+<details><summary>Por que DFS online para a exploração?</summary><div>O enunciado pede. Além disso, o DFS é simples, usa pouca memória e o <i>backtrack</i> já é o caminho de volta: a pilha guarda os passos da base até onde o agente está, então desempilhar leva de volta à base sem planejar a volta.</div></details>
+
+<details><summary>Como vocês garantem que o explorador volta à base a tempo?</summary><div>Mantemos <code>custo_volta</code>: ao empilhar o passo A→B somamos o custo exato de B→A (custo base × dificuldade de A, que já conhecemos); ao desempilhar, subtraímos. Só avançamos se <code>rtime − custo_volta ≥ 11,0</code>, que é o pior caso de mais um passo (2·1,5·3, ida e volta na célula mais difícil) mais a leitura de uma vítima (2,0). Quando a folga acaba, o explorador só desempilha.</div></details>
+
+<details><summary>De onde vem o 11,0?</summary><div>2 × 1,5 × 3 + 2,0. 1,5 é o custo de um passo diagonal; 3 é a dificuldade máxima do cenário; o 2 conta ida e volta desse passo; 2,0 é o custo de ler os sinais de uma vítima.</div></details>
+
+<details><summary>Por que os exploradores começam em direções diferentes?</summary><div>É a coordenação sem comunicação: o explorador i começa na direção ⌊8i/5⌋ (0, 1, 3, 4, 6) e segue em ordem circular, então cada um abre caminho para um setor diferente a partir da base. Reduz a sobreposição no começo. Depois não há mais coordenação: por isso a sobreposição na relaxada é 0,538.</div></details>
+
+<details><summary>O que é a sobreposição e o que seus valores significam?</summary><div>(ΣVeᵢ / Ve) − 1. Relaxada: 603/392 − 1 = 0,538 → cada vítima encontrada foi lida em média 1,54 vez. Restrita: 50/41 − 1 = 0,220. Com pouco tempo, cada explorador cobre pouco além do seu setor; com mais tempo, chegam à região dos outros.</div></details>
+
+<details><summary>Como o mapa é construído se o agente não conhece a dificuldade das células?</summary><div>Pela diferença de tempo restante antes e depois do passo: <code>dificuldade = (rtime_antes − rtime_depois) / custo_base</code>. O erro é da ordem de 10⁻¹³.</div></details>
+
+<details><summary>Por que usar valores previstos (CART) em vez dos reais de tri e sobr?</summary><div>Porque no cenário real o socorrista só tem o que o explorador <b>mediu</b>: sinais vitais. Os valores reais só o simulador conhece. Usamos os reais apenas para medir os resultados (tabelas).</div></details>
+
+<details><summary>Por que a tri prevista não é usada nas decisões?</summary><div>A <code>sobr</code> é contínua e ordena melhor as vítimas dentro de uma mesma classe. A <code>tri</code> é calculada e fica disponível no planejamento, mas a prioridade, o agrupamento e o AG usam a <code>sobr</code>.</div></details>
+
+<details><summary>Por que K = 7 e por que padronizar?</summary><div>K = 7 veio da T3: foi o cotovelo e a maior silhueta na varredura K = 2..12. Padronizamos (média 0, desvio 1) porque x/y variam de 0 a 75 e sobr de 0 a 1; sem isso a posição dominaria a distância do K-Means.</div></details>
+
+<details><summary>Como as restrições de idade (socorristas 3, 4, 5) são respeitadas?</summary><div>Na atribuição: os 3 grupos mais graves vão para os restritos, mas só com os maiores de 12; as crianças desses grupos vão para os agentes 1 e 2 (fase 1). Depois, <code>verificar()</code> usa <code>assert</code> para garantir que nenhum restrito recebeu criança. A Fase 3 só <i>remove</i> vítimas da sequência (nunca adiciona), então a regra continua valendo. O <code>resultados.py</code> confere de novo com a idade real.</div></details>
+
+<details><summary>Qual é a função de aptidão do AG e o que significa cada termo?</summary><div>custo = D + λ·L com λ = 1. D = distância euclidiana total da rota (base → vítimas → base). L = (1/n)·Σ(1 − sobr_k)·c_k, onde c_k é a distância percorrida até a vítima k: atrasar uma vítima grave pesa mais. D favorece rotas curtas; L favorece atender cedo os mais graves.</div></details>
+
+<details><summary>Por que o AG não usa o A* ou o tempo limite?</summary><div>Foi a aproximação herdada da T4 (distância euclidiana, rápida de avaliar em milhares de indivíduos). É a causa principal de a restrita salvar 16 em vez de ~31 (mesmas vítimas reordenadas pelo custo A*). É a nossa melhoria mais óbvia.</div></details>
+
+<details><summary>Como é o custo g(n) do A*?</summary><div>Soma, desde a origem, de custo_base × dificuldade da célula de destino (1,0 reto / 1,5 diagonal), igual ao que o simulador desconta em <code>walk</code>.</div></details>
+
+<details><summary>Qual é a heurística e por que é admissível e consistente?</summary><div>h(n) = d_min × distância octil até o destino (octil = min(Δx,Δy) diagonais + resto em linha reta, no custo base). Consistente: a octil respeita a desigualdade triangular e d_min × custo_base ≤ custo real do passo (toda célula tem dificuldade ≥ d_min). Admissível: consequência da consistência com h(destino) = 0.</div></details>
+
+<details><summary>Por que usar d_min e não 1?</summary><div>Há células com dificuldade 0,5. Com 1, a heurística superestimaria o custo em regiões fáceis e o A* poderia devolver caminho não ótimo. O d_min é lido do mapa (0,5 nas duas configs).</div></details>
+
+<details><summary>Por que o custo de volta é calculado por outra busca?</summary><div>Porque o custo do passo depende da célula de destino: c(a→b) ≠ c(b→a). Inverter o caminho de ida daria um custo errado; fazemos um A* próprio de vítima → base.</div></details>
+
+<details><summary>Como o socorrista decide parar e voltar?</summary><div>Antes de andar, em <code>montar_plano</code>: a vítima só entra se <code>gasto + ida + kit + volta ≤ TLIM − folga</code>. Assim, o orçamento restante sempre cobre a volta da posição atual; ao fim, o plano termina com o A* até a base. Se não cabe, pula e tenta a próxima.</div></details>
+
+<details><summary>E se o mapa estiver errado ou houver obstáculo imprevisto?</summary><div>O mapa só tem células que um explorador de fato pisou (livres e com dificuldade conhecida), e o planejamento não consome tempo simulado. Então os custos do plano são exatos: conferimos que o tempo consumido no simulador é igual ao planejado (tolerância 10⁻⁹). Se o ambiente fosse dinâmico, precisaríamos replanejar durante a execução.</div></details>
+
+<details><summary>Por que a relaxada salvou todas as encontradas e a restrita só 16 de 41?</summary><div>Na relaxada o socorrista mais carregado usa 933 dos 2000: sobra tempo. Na restrita o orçamento (200) é pequeno diante do custo de ir e voltar (mediana 49,4 só de ida) e a ordem da sequência põe vítimas distantes cedo (ex.: a 1ª do SOC_2 custa 142,2 e acaba com o orçamento).</div></details>
+
+<details><summary>A diferença entre relaxada e restrita foi linear?</summary><div>Não. Tempo ÷10; vítimas encontradas ÷9,6 (quase linear); mas vítimas salvas ÷24,5 e Vs/Ve de 1,00 para 0,39. O socorro tem efeito de limiar: acima de certo tempo, tudo que foi encontrado é salvo; abaixo, o custo fixo da viagem e as vítimas prioritárias distantes dominam.</div></details>
+
+<details><summary>Vocês poderiam ter salvo mais na restrita? Como?</summary><div>Sim: reordenando as mesmas vítimas pelo custo A* real, uma estimativa dá 31 em vez de 16. Foi a decisão D0 seguir a sequência da Fase 2 (fiel ao enunciado). A melhoria correta é na Fase 2: AG com custo A* e consciente do tempo (escolher quais vítimas cabem), ou trocar prioridade × quantidade por critério de valor por unidade de tempo.</div></details>
+
+<details><summary>O que acontece se um agente não voltar a tempo?</summary><div>Fica DEAD. Nas duas configs, os 20 agentes terminaram ENDED (nenhum DEAD).</div></details>
+
+<details><summary>Como garantem reprodutibilidade?</summary><div>Sementes fixas (K-Means 42; AG 42–46) e exploração determinística. Rodar de novo regrava os <code>cluster_*.txt</code> idênticos byte a byte; a rodada refeita do mapa restrito reproduziu estados, salvas, sequências, custos e clusters.</div></details>
+
+<details><summary>Por que o mestre é o SOC_1 e o que acontece se ele falhar?</summary><div>É uma coordenação centralizada: simples e evita conflito (cada vítima em exatamente uma lista). Ponto único de falha, mas o simulador é determinístico e não simula falhas de agentes. Uma melhoria seria replicar ou eleger outro mestre.</div></details>
+
+<details><summary>Quanto tempo leva uma rodada?</summary><div>Restrita ~1 min; relaxada ~6 min; as duas ~6 min no mesmo processo. O planejamento (AG, 5 sementes × 5 socorristas) leva ~80 s de CPU e não consome o tempo simulado.</div></details>
+
+<details><summary>Quem foi a propositora de cada tarefa?</summary><div>Preencher conforme o relatório (itens 1a–1f têm a propositora; as pendências em amarelo no DOCX). <b>Confira com o grupo antes da apresentação.</b></div></details>
+</section>
+
+<!-- ======================================================= 16 -->
+<section id="glossario">
+<h2>16. Glossário</h2>
+<table>
+<tr><th>Termo</th><th>Significado</th></tr>
+<tr><td><b>VD / AM / VM / PR</b></td><td>Classes de triagem (<code>tri</code> 0..3): verde, amarelo, vermelho, preto.</td></tr>
+<tr><td><b>sobr</b></td><td>Probabilidade de sobrevivência da vítima, em [0, 1]. Menor = mais grave.</td></tr>
+<tr><td><b>Ve / Vs</b></td><td>Vítimas encontradas (exploração) / salvas (socorro).</td></tr>
+<tr><td><b>TLIM</b></td><td>Tempo limite de um agente. Relaxada 4000/2000; restrita 400/200.</td></tr>
+<tr><td><b>rtime</b></td><td>Tempo restante de um agente.</td></tr>
+<tr><td><b>ENDED / DEAD</b></td><td>Terminou na base / morreu (tempo esgotado fora da base).</td></tr>
+<tr><td><b>x_rel, y_rel</b></td><td>Coordenadas relativas à base (base = (0, 0)).</td></tr>
+<tr><td><b>DFS online</b></td><td>Busca em profundidade sem conhecer o ambiente antes de percorrê-lo.</td></tr>
+<tr><td><b>Backtrack</b></td><td>Voltar um passo na pilha ao chegar a um beco.</td></tr>
+<tr><td><b>Octil</b></td><td>Distância entre duas células numa grade de 8 vizinhos sem obstáculos: min(Δx,Δy) diagonais + resto em linha reta.</td></tr>
+<tr><td><b>Admissível</b></td><td>h nunca superestima o custo real até o destino.</td></tr>
+<tr><td><b>Consistente</b></td><td>h(n) ≤ c(n→n′) + h(n′) para todo vizinho; implica admissível e garante que um nó fechado já tem g ótimo.</td></tr>
+<tr><td><b>OX</b></td><td>Order crossover: cruzamento de permutações que preserva uma ordem válida.</td></tr>
+<tr><td><b>CART</b></td><td>Árvore de decisão/regressão (Classification and Regression Tree).</td></tr>
+<tr><td><b>Contrato C1 / C2</b></td><td>Mapa+vítimas (Fase 1 → 2); sequências por socorrista (Fase 2 → 3).</td></tr>
+<tr><td><b>Fase 1 / 2 (das vítimas)</b></td><td>No AG, “fase 1” = crianças dos grupos críticos, atendidas antes (não confundir com as Fases 1/2/3 do projeto).</td></tr>
+<tr><td><b>Mestre</b></td><td>SOC_1: recebe os mapas, planeja e distribui as sequências.</td></tr>
+</table>
+</section>
+
+<!-- ======================================================= 17 -->
+<section id="rodar">
+<h2>17. Como rodar e onde está cada coisa</h2>
+<pre><code><span class="c"># a partir de tarefa5/codigo, com o Python do venv (numpy, pandas, scikit-learn 1.8, pygame)</span>
+python main.py              <span class="c"># as duas configs (relaxada e restrita), sem janela (~6 min)</span>
+python main.py restrita     <span class="c"># só a restrita (~1 min)</span>
+python main.py restrita --janela     <span class="c"># com a janela do simulador</span>
+python testar_astar.py      <span class="c"># A* x Dijkstra, consistência</span>
+python testar_socorro.py    <span class="c"># corte e retorno</span>
+python testar_planejamento.py</code></pre>
+<p>O <code>main.py</code> grava, em <code>saida/&lt;config&gt;/</code>, os <code>cluster_*.txt</code> e o <code>resultados.json</code>, e depois monta <code>saida/tabelas.md</code>.</p>
+<table>
+<tr><th>O que</th><th>Onde</th></tr>
+<tr><td>Código final</td><td><code>tarefa5/codigo/</code> (cópia limpa em <code>tarefa5/entrega/codigo/</code>)</td></tr>
+<tr><td>Saídas originais</td><td><code>tarefa5/saida/{relaxada,restrita}/</code> (cluster, resultados.json, tabela1.csv), <code>saida/tabelas.md</code></td></tr>
+<tr><td>Pacote de entrega</td><td><code>tarefa5/entrega/</code> (codigo, cenario, cfg, saida, relatorio.docx, relatorio.pdf, README)</td></tr>
+<tr><td>Figura do mapa restrito</td><td><code>tarefa5/docs/figuras/mapa_restrita.png</code> (gerada por <code>docs/mapa_fundido.py</code>)</td></tr>
+<tr><td>Documentos de planejamento</td><td><code>tarefa5/docs/divisao_em_fases.md</code>, <code>plano_implementacao.md</code>, <code>plano_fase3.md</code></td></tr>
+<tr><td>Relatório (fontes)</td><td><code>docs/gerar_relatorio_docx.js</code> (DOCX), <code>docs/dados_relatorio.py</code> (números)</td></tr>
+<tr><td>Enunciado</td><td><code>tarefa5/Tar5_enunciado_proj_final.pdf</code></td></tr>
+</table>
+</section>
+
+<footer>Guia gerado a partir do código e dos documentos da Tarefa 5 · confira nomes, RAs e propositoras com o grupo antes de apresentar.</footer>
+</main>
+</div>
+
+<script>
+/* ---------- índice: marca a seção visível ---------- */
+(function(){
+  const links=[...document.querySelectorAll('#toc a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('on'));
+      const i=secs.indexOf(e.target); if(i>=0) links[i].classList.add('on'); }});
+  },{rootMargin:'-10% 0px -80% 0px'});
+  secs.forEach(s=>s&&obs.observe(s));
+})();
+
+/* ---------- widget: assimetria do custo ---------- */
+(function(){
+  const a=document.getElementById('as-a'), b=document.getElementById('as-b'), t=document.getElementById('as-t'), o=document.getElementById('as-out');
+  function f(){ const da=+a.value, db=+b.value, base=+t.value;
+    o.innerHTML='A → B custa <b>'+(base*db).toFixed(2)+'</b> (base × dificuldade de B) · B → A custa <b>'+(base*da).toFixed(2)+'</b> (base × dificuldade de A)';}
+  [a,b,t].forEach(x=>x.addEventListener('input',f)); f();
+})();
+
+/* ---------- widget: sobreposição ---------- */
+(function(){
+  const s=document.getElementById('so-s'), v=document.getElementById('so-v'), o=document.getElementById('so-out');
+  function f(){ const S=+s.value, V=+v.value; o.textContent = V>0 ? 'sobreposição = '+S+' / '+V+' − 1 = '+(S/V-1).toFixed(3).replace('.',',') : 'informe Ve > 0'; }
+  [s,v].forEach(x=>x.addEventListener('input',f)); f();
+})();
+
+/* ---------- widget: corte por tempo ---------- */
+(function(){
+  const ids=['ct-t','ct-g','ct-i','ct-v','ct-k'].map(i=>document.getElementById(i)), o=document.getElementById('ct-out');
+  function f(){ const [T,g,i,v,k]=ids.map(x=>+x.value); const tot=g+i+k+v;
+    o.innerHTML='gasto + ida + kit + volta = '+tot.toFixed(2)+' ' + (tot<=T-1e-6 ? '≤' : '>') + ' TLIM − folga ('+(T-1e-6).toFixed(6)+') → <span style="color:'+(tot<=T-1e-6?'#2e7d4f':'#b3261e')+'">'+(tot<=T-1e-6?'CABE: entra no plano':'NÃO CABE: pula a vítima')+'</span>'; }
+  ids.forEach(x=>x.addEventListener('input',f)); f();
+})();
+
+/* ---------- widget: DFS online didático ---------- */
+(function(){
+  const AC=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
+  const NOMES=['cima','cima-dir.','direita','baixo-dir.','baixo','baixo-esq.','esquerda','cima-esq.'];
+  const MAPA=[
+    "................",
+    ".####....##.....",
+    ".#..#....#......",
+    ".#..#..###..###.",
+    "....#.......#...",
+    "....#.######.#..",
+    "..........#.....",
+    ".###.####.#.###.",
+    ".#.......#......",
+    "................"];
+  const W=16,H=10,C=28, BASE=[0,4], VIT=[[2,2],[6,2],[14,4],[13,6],[7,8],[11,9]];
+  const sel=document.getElementById('d-ini'), tIn=document.getElementById('d-t'), cv=document.getElementById('d-cv'), ctx=cv.getContext('2d'), st=document.getElementById('d-st');
+  NOMES.forEach((n,i)=>{const op=document.createElement('option'); op.value=i; op.textContent=i+' — '+n; sel.appendChild(op);});
+  let S, timer=null;
+  const livre=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&MAPA[y][x]==='.';
+  const key=(x,y)=>x+','+y;
+  function reset(){
+    clearInterval(timer); timer=null; document.getElementById('d-auto').textContent='Auto ▶';
+    S={x:BASE[0],y:BASE[1],pilha:[],vis:new Set([key(...BASE)]),rt:+tIn.value,volta:0,voltando:false,fim:false,achou:new Set(),
+       ord:[...Array(8)].map((_,k)=>(+sel.value+k)%8),margem:5,msg:'início na base'};
+    draw();
+  }
+  const base=(dx,dy)=>(dx&&dy)?1.5:1.0;
+  function step(){
+    if(S.fim) return;
+    if(!S.voltando && S.rt-S.volta<S.margem){S.voltando=true; S.msg='folga acabou: só desempilha';}
+    if(!S.voltando){
+      for(const d of S.ord){ const [dx,dy]=AC[d]; const nx=S.x+dx, ny=S.y+dy;
+        if(livre(nx,ny)&&!S.vis.has(key(nx,ny))){
+          const c=base(dx,dy); S.rt-=c; S.pilha.push([dx,dy,c]); S.volta+=c; S.x=nx; S.y=ny; S.vis.add(key(nx,ny));
+          if(VIT.some(v=>v[0]===nx&&v[1]===ny)){S.rt-=2; S.achou.add(key(nx,ny));}
+          S.msg='avança '+NOMES[d]; draw(); return; } }
+      S.msg='beco: backtrack';
+    }
+    if(!S.pilha.length){S.fim=true; S.msg=(S.voltando?'voltou à base a tempo':'varreu tudo o que era alcançável')+' → entrega o mapa ao mestre (ENDED)'; stop(); draw(); return;}
+    const [dx,dy,c]=S.pilha.pop(); S.rt-=c; S.volta-=c; S.x-=dx; S.y-=dy; draw();
+  }
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      ctx.fillStyle = MAPA[y][x]==='#' ? '#1d2430' : (S.vis.has(key(x,y)) ? '#cfe3f6' : '#fff');
+      ctx.fillRect(x*C,y*C,C,C); ctx.strokeStyle='#eef1f5'; ctx.strokeRect(x*C,y*C,C,C);}
+    let px=BASE[0],py=BASE[1]; ctx.fillStyle='#2c7fb8';
+    for(const [dx,dy] of S.pilha){ px+=dx; py+=dy; ctx.fillRect(px*C+8,py*C+8,C-16,C-16);}
+    VIT.forEach(([x,y])=>{ ctx.fillStyle=S.achou.has(key(x,y))?'#2e7d4f':'#e08a1e'; ctx.beginPath(); const cx=x*C+C/2, cy=y*C+C/2;
+      ctx.moveTo(cx,cy-9);ctx.lineTo(cx+9,cy);ctx.lineTo(cx,cy+9);ctx.lineTo(cx-9,cy);ctx.closePath();ctx.fill();});
+    ctx.fillStyle='#000'; ctx.font='bold 13px Segoe UI'; ctx.fillText('B',BASE[0]*C+9,BASE[1]*C+19);
+    ctx.fillStyle='#c0261e'; ctx.font='22px Segoe UI'; ctx.fillText('★',S.x*C+3,S.y*C+23);
+    st.innerHTML='tempo restante <b>'+S.rt.toFixed(1)+'</b> · custo de volta (pilha) <b>'+S.volta.toFixed(1)+'</b> · folga = '+(S.rt-S.volta).toFixed(1)+' (margem '+S.margem+') · pilha: '+S.pilha.length+' passos · vítimas lidas: '+S.achou.size+'/'+VIT.length+' · <i>'+S.msg+'</i>';
+  }
+  function stop(){clearInterval(timer);timer=null;document.getElementById('d-auto').textContent='Auto ▶';}
+  document.getElementById('d-step').onclick=step;
+  document.getElementById('d-reset').onclick=reset;
+  document.getElementById('d-auto').onclick=function(){ if(timer){stop();} else {this.textContent='Pausar ❚❚'; timer=setInterval(step,90);} };
+  sel.onchange=reset; tIn.onchange=reset; sel.value=2; reset();
+})();
+</script>
+</body>
+</html>
