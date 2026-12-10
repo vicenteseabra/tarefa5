@@ -20,7 +20,7 @@ from matplotlib.lines import Line2D
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "..", "codigo"))
-from comum import ENV_OBST, ENV_VICTIMS, NOMES_TRI, SAIDA, VICT_DATA   # noqa: E402
+from comum import ENV_DIR, NOMES_TRI, SAIDA, VICT_DATA                  # noqa: E402
 from astar import AEstrela                                              # noqa: E402
 from exp import setor                                                   # noqa: E402
 from comum import N_EXPLORADORES                                        # noqa: E402
@@ -95,8 +95,8 @@ def numeros_3a(d, celulas, base):
 def desenhar(d, celulas, base, destino):
     config = d["config"]
     tri = pd.read_csv(VICT_DATA).tri
-    vit_abs = [tuple(map(int, l.split(","))) for l in open(ENV_VICTIMS).read().split()]
-    obst = [tuple(map(float, l.split(","))) for l in open(ENV_OBST).read().split()]
+    vit_abs = [tuple(map(int, l.split(","))) for l in open(os.path.join(ENV_DIR, "env_victims.txt")).read().split()]
+    obst = [tuple(map(float, l.split(","))) for l in open(os.path.join(ENV_DIR, "env_obst.txt")).read().split()]
     paredes = [(int(x), int(y)) for x, y, dif in obst if dif >= 100]
 
     encontradas = {int(s) for s in d["vitimas"]}

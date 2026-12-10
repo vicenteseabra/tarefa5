@@ -1,9 +1,9 @@
 # Tarefa 5 — Sistema multiagente de socorro
 
-Projeto final de Sistemas Inteligentes: 5 exploradores e 5 socorristas no simulador VictimSim (cenário `75x75_410v`, base em (30, 40)).
-Os exploradores mapeiam o ambiente com DFS online e localizam as vítimas; o socorrista mestre classifica, agrupa e sequencia as vítimas
-(reaproveitando as Tarefas 1 a 4 dos três integrantes); os socorristas executam as sequências com A\*, interrompem o trajeto a
-tempo e voltam à base.
+Projeto final de Sistemas Inteligentes: 5 exploradores e 5 socorristas no simulador VictimSim3 (cenário `75x75_410v`,
+base em (30, 40)). Os exploradores mapeiam o ambiente com DFS online em setores; o socorrista mestre prevê `tri` e `sobr`,
+agrupa as vítimas e atribui os grupos; cada socorrista ordena o seu grupo com um algoritmo genético, socorre com A\*,
+pula o que não cabe no tempo e volta à base.
 
 Enunciado: [Tar5_enunciado_proj_final.pdf](Tar5_enunciado_proj_final.pdf)
 
@@ -13,107 +13,105 @@ Enunciado: [Tar5_enunciado_proj_final.pdf](Tar5_enunciado_proj_final.pdf)
 - Thiago Moreira Gomes de Lima
 - Pedro Augusto Scalcon
 
-## Fases
+## De quem é cada parte
 
-| Fase | O que faz | Módulos |
-|---|---|---|
-| 1. Exploração | 5 exploradores com DFS online em setores, retorno à base, mapa e vítimas fundidos pelo mestre | `exp.py`, `mapa.py`, `metricas_exp.py` |
-| 2. Planejamento | Classificação (T1) e regressão (T2) com redes neurais, K-Means (T3), atribuição de clusters e AG de sequenciamento (T4) | `planejamento.py`, `atribuicao.py`, `ag.py`, `modelos/` |
-| 3. Socorro e resultados | A\*, corte por tempo, retorno à base, duas configurações e tabelas | `astar.py`, `soc.py`, `main.py`, `gerar_cfg.py`, `resultados.py` |
-
-Os contratos entre as fases (C1: mapa e vítimas; C2: sequências por socorrista) estão em [docs/divisao_em_fases.md](docs/divisao_em_fases.md).
-
-### De quem é cada parte
-
-Os itens 1b a 1f usam o trabalho individual de um integrante, como foi entregue, e o código da T5 só faz a ligação.
+Os itens 1b a 1f usam o trabalho individual de um integrante, como foi entregue; o código da T5 só faz a ligação.
 A exploração (1a) é da equipe.
 
 | Item do relatório | Técnica | Propositor | Onde está |
 |---|---|---|---|
-| 1a Exploração | DFS online em setores: cada explorador só avança no seu setor de 72° em volta da base | Equipe | `exp.py` |
+| 1a Exploração | DFS online em setores de 72° em volta da base, um por explorador | Equipe | `exp.py` |
 | 1b T1 Classificação | Rede neural (MLP com StandardScaler) | Thiago | `modelos/tri_rn_thiago.joblib` |
 | 1c T2 Regressão | Rede neural (MLP com MinMaxScaler) | Pedro | `modelos/sobr_rn_pedro.joblib`, `modelos/sobr_scaler_pedro.joblib` |
 | 1d T3 Agrupamento | K-Means, K = 7, em (x, y, sobr) | Vicente | `planejamento.agrupar` |
-| 1e T4 Sequenciamento | Atribuição dos grupos por prioridade (sobr) e AG por socorrista | Vicente | `atribuicao.py`, `ag.py` |
+| 1e T4 Sequenciamento | Atribuição dos grupos por prioridade (sobr) e um AG por socorrista | Vicente | `atribuicao.py`, `ag.py` |
 | 1f Socorro | A\*, corte por tempo, retorno à base | Pedro | `astar.py`, `soc.py` |
 
-`testar_modelos.py` confere que a T1 e a T2 dão, dentro da T5, as métricas do teste cego entregues; `testar_planejamento.py`
-confere que, com os modelos CART do Vicente, o planejamento reproduz as sequências da T4 dele.
+`testar_modelos.py` confere que a T1 e a T2 dão, dentro do sistema, as métricas entregues; `testar_planejamento.py`
+confere que, com os modelos CART do Vicente, o planejamento reproduz exatamente as sequências da T4 dele.
 
 ## Estrutura
 
+`codigo/` é a pasta do projeto (a `prj` do fluxograma do professor, `VictSim3/sma/2026_1/Fluxograma_visao_geral.pdf`):
+
 ```
-codigo/      código da Tarefa 5 (`origem/` guarda as Tarefas 1 a 4 do Vicente; os CART da T1 e da T2 só servem ao teste de fidelidade)
-cenario/     cenário 75x75_410v (env_config, obstáculos, vítimas)
-cfg/         arquivos de configuração dos agentes (gerados por gerar_cfg.py)
-saida/       resultados: cluster_*.txt, resultados.json e tabelas por configuração; tabelas.md
-docs/        divisão em fases, planos e rascunhos do relatório (fases 2 e 3)
-VictSim3/    simulador do professor (submódulo git; não editar)
+codigo/
+  cfg/                       exp_1..5.txt e soc_1..5.txt (regravados pelo main.py com os TLIM de cada rodada)
+  datasets/env/75x75_410v/   env_config.txt, env_obst.txt, env_victims.txt
+  datasets/vict/410v/        data.csv (1300v: só para testar_modelos.py)
+  vs/                        simulador VictimSim3 (cópia de VictSim3/vs, sem mudanças)
+  main.py, exp.py, soc.py, map.py           como no esqueleto do professor (map.py é o dele, sem mudanças)
+  planejamento.py, atribuicao.py, ag.py, astar.py, comum.py, gerar_cfg.py, metricas_exp.py, resultados.py, fixtures.py
+  modelos/                   T1 e T2 (redes neurais)
+  origem/                    Tarefas 1 a 4 do Vicente (os CART e as sequências da T4 servem ao teste de fidelidade)
+  saida/                     cluster_*.txt, resultados.json e tabelas
+docs/        planos e rascunhos; relatorio.md é uma cópia do relatório do Google Docs
+entrega/     o que vai para o Moodle: só o necessário para executar (sem vs/, testes, fixtures.py, origem/ e 1300v)
+VictSim3/    repositório do simulador (submódulo git), com os outros cenários e o fluxograma
 ```
+
+Fluxo de uma rodada, como no fluxograma: os exploradores (`exp.py`) entregam o mapa e as vítimas ao SOC_1
+(`merge_maps`); o SOC_1 prevê `tri` e `sobr`, roda o K-Means e atribui os grupos (`planejamento.agrupar_e_atribuir`);
+cada socorrista recebe o seu grupo (`do_rescue`), ordena com o AG (`planejamento.sequenciar`), planeja o trajeto com o
+A\* (`soc.montar_plano`) e executa uma ação por ciclo.
 
 ## Como rodar
 
 ### Instalação (uma vez por computador)
 
-Requisitos: Python 3.14 e as bibliotecas de `requirements.txt` (scikit-learn 1.9.1, a versão em que os modelos foram
-treinados; `pygame-ce` no lugar do `pygame`, que não tem versão para o Python 3.14). No Windows (PowerShell):
+Python 3.14 e as bibliotecas de `requirements.txt` (scikit-learn 1.9.1, a versão dos modelos; `pygame-ce` no lugar do
+`pygame`). No Windows (PowerShell):
 
 ```
-git clone --recurse-submodules https://github.com/vicenteseabra/tarefa5.git
+git clone https://github.com/vicenteseabra/tarefa5.git
 cd tarefa5
 py -3.14 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Se o repositório já foi clonado sem o simulador: `git submodule update --init` (cria `VictSim3/`).
+O simulador já está em `codigo/vs/`. O submódulo `VictSim3/` (`git submodule update --init`) só é preciso para os outros
+cenários de ensaio.
 
 ### Cenário de referência (75x75_410v, o do relatório)
 
 ```
 cd codigo
-..\.venv\Scripts\python.exe main.py                 # as duas configurações, uma depois da outra (~7 min)
+..\.venv\Scripts\python.exe main.py                 # as duas configurações (~7 min)
 ..\.venv\Scripts\python.exe main.py relaxada        # TLIM exploração 4000, socorro 2000 (~6 min)
 ..\.venv\Scripts\python.exe main.py restrita        # TLIM exploração 400, socorro 200 (~1 min)
 ..\.venv\Scripts\python.exe main.py restrita --janela   # com a janela do simulador
 ```
 
 Sem `--janela` o pygame roda sem tela. Com `--janela`, aperte Enter quando o simulador pedir para encerrar.
-
-Cada execução grava em `saida/<config>/` as sequências `cluster_<agente>.txt`, o `resultados.json` e a `tabela1.csv`, e regenera
-`saida/tabelas.md` e `saida/tabela_acumulada.csv` (Tabela 1 e tabela acumulada). `python resultados.py` refaz só as tabelas, sem simular.
+Cada execução grava em `saida/<config>/` os `cluster_<socorrista>.txt`, o `resultados.json` e a `tabela1.csv`, e refaz
+`saida/tabelas.md`. `python resultados.py` refaz só as tabelas, sem simular.
 
 ### Outro cenário (teste cego)
 
-O ambiente (pasta com `env_config.txt`, `env_obst.txt` e `env_victims.txt`), as vítimas (pasta com o `data.csv`) e os dois TLIMs
-entram pela linha de comando; nada no código precisa ser editado:
+Coloque o ambiente em `codigo/datasets/env/<nome>/` e o `data.csv` em `codigo/datasets/vict/<n>v/`, como no fluxograma, e
+passe as pastas e os dois TLIM (exploração, socorro) na linha de comando; nada no código muda:
 
 ```
 cd codigo
-..\.venv\Scripts\python.exe main.py --ambiente C:\caminho\do\ambiente --vitimas C:\caminho\das\vitimas --tlim 1000 500
+..\.venv\Scripts\python.exe main.py --ambiente datasets\env\94x94_408v --vitimas datasets\vict\408v --tlim 1500 800
 ```
 
-`--tlim` recebe o TLIM da exploração e depois o do socorro. `--nome` muda o nome da rodada (padrão `teste_cego`). Grava em
-`saida/teste_cego/` as sequências, o `resultados.json` e um `tabelas.md` só dessa rodada (não mexe nas tabelas do relatório).
-Se o `env_config.txt` tiver `BASE x, y` com espaço (o leitor do simulador quebra com isso), o programa usa uma cópia
-corrigida e avisa. Exemplo com um cenário do próprio VictSim3 (94x94, 408 vítimas, ~2 min):
-
-```
-..\.venv\Scripts\python.exe main.py --ambiente ..\VictSim3\datasets\env\94x94_408v --vitimas ..\VictSim3\datasets\vict\408v --tlim 1500 800
-```
+Grava em `saida/teste_cego/` (`--nome` muda o nome) as sequências, o `resultados.json` e um `tabelas.md` só dessa rodada,
+sem mexer nas tabelas do relatório. Se o `env_config.txt` tiver `BASE x, y` com espaço, o programa usa uma cópia
+corrigida e avisa.
 
 ## Testes
 
-Scripts de verificação em `codigo/`, executados diretamente:
+Em `codigo/`:
 
 ```
-python testar_modelos.py      # T1 e T2 dentro da T5 dão as métricas entregues no teste cego (~2 s)
+python testar_modelos.py      # T1 e T2 dão as métricas entregues (~2 s)
 python testar_astar.py        # A* contra um Dijkstra independente; consistência e admissibilidade de h (~5 s)
-python testar_planejamento.py # planejar() com 0 a 8 e com 410 vítimas; fidelidade à T4 do Vicente (~4 min)
 python testar_socorro.py      # planos de socorro com vários TLIMs, sem simulador (~15 s)
-python testar_integracao.py   # simulação completa nas duas configurações (lento)
+python testar_planejamento.py # planejar() com 0 a 8 e com 410 vítimas; fidelidade à T4 do Vicente (~3 min)
+python testar_integracao.py   # simulação completa nas duas configurações (~7 min)
 ```
 
 ## Relatório
 
-Rascunhos das seções por fase: [docs/relatorio_fase2.md](docs/relatorio_fase2.md) (itens 1b a 1e) e
-[docs/relatorio_fase3.md](docs/relatorio_fase3.md) (itens 1f, 2 e 3). Os números das tabelas vêm de `saida/tabelas.md`.
+A versão que vale é a do Google Docs; `docs/relatorio.md` é uma cópia. Os números das tabelas vêm de `codigo/saida/tabelas.md`.

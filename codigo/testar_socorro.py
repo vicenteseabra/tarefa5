@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Verificação do plano de socorro (passo 2 da Fase 3), sem simulador. Uso: python testar_socorro.py
-Entradas: fixtures.mapa_completo(), fixtures.vitimas_reais() e as sequências da T4 (as mesmas que a Fase 2 gera com as
-410 vítimas). Para cada socorrista e cada TLIM de uma varredura (inclui 200 e 2000, os das duas configs), confere:
+"""Verificação do plano de socorro (montar_plano), sem simulador. Uso: python testar_socorro.py
+Entradas: fixtures.mapa_completo(), fixtures.vitimas_reais() e as sequências da T4 do Vicente. Para cada socorrista e
+cada TLIM de uma varredura (inclui 200 e 2000, os das duas configs), confere:
   (1) retorno no tempo: as ações, executadas sobre o mapa com o custo do simulador, terminam na base e gastam
       no máximo TLIM − FOLGA; o gasto bate com tempo_total e a caminhada com custo_trajeto;
   (2) socorro: os passos marcados com kit caem exatamente nas posições das vítimas socorridas, na ordem;

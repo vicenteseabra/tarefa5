@@ -4,43 +4,42 @@ Equipe: Vicente do Nascimento Seabra · Thiago Moreira Gomes de Lima · Pedro Au
 
 | Item do Moodle | Onde está |
 |---|---|
-| 1. Códigos (sem o VictimSim) | `codigo/` (+ `cenario/75x75_410v`, o cenário de referência, e `cfg/`, os arquivos de configuração dos agentes) |
-| 2. Arquivos de saída `cluster_*.txt` ordenados | `saida/relaxada/` e `saida/restrita/` |
-| 3. Relatório em PDF | `relatorio.pdf` (o mesmo conteúdo, editável, em `relatorio.docx`) |
+| 1. Códigos (sem o VictimSim) | esta pasta, organizada como no fluxograma do professor: `cfg/`, `datasets/`, `main.py`, `exp.py`, `soc.py`, `map.py` e os módulos que eles usam |
+| 2. Arquivos de saída `cluster_*.txt` ordenados | `saida/relaxada/` e `saida/restrita/` (um arquivo por socorrista, ids na ordem de socorro) |
+| 3. Relatório em PDF | `relatorio.pdf` |
 
 ## Como rodar
 
-O simulador do professor não faz parte da entrega. Copie a pasta `VictSim3` para esta pasta (ao lado de `codigo/`) e
-instale as dependências de `requirements.txt` (Python 3.14; os modelos `.joblib` foram salvos com o scikit-learn 1.9.1):
+O simulador não faz parte da entrega. Como no fluxograma, extraia a pasta `vs` do VictimSim3 dentro desta pasta
+(ao lado de `main.py`) e instale as dependências de `requirements.txt` (Python 3.14; os modelos `.joblib` foram salvos
+com o scikit-learn 1.9.1):
 
 ```
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-cd codigo
-..\.venv\Scripts\python.exe main.py              # as duas configurações (relaxada e restrita); sem janela
-..\.venv\Scripts\python.exe main.py restrita     # uma só
+.venv\Scripts\python.exe main.py              # as duas configurações (relaxada e restrita), sem janela (~7 min)
+.venv\Scripts\python.exe main.py restrita     # uma só (~1 min); --janela mostra o simulador
 ```
 
-O `main.py` gera os `cfg/` dos agentes, roda a simulação e grava em `saida/<config>/` os `cluster_<agente>.txt`
-(sequência de vítimas de cada socorrista), o `resultados.json` e as tabelas (`saida/tabelas.md`).
-Uma simulação completa leva alguns minutos (o AG do planejamento é a parte mais lenta).
+O `main.py` regrava `cfg/` com os TLIM da rodada, roda a simulação e grava em `saida/<config>/` os
+`cluster_<socorrista>.txt`, o `resultados.json` e as tabelas do relatório (`saida/tabelas.md`).
 
-Outro cenário (por exemplo, o do teste cego), com os tempos limite de exploração e de socorro:
+Outro cenário: coloque o ambiente em `datasets/env/<nome>/` e o `data.csv` em `datasets/vict/<n>v/` e passe os tempos
+limite de exploração e de socorro. Os resultados vão para `saida/teste_cego/`.
 
 ```
-..\.venv\Scripts\python.exe main.py --ambiente <pasta com env_config.txt, env_obst.txt e env_victims.txt> --vitimas <pasta com data.csv> --tlim <exploração> <socorro>
+.venv\Scripts\python.exe main.py --ambiente datasets\env\<nome> --vitimas datasets\vict\<n>v --tlim <exploração> <socorro>
 ```
-
-Os resultados vão para `saida/teste_cego/` (`--nome` muda o nome da pasta).
 
 ## Módulos
 
-- `exp.py`, `mapa.py`, `metricas_exp.py`: exploração DFS online em setores (5 exploradores, cada um no seu setor de 72° em volta da base) e métricas
-  (sobreposição).
-- `planejamento.py`, `atribuicao.py`, `ag.py`, `modelos/`: classificação (rede neural do Thiago) e regressão (rede neural
-  do Pedro), K-Means, atribuição e AG (Vicente).
-- `astar.py`, `soc.py`: A* e socorristas (corte por tempo e retorno à base).
-- `main.py`, `gerar_cfg.py`, `resultados.py`, `comum.py`, `fixtures.py`: ponto de entrada, cfg, tabelas e constantes.
-- `testar_*.py`: scripts de verificação (`testar_modelos.py` e `testar_planejamento.py` conferem que a T1, a T2 e a T4
-  dão, dentro do sistema, os resultados entregues nas tarefas de origem).
-- `origem/`: código das Tarefas 1 a 4 do Vicente; os CART da T1 e da T2 e as sequências da T4 servem ao teste de fidelidade.
+| Arquivo | Papel | Item do relatório |
+|---|---|---|
+| `main.py` | instancia o ambiente e os agentes e roda a simulação | — |
+| `exp.py` | exploradores: DFS online em setores de 72° em volta da base | 1a |
+| `map.py` | mapa do esqueleto do professor, sem mudanças | — |
+| `soc.py` | socorristas: o SOC_1 funde os mapas e atribui os grupos; cada um ordena o seu grupo, socorre com A\*, pula o que não cabe no tempo e volta à base | 1e, 1f |
+| `planejamento.py`, `modelos/` | previsão de `tri` (rede neural do Thiago) e `sobr` (rede neural do Pedro) e K-Means | 1b, 1c, 1d |
+| `atribuicao.py`, `ag.py` | atribuição dos grupos e algoritmo genético (Vicente) | 1e |
+| `astar.py` | A\* com a heurística octil escalada | 1f, 2 |
+| `gerar_cfg.py`, `metricas_exp.py`, `resultados.py`, `comum.py` | arquivos de configuração dos agentes, sobreposição, tabelas e constantes | 3 |

@@ -38,13 +38,13 @@ Vicente Seabra (RA 2602717\)
 
 **Técnica:** algoritmo genético, um por socorrista, que ordena as vítimas atribuídas a ele. Cada indivíduo é uma permutação das vítimas (rota base → vítimas → base), e a aptidão a minimizar é a distância euclidiana da rota mais a latência ponderada pela urgência, (1/n)·Σ (1 − sobr\_k)·c\_k, em que c\_k é a distância percorrida da base até a vítima k. Usa seleção por torneio, cruzamento OX, mutação por troca ou inversão e elitismo; vale a melhor de 5 execuções.
 
-**Coordenação dos agentes:** centralizada no socorrista mestre (SOC\_1). Ao receber o mapa do último explorador, ele agrupa, atribui e sequencia, e entrega a cada socorrista a sua lista ordenada (do\_rescue). Cada vítima fica com um só socorrista, então eles não precisam se comunicar durante o socorro.
+**Coordenação dos agentes:** ao receber o mapa do último explorador, o socorrista mestre (SOC\_1) agrupa as vítimas, atribui os grupos e entrega a cada socorrista o mapa fundido e o seu grupo (do\_rescue). Cada socorrista roda o próprio AG para ordenar o seu grupo e planeja o trajeto com o A\*. Cada vítima fica com um só socorrista, então eles não precisam se comunicar durante o socorro.
 
 ## **1f. Tarefa final — Realização do socorro (propositor: Pedro)**
 
 **Trajetória:**
 
-Quando o último explorador volta, o socorrista mestre faz o planejamento (itens 1b a 1e) e entrega a cada socorrista o mapa fundido e a sua sequência. Antes de dar o primeiro passo, cada socorrista monta o plano de ações: visita as vítimas **na ordem da sequência**, e cada trecho (base → vítima, vítima → vítima e vítima → base) é o caminho de menor custo dado pelo A\* (item 2\) sobre as células visitadas pelos exploradores. Na posição de cada vítima, deixa o kit de primeiros socorros (first\_aid).
+Quando o último explorador volta, o socorrista mestre prevê tri e sobr, agrupa as vítimas e atribui os grupos (itens 1b a 1d), e entrega a cada socorrista o mapa fundido e o seu grupo, que ele ordena com o AG (item 1e). Antes de dar o primeiro passo, cada socorrista monta o plano de ações: visita as vítimas **na ordem da sequência**, e cada trecho (base → vítima, vítima → vítima e vítima → base) é o caminho de menor custo dado pelo A\* (item 2\) sobre as células visitadas pelos exploradores. Na posição de cada vítima, deixa o kit de primeiros socorros (first\_aid).
 
 **Interrupção:**
 

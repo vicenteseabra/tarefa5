@@ -1,31 +1,26 @@
 # -*- coding: utf-8 -*-
-"""A* sobre o mapa explorado (Fase 3): o caminho do socorrista entre a base e as vítimas (enunciado, §2.6).
+"""A* sobre o mapa explorado: o caminho do socorrista entre a base e as vítimas.
 
     AEstrela(mapa, custo_linha, custo_diag).caminho(origem, destino) -> (ações [(dx, dy)], custo)
 
-Grafo: as células do `Map` fundido pelo mestre (só as visitadas pelos exploradores, logo livres e com dificuldade
-conhecida), com os 8 vizinhos de `AbstAgent.AC_INCR`. Como no simulador, um passo diagonal só depende da célula de
-destino (as quinas não são testadas).
+Grafo: as células do mapa fundido pelo mestre (só as visitadas pelos exploradores, logo livres e com dificuldade
+conhecida), com os 8 vizinhos de AbstAgent.AC_INCR. Como no simulador, um passo diagonal só depende da célula de destino.
 
-Custo g(n): soma dos custos dos passos desde a origem, com o mesmo custo que o simulador desconta em `walk`
-(`physical_agent._walk`):
-    c(n -> n') = custo_base(n -> n') × dificuldade(n'),   custo_base = custo_linha (reto) ou custo_diag (diagonal).
-A dificuldade é a da célula de DESTINO, então c(a -> b) != c(b -> a) em geral: a volta à base precisa de uma busca
-própria (vítima -> base), não serve inverter o caminho de ida.
+Custo g(n): soma dos custos dos passos desde a origem, igual ao que o simulador desconta em walk:
+    c(n -> n') = custo_base × dificuldade(n'),   custo_base = custo_linha (reto) ou custo_diag (diagonal).
+Como a dificuldade é a do destino, c(a -> b) != c(b -> a) em geral: a volta precisa de uma busca própria.
 
-Heurística h(n): distância octil até o destino, escalada pela menor dificuldade do mapa (d_min):
+Heurística h(n): distância octil até o destino, multiplicada pela menor dificuldade do mapa (d_min):
     h(n) = d_min × [custo_linha × (Δx + Δy) + (custo_diag − 2 × custo_linha) × min(Δx, Δy)]
-A octil é o menor custo base entre duas células num grid de 8 vizinhos sem obstáculos (min(Δx, Δy) diagonais e o
-resto em linha reta), desde que custo_linha <= custo_diag <= 2 × custo_linha (aqui 1,0 e 1,5).
- - Consistente: para vizinhos n e n', octil(n) <= custo_base(n -> n') + octil(n') (desigualdade triangular, pois
-   custo_base(n -> n') = octil(n, n')). Multiplicando por d_min e usando d_min × custo_base(n -> n') <= c(n -> n'),
-   obtém-se h(n) <= c(n -> n') + h(n').
- - Admissível: consequência da consistência com h(destino) = 0 (somando a desigualdade ao longo de qualquer caminho).
- - d_min é LIDO do mapa: há células com dificuldade 0,5 < 1, e com d_min = 1 a heurística superestimaria o custo.
-Com h consistente, um nó retirado da fila já tem g ótimo, então nunca é reaberto."""
+A octil é o menor custo base entre duas células sem obstáculos (min(Δx, Δy) diagonais e o resto em linha reta), desde
+que custo_linha <= custo_diag <= 2 × custo_linha (aqui 1,0 e 1,5).
+ - Consistente: octil(n) <= custo_base(n -> n') + octil(n') (desigualdade triangular); multiplicando por d_min e usando
+   d_min × custo_base(n -> n') <= c(n -> n'), vem h(n) <= c(n -> n') + h(n').
+ - Admissível: consequência da consistência, com h(destino) = 0.
+ - d_min é lido do mapa: há células com dificuldade 0,5, e com d_min = 1 a heurística superestimaria.
+Com h consistente, um nó retirado da fila já tem g ótimo e nunca é reaberto."""
 import heapq
 from itertools import count
-import comum   # coloca VictSim3 no sys.path
 from vs.abstract_agent import AbstAgent
 
 DIRECOES = list(AbstAgent.AC_INCR.values())   # mesma ordem de walk / check_walls_and_lim
@@ -38,7 +33,7 @@ class AEstrela:
         self.custo_linha = custo_linha
         self.custo_diag = custo_diag
         self.d_min = min(dif for dif, _, _ in self.celulas.values())
-        self._cache = {}                                 # (origem, destino) -> (ações, custo)
+        self._cache = {}
 
     def custo_passo(self, dx, dy, destino):
         """Custo que o simulador desconta ao andar (dx, dy) até a célula `destino`."""
@@ -50,7 +45,7 @@ class AEstrela:
         return self.d_min * (self.custo_linha * (dx + dy) + (self.custo_diag - 2 * self.custo_linha) * min(dx, dy))
 
     def caminho(self, origem, destino):
-        """Ações (dx, dy) de menor custo de `origem` até `destino` e o custo total. Resultado guardado em cache."""
+        """Ações (dx, dy) de menor custo de `origem` até `destino` e o custo total (com cache)."""
         chave = (origem, destino)
         if chave not in self._cache:
             self._cache[chave] = self._buscar(origem, destino)

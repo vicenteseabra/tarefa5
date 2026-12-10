@@ -1,16 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Verificação no simulador (passo 3 da Fase 3). Uso: python testar_integracao.py [relaxada|restrita]
-Sem argumento roda as duas. Roda exploração + planejamento + socorro sem janela e confere, com os dados do simulador:
+"""Verificação no simulador. Uso: python testar_integracao.py [relaxada|restrita]   (sem argumento, as duas)
+Roda a simulação completa sem janela e confere, com os dados do simulador:
   (1) todos os agentes terminam ENDED (nenhum DEAD: ninguém estourou o tempo nem terminou fora da base);
-  (2) cada socorrista k recebeu do mestre a sequência k (C2) e salvou exatamente as vítimas que planejou
-      (env.saved); nenhuma vítima foi salva duas vezes;
+  (2) cada socorrista k ordenou exatamente o grupo k que o mestre lhe atribuiu e salvou exatamente as vítimas que
+      planejou (env.saved); nenhuma vítima foi salva duas vezes;
   (3) o tempo consumido no simulador (TLIM − rtime) é igual ao tempo total planejado (caminhada A* + kits);
   (4) salvas ⊆ encontradas; socorristas 3, 4 e 5 só salvaram maiores de 12 anos (idade real do simulador).
 Falha com AssertionError se algo não vale."""
-import os
 import sys
 from main import NOMES_ESTADO, rodar   # primeiro: configura o pygame sem janela antes de importá-lo
-from comum import AGENTES_RESTRITOS, CONFIGS, ENV_DIR, IDADE_CRIANCA, VICT_DATA
+from comum import AGENTES_RESTRITOS, CONFIGS, ENV_DIR, IDADE_CRIANCA, VICT_DIR
 
 TOL = 1e-9
 
@@ -25,14 +24,14 @@ def conferir(env, mestre, config):
             salvas_por.setdefault(phy.mind.NAME, []).append(seq)
     encontradas = {seq for seq, agentes in enumerate(env.found) if agentes}
 
-    print(f"\n===== passo 3: config {config} (TLIM socorro = {CONFIGS[config][1]}) =====")
+    print(f"\n===== config {config} (TLIM socorro = {CONFIGS[config][1]}) =====")
     for phy in env.agents:
         soc = phy.mind
         if not soc.NAME.startswith("SOC"):
             continue
         k = int(soc.NAME.split("_")[1])
         p, salvas = soc.plano_socorro, salvas_por.get(soc.NAME, [])
-        assert soc.sequencia == mestre.plano[k], f"{soc.NAME} não recebeu a sequência {k}"
+        assert sorted(soc.sequencia) == sorted(mestre.grupos[k].id), f"{soc.NAME} não ordenou o grupo {k}"
         assert sorted(salvas) == sorted(p.socorridas), f"{soc.NAME}: salvou {sorted(salvas)}, planejou {sorted(p.socorridas)}"
         consumido = soc.TLIM - phy._rtime
         assert abs(consumido - p.tempo_total) < TOL, f"{soc.NAME}: consumiu {consumido}, planejou {p.tempo_total}"
@@ -48,6 +47,6 @@ def conferir(env, mestre, config):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     for config in [a for a in sys.argv[1:] if a in CONFIGS] or ["restrita", "relaxada"]:
-        env, mestre = rodar(config, CONFIGS[config], ENV_DIR, os.path.dirname(VICT_DATA))
-        conferir(env, mestre, config)
+        env, soc = rodar(CONFIGS[config], ENV_DIR, VICT_DIR)
+        conferir(env, soc[0], config)
     print("\nOK: nenhum DEAD; salvas == planejadas; tempo consumido == planejado; salvas ⊆ encontradas; restritos sem criança")

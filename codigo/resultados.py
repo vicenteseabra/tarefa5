@@ -1,14 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Tabelas de resultados (passo 5 da Fase 3; enunciado §3.1, itens 2c e 3), a partir do que o simulador registrou
-(saida/<config>/resultados.json, gravado por main.py) e dos valores reais de tri, sobr e idade das vítimas (data.csv do
-VictimSim: a linha i é a vítima seq i, a mesma ordem em que o simulador lê). Não roda a simulação.
-Uso: python resultados.py   (main.py também chama ao final). Grava:
+"""Tabelas do relatório (itens 2c e 3), a partir do que o simulador registrou (saida/<config>/resultados.json) e dos
+valores reais de tri, sobr e idade (data.csv: a linha i é a vítima i). Não roda a simulação.
+Uso: python resultados.py   (main.py também chama no fim). Grava:
   saida/tabelas.md             Tabela 1 de cada config, tabela acumulada e comparação relaxada × restrita (item 3a)
   saida/<config>/tabela1.csv   Tabela 1: uma linha por sequência de socorro
   saida/tabela_acumulada.csv   tabela acumulada: uma linha por config
-Decisões (docs/plano_fase3.md, seção 7): estados e sobr REAIS do simulador (D6); sobr média e desvio das vítimas SALVAS
-da sequência (D2); desvio padrão populacional, ddof = 0 (D3); custo do trajeto = só a caminhada pelo A* (D4), com o
-tempo consumido (caminhada + kits) numa coluna à parte. Antes de montar as tabelas, confere as regras do enunciado."""
+Estados e sobr são os reais; sobr média e desvio são das vítimas salvas da sequência; desvio padrão populacional
+(ddof = 0); custo do trajeto = só a caminhada pelo A*. Antes de montar as tabelas, confere as regras do enunciado."""
 import json
 import os
 import sys
@@ -22,7 +20,7 @@ CASAS = {"sobr média": 4, "sobr desvio": 4, "% Ve": 1, "% Vs": 1, "Sobreposiç�
 
 # ---- dados -------------------------------------------------------------------------------------------------------
 def dados_reais(arquivo=VICT_DATA):
-    """idade, tri e sobr reais, indexados por seq (data.csv das vítimas; padrão: o 410v do cenário de referência)."""
+    """idade, tri e sobr reais, indexados por seq (padrão: o 410v do cenário de referência)."""
     return pd.read_csv(arquivo)[["idade", "tri", "sobr"]]
 
 
@@ -134,7 +132,7 @@ def gerar():
               "Fonte: `saida/<config>/resultados.json` (o que o simulador registrou, gravado por `main.py`) e `data.csv` "
               "do VictimSim (tri e sobr reais). Estados e sobr são os reais; sobr média e desvio são das vítimas salvas da "
               "sequência; desvios populacionais (ddof = 0); custo do trajeto = só a caminhada pelo A\\*. Colunas além das "
-              "do enunciado: *Na sequência* (vítimas que a Fase 2 deu ao socorrista) e *Tempo consumido* (caminhada + "
+              "do enunciado: *Na sequência* (vítimas atribuídas ao socorrista) e *Tempo consumido* (caminhada + "
               "kits, segundo o simulador)."]
     acumulada = {}
     for config, res in resultados.items():
@@ -159,9 +157,8 @@ def gerar():
 
 
 def gerar_unica(nome, arquivo_vitimas):
-    """Tabela 1 e linha acumulada de uma simulação fora das duas configs do enunciado (ex.: o teste cego), em
-    saida/<nome>/tabelas.md e tabela1.csv. Não mexe em saida/tabelas.md (as tabelas do relatório, cenário 410v).
-    Uma regra violada (ex.: agente que não voltou à base) vira aviso, para as tabelas saírem mesmo assim."""
+    """Tabela 1 e linha acumulada de uma simulação fora das configs do enunciado (ex.: o teste cego), em
+    saida/<nome>/. Uma regra violada (ex.: agente que não voltou à base) vira aviso, e as tabelas saem mesmo assim."""
     reais, res = dados_reais(arquivo_vitimas), carregar(nome)
     pasta = os.path.join(SAIDA, nome)
     try:

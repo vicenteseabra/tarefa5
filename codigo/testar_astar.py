@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Verificação do A* (passo 1 da Fase 3), sem simulador, sobre fixtures.mapa_completo(). Uso: python testar_astar.py
+"""Verificação do A*, sem simulador, sobre fixtures.mapa_completo(). Uso: python testar_astar.py
   (a) custo ótimo: igual ao de um Dijkstra independente (escrito aqui, sem reusar o A*) em 200 pares, nos dois sentidos;
   (b) ações coerentes: seguidas a partir da origem, só passam por células do mapa, chegam ao destino e somam o custo;
   (c) heurística consistente (h(n) <= c(n, n') + h(n') em toda aresta) e admissível (h(n) <= h*(n) em toda célula);

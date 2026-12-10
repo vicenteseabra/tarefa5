@@ -1,60 +1,36 @@
 # -*- coding: utf-8 -*-
-"""Constantes e caminhos da Tarefa 5 (projeto final). Único lugar onde isso é definido."""
+"""Constantes e caminhos do sistema. A pasta deste arquivo segue a estrutura do fluxograma do professor:
+cfg/ (agentes), datasets/env/<cenário>/, datasets/vict/<n>v/, vs/ (simulador) e os códigos dos agentes."""
 import os
-import sys
-import numpy as np
 
-# ---- Caminhos -------------------------------------------------------------
-CODIGO = os.path.abspath(os.path.dirname(__file__))
-RAIZ = os.path.abspath(os.path.join(CODIGO, ".."))
-VICTSIM = os.path.join(RAIZ, "VictSim3")             # simulador (fora da entrega; não editar)
-MODELOS = os.path.join(CODIGO, "modelos")
-# T1 (Thiago): rede neural (Pipeline StandardScaler + MLPClassifier), sinais -> tri; o melhor_rn.joblib entregue na T1
-MODELO_TRI = os.path.join(MODELOS, "tri_rn_thiago.joblib")
-# T2 (Pedro): rede neural (MLPRegressor) com MinMaxScaler à parte, sinais -> sobr; melhor_rn.joblib e scaler.joblib da T2
-MODELO_SOBR = os.path.join(MODELOS, "sobr_rn_pedro.joblib")
-SCALER_SOBR = os.path.join(MODELOS, "sobr_scaler_pedro.joblib")
-CFG = os.path.join(RAIZ, "cfg")
-SAIDA = os.path.join(RAIZ, "saida")
+PRJ = os.path.dirname(os.path.abspath(__file__))
+CFG = os.path.join(PRJ, "cfg")
+SAIDA = os.path.join(PRJ, "saida")
+MODELOS = os.path.join(PRJ, "modelos")
+MODELO_TRI = os.path.join(MODELOS, "tri_rn_thiago.joblib")        # T1 (Thiago): StandardScaler + MLPClassifier
+MODELO_SOBR = os.path.join(MODELOS, "sobr_rn_pedro.joblib")       # T2 (Pedro): MLPRegressor...
+SCALER_SOBR = os.path.join(MODELOS, "sobr_scaler_pedro.joblib")   # ...com o MinMaxScaler da T2 à parte
 
-# Cenário 75x75_410v
-# cópia do cenário com o env_config.txt corrigido ("BASE 30, 40" -> "BASE 30,40": o leitor do simulador não aceita o espaço)
-ENV_DIR = os.path.join(RAIZ, "cenario", "75x75_410v")
-ENV_CONFIG = os.path.join(ENV_DIR, "env_config.txt")
-ENV_OBST = os.path.join(ENV_DIR, "env_obst.txt")
-ENV_VICTIMS = os.path.join(ENV_DIR, "env_victims.txt")
-VICT_DATA = os.path.join(VICTSIM, "datasets", "vict", "410v", "data.csv")   # sinais + tri + sobr reais
+# Cenário de referência. O env_config.txt traz "BASE 30,40" sem o espaço do original, que o simulador não aceita.
+ENV_DIR = os.path.join(PRJ, "datasets", "env", "75x75_410v")
+VICT_DIR = os.path.join(PRJ, "datasets", "vict", "410v")
+VICT_DATA = os.path.join(VICT_DIR, "data.csv")        # sinais vitais, tri e sobr reais; a linha i é a vítima i
 
-# Permite `from vs...` funcionar a partir de qualquer módulo que importe este arquivo
-if VICTSIM not in sys.path:
-    sys.path.insert(0, VICTSIM)
-
-# ---- Problema -------------------------------------------------------------
 SEED = 42
-BASE = (30, 40)                 # base em (30, 40); x_rel e y_rel são relativos a ela => base = (0, 0)
 N_EXPLORADORES = N_SOCORRISTAS = 5
-IDADE_CRIANCA = 12              # socorristas 3, 4, 5 só salvam idade > 12
-AGENTES_LIVRES = [1, 2]         # salvam todas as idades
-AGENTES_RESTRITOS = [3, 4, 5]   # só maiores de 12 anos
+IDADE_CRIANCA = 12              # os socorristas 3, 4 e 5 só salvam idade > 12
+AGENTES_LIVRES = [1, 2]
+AGENTES_RESTRITOS = [3, 4, 5]
 DIF_MAX = 3                     # dificuldade das células em ]0, 3]
-NOMES_TRI = {0: "VD", 1: "AM", 2: "VM", 3: "PR"}   # tri 0..3 = verde, amarelo, vermelho, preto
+NOMES_TRI = {0: "VD", 1: "AM", 2: "VM", 3: "PR"}
 
-# Entradas dos modelos (sinais[1:11] de read_vital_signals): idade ... queim
-# (id, gcs, avpu, tri e sobr NÃO são entradas)
+# Entradas dos modelos: sinais[1:11] de read_vital_signals (id, gcs e avpu não entram)
 FEATURES_MODELOS = ["idade", "fc", "fr", "pas", "spo2", "temp", "pr", "sg", "fx", "queim"]
 
-# Configurações do enunciado: (TLIM exploração, TLIM socorro)
-CONFIGS = {"relaxada": (4000, 2000), "restrita": (400, 200)}
+CONFIGS = {"relaxada": (4000, 2000), "restrita": (400, 200)}      # (TLIM exploração, TLIM socorro)
 
-# ---- Planejamento (T3 / T4) ----------------------------------------------
-K_CLUSTERS = 7                  # decisão da T3 (melhor score); com poucas vítimas: min(K_CLUSTERS, n)
-FEATURES_CLUSTER = ["x_rel", "y_rel", "sobr"]      # padronizadas antes do K-Means
-
-# Parâmetros finais do AG (T4, experimentos.py: config C = menor custo médio) e peso distância x prioridade
-AG_PARAMS = dict(pop=200, pc=0.9, pm=0.3, geracoes=500)
-LAMBDA = 1.0
-SEEDS = [42, 43, 44, 45, 46]    # 5 execuções independentes por socorrista; vale a de menor custo
-
-
-def dist_euclidiana(a, b):
-    return float(np.hypot(a[0] - b[0], a[1] - b[1]))
+K_CLUSTERS = 7                  # T3; com menos vítimas, K = nº de vítimas
+FEATURES_CLUSTER = ["x_rel", "y_rel", "sobr"]
+AG_PARAMS = dict(pop=200, pc=0.9, pm=0.3, geracoes=500)            # T4
+LAMBDA = 1.0                    # peso da latência ponderada na aptidão do AG
+SEEDS = [42, 43, 44, 45, 46]    # 5 execuções do AG por socorrista; vale a de menor custo

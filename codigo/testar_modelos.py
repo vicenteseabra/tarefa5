@@ -1,23 +1,21 @@
 # -*- coding: utf-8 -*-
-"""Verificação da troca de modelos (T1 do Thiago, T2 do Pedro). Uso: python testar_modelos.py (~2 s)
-Passa as 1300 vítimas do teste cego do professor (VictSim3/datasets/vict/1300v) pelo mesmo caminho do planejamento
-(planejamento.tabela_vitimas) e confere que as métricas são as que cada um relatou no teste cego da sua tarefa:
-  T1 (Thiago, rede neural): F1 macro 0,9352 (thiago_si/SI-T01-Classificacao-main/resultados/tabelas6_7_8_teste_cego.json)
-  T2 (Pedro, rede neural):  MSE 0,001649 (T02/codigo_fonte_T02/observacoes.md, "MSE da RN 0.001649")
-Ou seja: dentro da T5 os modelos se comportam exatamente como foram entregues."""
+"""Verificação dos modelos da T1 (Thiago) e da T2 (Pedro). Uso: python testar_modelos.py (~2 s)
+Passa as 1300 vítimas do teste cego das tarefas (datasets/vict/1300v) por planejamento.tabela_vitimas e confere que as
+métricas são as que cada um entregou: F1 macro 0,9352 na T1 e MSE 0,001649 na T2. Ou seja, dentro do sistema os
+modelos se comportam como foram entregues."""
 import os
 import sys
 import pandas as pd
 from sklearn.metrics import f1_score, mean_squared_error
-from comum import FEATURES_MODELOS, VICTSIM
+from comum import FEATURES_MODELOS, PRJ
 from planejamento import tabela_vitimas
 
-TESTE_CEGO = os.path.join(VICTSIM, "datasets", "vict", "1300v", "data.csv")
+TESTE_CEGO = os.path.join(PRJ, "datasets", "vict", "1300v", "data.csv")
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     d = pd.read_csv(TESTE_CEGO)
-    # mesmo formato do contrato C1: seq -> ((x, y), sinais), com sinais = [id, idade, ..., queim, gcs, avpu]
+    # mesmo formato que os exploradores entregam: seq -> ((x, y), [id, idade, ..., queim, gcs, avpu])
     vitimas = {i: ((0, 0), [i + 1, *d.loc[i, FEATURES_MODELOS], d.gcs[i], d.avpu[i]]) for i in d.index}
     v = tabela_vitimas(vitimas)
     f1 = f1_score(d.tri, v.tri.loc[d.index], average="macro")
