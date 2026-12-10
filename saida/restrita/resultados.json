@@ -8,52 +8,55 @@
   "SOC_1": {
    "estado": "ENDED",
    "tlim": 200.0,
-   "consumido": 199.52499999999998,
+   "consumido": 140.5,
    "encontradas": [],
    "salvas": [
-    107,
-    149,
-    200,
-    291
+    1,
+    2,
+    63,
+    95
    ],
-   "sequencia": [
-    149,
-    107,
-    200,
-    291,
-    290,
-    372,
-    385,
-    397,
-    398,
-    400,
-    407,
-    409,
-    395,
-    388,
-    221
+   "sequencias": [
+    {
+     "seq": 1,
+     "vitimas": [
+      95,
+      63,
+      1,
+      2
+     ],
+     "socorridas": [
+      95,
+      63,
+      1,
+      2
+     ],
+     "puladas": [],
+     "custo_trajeto": 136.5
+    },
+    {
+     "seq": 2,
+     "vitimas": [
+      397
+     ],
+     "socorridas": [],
+     "puladas": [
+      397
+     ],
+     "custo_trajeto": 0.0
+    }
    ],
    "socorridas": [
-    149,
-    107,
-    200,
-    291
+    95,
+    63,
+    1,
+    2
    ],
    "puladas": [
-    290,
-    372,
-    385,
-    397,
-    398,
-    400,
-    407,
-    409,
-    395,
-    388,
-    221
+    397
    ],
-   "custo_trajeto": 195.52499999999998,
-   "tempo_planejado": 199.52499999999998
+   "custo_trajeto": 136.5,
+   "tempo_planejado": 140.5
   },
   "SOC_2": {
    "estado": "ENDED",
@@ -63,35 +66,50 @@
    "salvas": [
     156
    ],
-   "sequencia": [
-    156,
-    2,
-    1,
-    5,
-    63,
-    95,
-    106,
-    115,
-    116,
-    183,
-    171,
-    170
+   "sequencias": [
+    {
+     "seq": 3,
+     "vitimas": [
+      156
+     ],
+     "socorridas": [
+      156
+     ],
+     "puladas": [],
+     "custo_trajeto": 142.17499999999995
+    },
+    {
+     "seq": 4,
+     "vitimas": [
+      200,
+      107
+     ],
+     "socorridas": [],
+     "puladas": [
+      200,
+      107
+     ],
+     "custo_trajeto": 0.0
+    },
+    {
+     "seq": 5,
+     "vitimas": [
+      388
+     ],
+     "socorridas": [],
+     "puladas": [
+      388
+     ],
+     "custo_trajeto": 0.0
+    }
    ],
    "socorridas": [
     156
    ],
    "puladas": [
-    2,
-    1,
-    5,
-    63,
-    95,
-    106,
-    115,
-    116,
-    183,
-    171,
-    170
+    200,
+    107,
+    388
    ],
    "custo_trajeto": 142.17499999999995,
    "tempo_planejado": 143.17499999999995
@@ -99,59 +117,168 @@
   "SOC_3": {
    "estado": "ENDED",
    "tlim": 200.0,
-   "consumido": 181.43,
+   "consumido": 199.755,
    "encontradas": [],
    "salvas": [
-    218,
-    282,
-    347,
-    402
+    149,
+    153,
+    221,
+    290,
+    291,
+    372
    ],
-   "sequencia": [
-    218,
-    282,
-    402,
-    347,
-    184
+   "sequencias": [
+    {
+     "seq": 6,
+     "vitimas": [
+      153,
+      149,
+      221
+     ],
+     "socorridas": [
+      153,
+      149,
+      221
+     ],
+     "puladas": [],
+     "custo_trajeto": 51.39999999999998
+    },
+    {
+     "seq": 7,
+     "vitimas": [
+      291,
+      290,
+      372,
+      385,
+      398,
+      400
+     ],
+     "socorridas": [
+      291,
+      290,
+      372
+     ],
+     "puladas": [
+      385,
+      398,
+      400
+     ],
+     "custo_trajeto": 142.35500000000002
+    },
+    {
+     "seq": 8,
+     "vitimas": [
+      166,
+      126
+     ],
+     "socorridas": [],
+     "puladas": [
+      166,
+      126
+     ],
+     "custo_trajeto": 0.0
+    }
    ],
    "socorridas": [
-    218,
-    282,
-    402,
-    347
+    153,
+    149,
+    221,
+    291,
+    290,
+    372
    ],
    "puladas": [
-    184
+    385,
+    398,
+    400,
+    166,
+    126
    ],
-   "custo_trajeto": 177.42999999999998,
-   "tempo_planejado": 181.42999999999998
+   "custo_trajeto": 193.755,
+   "tempo_planejado": 199.755
   },
   "SOC_4": {
    "estado": "ENDED",
    "tlim": 200.0,
-   "consumido": 101.275,
+   "consumido": 165.525,
    "encontradas": [],
    "salvas": [
-    126,
-    153,
-    166,
-    177
-   ],
-   "sequencia": [
+    5,
+    106,
+    115,
+    116,
+    170,
+    171,
     177,
-    153,
-    126,
-    166
+    183,
+    218
+   ],
+   "sequencias": [
+    {
+     "seq": 9,
+     "vitimas": [
+      170,
+      171,
+      183,
+      116,
+      115,
+      106,
+      5
+     ],
+     "socorridas": [
+      170,
+      171,
+      183,
+      116,
+      115,
+      106,
+      5
+     ],
+     "puladas": [],
+     "custo_trajeto": 127.625
+    },
+    {
+     "seq": 10,
+     "vitimas": [
+      177,
+      218,
+      282,
+      402,
+      347,
+      184
+     ],
+     "socorridas": [
+      177,
+      218
+     ],
+     "puladas": [
+      282,
+      402,
+      347,
+      184
+     ],
+     "custo_trajeto": 28.899999999999977
+    }
    ],
    "socorridas": [
+    170,
+    171,
+    183,
+    116,
+    115,
+    106,
+    5,
     177,
-    153,
-    126,
-    166
+    218
    ],
-   "puladas": [],
-   "custo_trajeto": 97.27499999999998,
-   "tempo_planejado": 101.27499999999998
+   "puladas": [
+    282,
+    402,
+    347,
+    184
+   ],
+   "custo_trajeto": 156.52499999999998,
+   "tempo_planejado": 165.52499999999998
   },
   "SOC_5": {
    "estado": "ENDED",
@@ -163,12 +290,42 @@
     279,
     296
    ],
-   "sequencia": [
-    225,
-    279,
-    296,
-    408,
-    405
+   "sequencias": [
+    {
+     "seq": 11,
+     "vitimas": [
+      225,
+      279,
+      296,
+      408,
+      405
+     ],
+     "socorridas": [
+      225,
+      279,
+      296
+     ],
+     "puladas": [
+      408,
+      405
+     ],
+     "custo_trajeto": 128.52499999999998
+    },
+    {
+     "seq": 12,
+     "vitimas": [
+      395,
+      409,
+      407
+     ],
+     "socorridas": [],
+     "puladas": [
+      395,
+      409,
+      407
+     ],
+     "custo_trajeto": 0.0
+    }
    ],
    "socorridas": [
     225,
@@ -177,7 +334,10 @@
    ],
    "puladas": [
     408,
-    405
+    405,
+    395,
+    409,
+    407
    ],
    "custo_trajeto": 128.52499999999998,
    "tempo_planejado": 131.52499999999998
