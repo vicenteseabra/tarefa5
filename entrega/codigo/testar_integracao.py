@@ -7,9 +7,10 @@ Sem argumento roda as duas. Roda exploração + planejamento + socorro sem janel
   (3) o tempo consumido no simulador (TLIM − rtime) é igual ao tempo total planejado (caminhada A* + kits);
   (4) salvas ⊆ encontradas; socorristas 3, 4 e 5 só salvaram maiores de 12 anos (idade real do simulador).
 Falha com AssertionError se algo não vale."""
+import os
 import sys
 from main import NOMES_ESTADO, rodar   # primeiro: configura o pygame sem janela antes de importá-lo
-from comum import AGENTES_RESTRITOS, CONFIGS, IDADE_CRIANCA
+from comum import AGENTES_RESTRITOS, CONFIGS, ENV_DIR, IDADE_CRIANCA, VICT_DATA
 
 TOL = 1e-9
 
@@ -45,7 +46,8 @@ def conferir(env, mestre, config):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     for config in [a for a in sys.argv[1:] if a in CONFIGS] or ["restrita", "relaxada"]:
-        env, mestre = rodar(config)
+        env, mestre = rodar(config, CONFIGS[config], ENV_DIR, os.path.dirname(VICT_DATA))
         conferir(env, mestre, config)
     print("\nOK: nenhum DEAD; salvas == planejadas; tempo consumido == planejado; salvas ⊆ encontradas; restritos sem criança")

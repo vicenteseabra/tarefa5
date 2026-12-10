@@ -9,6 +9,7 @@ Entradas: fixtures.mapa_completo(), fixtures.vitimas_reais() e as sequências da
   (4) corte: cada vítima pulada de fato não cabia (ida + kit + volta) no momento em que foi recusada;
   (5) casos limite: sequência vazia; TLIM 0.
 Falha com AssertionError se algo não vale."""
+import sys
 import time
 from comum import CONFIGS
 from fixtures import custos_cfg, mapa_completo, vitimas_reais
@@ -50,6 +51,7 @@ def conferir(plano, astar, vitimas, sequencia, tlim, kit):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     custos = custos_cfg()
     kit = custos["COST_FIRST_AID"]
     astar = AEstrela(mapa_completo(), custos["COST_LINE"], custos["COST_DIAG"])

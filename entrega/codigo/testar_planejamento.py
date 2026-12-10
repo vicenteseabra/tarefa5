@@ -1,9 +1,16 @@
 # -*- coding: utf-8 -*-
-"""Verificação da Fase 2 sem simulador (seção 7 do plano). Uso: python testar_planejamento.py
-Falha com AssertionError se alguma regra do contrato C2 for violada."""
+"""Verificação da Fase 2 sem simulador (seção 7 do plano). Uso: python testar_planejamento.py (~3 min)
+(1) Contrato C2 com 0, 1, 2, 3 e 8 vítimas e com as 410 vítimas reais, usando os modelos da T5 (T1 do Thiago, T2 do Pedro).
+(2) Fidelidade da T3 e da T4 do Vicente: com as entradas que ele usou (os modelos CART dele, em origem/t1 e origem/t2),
+    o planejamento tem de reproduzir exatamente as sequências que ele entregou na T4 (origem/t4/cluster_ag*.txt).
+Falha com AssertionError se alguma regra for violada."""
 import os
+import sys
 import time
+import joblib
 import numpy as np
+from sklearn.preprocessing import FunctionTransformer
+import planejamento
 from comum import AGENTES_RESTRITOS, CODIGO, IDADE_CRIANCA, LAMBDA
 from fixtures import vitimas_reais
 from planejamento import AGENTES, planejar, tabela_vitimas
@@ -27,7 +34,14 @@ def sequencias_t4():
             for ag in AGENTES}
 
 
+def modelos_da_t4():
+    """Os modelos com que o Vicente gerou as sequências da T4: CART da T1 e CART da T2 (sem normalização)."""
+    return (joblib.load(os.path.join(CODIGO, "origem", "t1", "melhor_cart.joblib")),
+            joblib.load(os.path.join(CODIGO, "origem", "t2", "melhor_cart.joblib")), FunctionTransformer())
+
+
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     vitimas = vitimas_reais()
 
     # casos limite
@@ -49,6 +63,7 @@ if __name__ == "__main__":
         custo, D, L = avaliar_rota(C, vit.loc[plano[ag], "sobr"].to_numpy(float), np.arange(len(C)), LAMBDA)
         print(f"  socorrista {ag}: {len(plano[ag]):3d} vítimas, custo AG {custo:.0f} (D={D:.0f}, L={L:.0f})")
 
-    # regressão: com as mesmas entradas, a Fase 2 tem de reproduzir a T4 exatamente
-    assert plano == sequencias_t4(), "sequências diferentes das da T4"
-    print("OK: sequências idênticas às da T4 (origem/t4/cluster_ag*.txt)")
+    # regressão: com as mesmas entradas da T4 do Vicente (os modelos CART dele), a Fase 2 tem de reproduzi-la exatamente
+    planejamento._modelos = modelos_da_t4
+    assert planejar(vitimas) == sequencias_t4(), "sequências diferentes das da T4"
+    print("OK: com os modelos CART do Vicente, sequências idênticas às da T4 dele (origem/t4/cluster_ag*.txt)")

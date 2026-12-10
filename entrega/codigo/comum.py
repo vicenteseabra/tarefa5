@@ -9,8 +9,11 @@ CODIGO = os.path.abspath(os.path.dirname(__file__))
 RAIZ = os.path.abspath(os.path.join(CODIGO, ".."))
 VICTSIM = os.path.join(RAIZ, "VictSim3")             # simulador (fora da entrega; não editar)
 MODELOS = os.path.join(CODIGO, "modelos")
-MODELO_TRI = os.path.join(MODELOS, "tri_cart.joblib")      # T1 (CART): sinais -> tri
-MODELO_SOBR = os.path.join(MODELOS, "sobr_cart.joblib")    # T2 (CART): sinais -> sobr
+# T1 (Thiago): rede neural (Pipeline StandardScaler + MLPClassifier), sinais -> tri; o melhor_rn.joblib entregue na T1
+MODELO_TRI = os.path.join(MODELOS, "tri_rn_thiago.joblib")
+# T2 (Pedro): rede neural (MLPRegressor) com MinMaxScaler à parte, sinais -> sobr; melhor_rn.joblib e scaler.joblib da T2
+MODELO_SOBR = os.path.join(MODELOS, "sobr_rn_pedro.joblib")
+SCALER_SOBR = os.path.join(MODELOS, "sobr_scaler_pedro.joblib")
 CFG = os.path.join(RAIZ, "cfg")
 SAIDA = os.path.join(RAIZ, "saida")
 

@@ -21,9 +21,9 @@ CASAS = {"sobr média": 4, "sobr desvio": 4, "% Ve": 1, "% Vs": 1, "Sobreposiç�
 
 
 # ---- dados -------------------------------------------------------------------------------------------------------
-def dados_reais():
-    """idade, tri e sobr reais, indexados por seq."""
-    return pd.read_csv(VICT_DATA)[["idade", "tri", "sobr"]]
+def dados_reais(arquivo=VICT_DATA):
+    """idade, tri e sobr reais, indexados por seq (data.csv das vítimas; padrão: o 410v do cenário de referência)."""
+    return pd.read_csv(arquivo)[["idade", "tri", "sobr"]]
 
 
 def carregar(config):
@@ -154,6 +154,30 @@ def gerar():
         partes += ["## Relaxada × restrita (apoio ao item 3a)", markdown(comparacao(resultados, acumulada))]
     texto = "\n\n".join(partes) + "\n"
     with open(os.path.join(SAIDA, "tabelas.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(texto)
+    return texto
+
+
+def gerar_unica(nome, arquivo_vitimas):
+    """Tabela 1 e linha acumulada de uma simulação fora das duas configs do enunciado (ex.: o teste cego), em
+    saida/<nome>/tabelas.md e tabela1.csv. Não mexe em saida/tabelas.md (as tabelas do relatório, cenário 410v).
+    Uma regra violada (ex.: agente que não voltou à base) vira aviso, para as tabelas saírem mesmo assim."""
+    reais, res = dados_reais(arquivo_vitimas), carregar(nome)
+    pasta = os.path.join(SAIDA, nome)
+    try:
+        conferir(res, reais)
+        aviso = []
+    except AssertionError as e:
+        aviso = [f"**ATENÇÃO:** {e}"]
+        print(f"ATENÇÃO: {e}")
+    t1 = tabela1(res, reais)
+    t1.to_csv(os.path.join(pasta, "tabela1.csv"), index=False)
+    partes = [f"# Resultados da simulação `{nome}` (TLIM exploração = {res['tlim_exploracao']:g}, "
+              f"socorro = {res['tlim_socorro']:g}; {res['n_vitimas']} vítimas no ambiente)", *aviso,
+              "## Tabela 1: resultados de socorro", markdown(t1, rodape=media_desvio(t1)),
+              "## Resultados acumulados", markdown(pd.DataFrame([linha_acumulada(res, reais)]))]
+    texto = "\n\n".join(partes) + "\n"
+    with open(os.path.join(pasta, "tabelas.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(texto)
     return texto
 
