@@ -6,15 +6,16 @@ import os
 import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(AQUI, "codigo"))
+sys.path.insert(0, os.path.join(AQUI, "..", "codigo"))
 config = sys.argv[1] if len(sys.argv) > 1 else "restrita"
 saida = sys.argv[2] if len(sys.argv) > 2 else AQUI
 sys.argv = [sys.argv[0]]                      # main.py lê sys.argv (--janela); sem argumentos = sem tela
 
 import main                                    # noqa: E402  (coloca VictSim3 no sys.path e define SDL dummy)
 
-env, mestre = main.rodar(config)
-dados = main.coletar(env, mestre, config)
+tlims = main.CONFIGS[config]
+env, mestre = main.rodar(config, tlims, main.ENV_DIR, os.path.dirname(main.VICT_DATA))   # só regrava cfg/<config>
+dados = main.coletar(env, mestre, config, tlims)
 
 mapa = {f"{x},{y}": [dif, seq] for (x, y), (dif, seq, _) in mestre.map.map_data.items()}
 vitimas = {int(s): [list(pos), sinais] for s, (pos, sinais) in mestre.victims.items()}

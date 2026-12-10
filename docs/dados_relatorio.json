@@ -135,44 +135,44 @@
     {
      "Seq.": 1,
      "Agente": 1,
-     "VD": 54,
-     "AM": 52,
-     "VM": 22,
-     "PR": 3,
-     "Total": 131,
-     "Custo trajeto A*": 802.0300000000003,
-     "sobr média": 0.8017557251908397,
-     "sobr desvio": 0.17169332199700496,
-     "Na sequência": 131,
-     "Tempo consumido": 933.0299999999995
+     "VD": 41,
+     "AM": 50,
+     "VM": 30,
+     "PR": 9,
+     "Total": 130,
+     "Custo trajeto A*": 556.5450000000004,
+     "sobr média": 0.7336153846153847,
+     "sobr desvio": 0.21280906518485548,
+     "Na sequência": 130,
+     "Tempo consumido": 686.5450000000003
     },
     {
      "Seq.": 2,
      "Agente": 2,
-     "VD": 41,
-     "AM": 51,
-     "VM": 29,
-     "PR": 10,
-     "Total": 131,
-     "Custo trajeto A*": 653.4049999999997,
-     "sobr média": 0.7354198473282443,
-     "sobr desvio": 0.21233798329095127,
-     "Na sequência": 131,
-     "Tempo consumido": 784.4050000000002
+     "VD": 54,
+     "AM": 53,
+     "VM": 18,
+     "PR": 4,
+     "Total": 129,
+     "Custo trajeto A*": 920.3749999999991,
+     "sobr média": 0.8093023255813954,
+     "sobr desvio": 0.16700362548407213,
+     "Na sequência": 129,
+     "Tempo consumido": 1049.3749999999998
     },
     {
      "Seq.": 3,
      "Agente": 3,
      "VD": 0,
      "AM": 0,
-     "VM": 9,
+     "VM": 10,
      "PR": 17,
-     "Total": 26,
-     "Custo trajeto A*": 203.60000000000022,
-     "sobr média": 0.28807692307692306,
-     "sobr desvio": 0.11087134716103063,
-     "Na sequência": 26,
-     "Tempo consumido": 229.60000000000014
+     "Total": 27,
+     "Custo trajeto A*": 241.39000000000064,
+     "sobr média": 0.29666666666666663,
+     "sobr desvio": 0.11728408057172787,
+     "Na sequência": 27,
+     "Tempo consumido": 268.3900000000003
     },
     {
      "Seq.": 4,
@@ -180,36 +180,36 @@
      "VD": 0,
      "AM": 0,
      "VM": 20,
-     "PR": 42,
-     "Total": 62,
-     "Custo trajeto A*": 344.64500000000044,
-     "sobr média": 0.297741935483871,
-     "sobr desvio": 0.113612518546362,
-     "Na sequência": 62,
-     "Tempo consumido": 406.645
+     "PR": 43,
+     "Total": 63,
+     "Custo trajeto A*": 348.3400000000003,
+     "sobr média": 0.2958730158730159,
+     "sobr desvio": 0.11510705742343641,
+     "Na sequência": 63,
+     "Tempo consumido": 411.34000000000015
     },
     {
      "Seq.": 5,
      "Agente": 5,
      "VD": 0,
      "AM": 0,
-     "VM": 23,
-     "PR": 19,
-     "Total": 42,
-     "Custo trajeto A*": 254.37499999999972,
-     "sobr média": 0.3795238095238095,
-     "sobr desvio": 0.15809810668653967,
-     "Na sequência": 42,
-     "Tempo consumido": 296.375
+     "VM": 25,
+     "PR": 18,
+     "Total": 43,
+     "Custo trajeto A*": 268.3500000000001,
+     "sobr média": 0.3916279069767441,
+     "sobr desvio": 0.15747912718919424,
+     "Na sequência": 43,
+     "Tempo consumido": 311.35000000000014
     }
    ],
    "media": {
     "Total": 78.4,
-    "Custo": 451.61100000000005
+    "Custo": 467.0000000000001
    },
    "desvio": {
-    "Total": 44.43692158554641,
-    "Custo": 234.67744457872385
+    "Total": 43.255519878970354,
+    "Custo": 252.19400779955055
    },
    "puladas": {
     "1": 0,
@@ -219,11 +219,11 @@
     "5": 0
    },
    "sobra": {
-    "1": 1066.9700000000005,
-    "2": 1215.5949999999998,
-    "3": 1770.3999999999999,
-    "4": 1593.355,
-    "5": 1703.625
+    "1": 1313.4549999999997,
+    "2": 950.6250000000002,
+    "3": 1731.6099999999997,
+    "4": 1588.6599999999999,
+    "5": 1688.6499999999999
    },
    "estados": [
     "ENDED"
@@ -234,30 +234,30 @@
     {
      "Seq.": 1,
      "Agente": 1,
-     "VD": 1,
-     "AM": 3,
+     "VD": 6,
+     "AM": 5,
      "VM": 0,
      "PR": 0,
-     "Total": 4,
-     "Custo trajeto A*": 195.52499999999998,
-     "sobr média": 0.79,
-     "sobr desvio": 0.11683321445547924,
+     "Total": 11,
+     "Custo trajeto A*": 154.5,
+     "sobr média": 0.8899999999999999,
+     "sobr desvio": 0.05204892803018048,
      "Na sequência": 15,
-     "Tempo consumido": 199.52499999999998
+     "Tempo consumido": 165.5
     },
     {
      "Seq.": 2,
      "Agente": 2,
-     "VD": 0,
-     "AM": 0,
-     "VM": 1,
+     "VD": 2,
+     "AM": 2,
+     "VM": 3,
      "PR": 0,
-     "Total": 1,
-     "Custo trajeto A*": 142.17499999999995,
-     "sobr média": 0.45,
-     "sobr desvio": 0.0,
-     "Na sequência": 12,
-     "Tempo consumido": 143.17499999999998
+     "Total": 7,
+     "Custo trajeto A*": 190.54999999999995,
+     "sobr média": 0.71,
+     "sobr desvio": 0.20007141582087987,
+     "Na sequência": 13,
+     "Tempo consumido": 197.54999999999998
     },
     {
      "Seq.": 3,
@@ -265,27 +265,27 @@
      "VD": 0,
      "AM": 0,
      "VM": 0,
-     "PR": 4,
-     "Total": 4,
-     "Custo trajeto A*": 177.42999999999998,
-     "sobr média": 0.225,
-     "sobr desvio": 0.033541019662496854,
-     "Na sequência": 5,
-     "Tempo consumido": 181.43
+     "PR": 5,
+     "Total": 5,
+     "Custo trajeto A*": 179.07999999999996,
+     "sobr média": 0.21600000000000003,
+     "sobr desvio": 0.03498571136907181,
+     "Na sequência": 6,
+     "Tempo consumido": 184.07999999999998
     },
     {
      "Seq.": 4,
      "Agente": 4,
      "VD": 0,
      "AM": 0,
-     "VM": 2,
-     "PR": 2,
-     "Total": 4,
-     "Custo trajeto A*": 97.27499999999998,
-     "sobr média": 0.3,
-     "sobr desvio": 0.13583077707206126,
-     "Na sequência": 4,
-     "Tempo consumido": 101.275
+     "VM": 1,
+     "PR": 1,
+     "Total": 2,
+     "Custo trajeto A*": 86.125,
+     "sobr média": 0.255,
+     "sobr desvio": 0.07500000000000001,
+     "Na sequência": 2,
+     "Tempo consumido": 88.125
     },
     {
      "Seq.": 5,
@@ -303,25 +303,25 @@
     }
    ],
    "media": {
-    "Total": 3.2,
-    "Custo": 148.18599999999998
+    "Total": 5.6,
+    "Custo": 147.75599999999997
    },
    "desvio": {
-    "Total": 1.16619037896906,
-    "Custo": 34.959431974790434
+    "Total": 3.1999999999999997,
+    "Custo": 37.486564179716424
    },
    "puladas": {
-    "1": 11,
-    "2": 11,
+    "1": 4,
+    "2": 6,
     "3": 1,
     "4": 0,
     "5": 2
    },
    "sobra": {
-    "1": 0.47500000000002274,
-    "2": 56.82500000000002,
-    "3": 18.569999999999993,
-    "4": 98.725,
+    "1": 34.5,
+    "2": 2.450000000000017,
+    "3": 15.920000000000016,
+    "4": 111.875,
     "5": 68.475
    },
    "estados": [
@@ -356,13 +356,13 @@
    "Total Ve": 41,
    "% Ve": 10.0,
    "Sobreposição": 0.2195121951219512,
-   "Vs VD": 1,
-   "Vs AM": 3,
-   "Vs VM": 6,
+   "Vs VD": 8,
+   "Vs AM": 7,
+   "Vs VM": 7,
    "Vs PR": 6,
-   "Total Vs": 16,
-   "% Vs": 3.902439024390244,
-   "Vs/Ve": 0.3902439024390244
+   "Total Vs": 28,
+   "% Vs": 6.829268292682927,
+   "Vs/Ve": 0.6829268292682927
   }
  },
  "celulas": {
@@ -397,20 +397,20 @@
   {
    "Grandeza": "Vs (salvas)",
    "Relaxada": 392,
-   "Restrita": 16,
-   "Relaxada / Restrita": 24.5
+   "Restrita": 28,
+   "Relaxada / Restrita": 14.0
   },
   {
    "Grandeza": "Vs/Ve",
    "Relaxada": 1.0,
-   "Restrita": 0.3902439024390244,
-   "Relaxada / Restrita": 2.5625
+   "Restrita": 0.6829268292682927,
+   "Relaxada / Restrita": 1.4642857142857142
   },
   {
    "Grandeza": "Custo A* somado dos 5 socorristas",
-   "Relaxada": 2258.0550000000003,
-   "Restrita": 740.9299999999998,
-   "Relaxada / Restrita": 3.047595589326928
+   "Relaxada": 2335.0000000000005,
+   "Restrita": 738.7799999999999,
+   "Relaxada / Restrita": 3.16061615095157
   }
  ]
 }
