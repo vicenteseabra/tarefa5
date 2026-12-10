@@ -4,7 +4,7 @@
     planejar(vitimas) -> {1..5: [seq, ...]}       função pura, sem simulador
 
 Etapas, cada uma vinda de uma tarefa anterior:
-  1. T1 e T2 (CART): prevê tri e sobr a partir dos sinais vitais (idade ... queim).
+  1. T1 (rede neural do Thiago) e T2 (rede neural do Pedro): preveem tri e sobr a partir dos sinais vitais (idade ... queim).
   2. T3 (K-Means): agrupa por (x_rel, y_rel, sobr) padronizados, K = min(K_CLUSTERS, nº de vítimas).
   3. T3/T4 (atribuicao.py): clusters -> socorristas; os restritos (3, 4, 5) só recebem maiores de 12 anos.
   4. T4 (ag.py): um AG por socorrista ordena as suas vítimas; vale a melhor de SEEDS execuções.
@@ -19,7 +19,7 @@ import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 from comum import (AGENTES_LIVRES, AGENTES_RESTRITOS, AG_PARAMS, FEATURES_CLUSTER, FEATURES_MODELOS, K_CLUSTERS,
-                   LAMBDA, MODELO_SOBR, MODELO_TRI, SEED, SEEDS)
+                   LAMBDA, MODELO_SOBR, MODELO_TRI, SCALER_SOBR, SEED, SEEDS)
 from atribuicao import atribuir, tabela_atribuicao, verificar
 from ag import executar_ag
 
@@ -29,7 +29,9 @@ COLUNAS = ["x_rel", "y_rel", "idade", "tri", "sobr"]
 
 @functools.cache
 def _modelos():
-    return joblib.load(MODELO_TRI), joblib.load(MODELO_SOBR)
+    """Classificador da T1 (Thiago: Pipeline, recebe os sinais crus) e regressor da T2 (Pedro: MLPRegressor, recebe os
+    sinais já normalizados pelo MinMaxScaler da própria T2)."""
+    return joblib.load(MODELO_TRI), joblib.load(MODELO_SOBR), joblib.load(SCALER_SOBR)
 
 
 def tabela_vitimas(vitimas):
@@ -38,11 +40,12 @@ def tabela_vitimas(vitimas):
         return pd.DataFrame(columns=COLUNAS, index=pd.Index([], name="seq"))
     seqs = sorted(vitimas)
     X = pd.DataFrame([vitimas[s][1][1:11] for s in seqs], columns=FEATURES_MODELOS, index=pd.Index(seqs, name="seq"))
-    tri, sobr = _modelos()
+    tri, sobr, scaler = _modelos()
     v = pd.DataFrame({"x_rel": [vitimas[s][0][0] for s in seqs], "y_rel": [vitimas[s][0][1] for s in seqs],
                       "idade": X.idade}, index=X.index)
     v["tri"] = tri.predict(X).astype(int)
-    v["sobr"] = sobr.predict(X)
+    # sobr é probabilidade e a rede não limita a saída: limitada a [0, 1], como o Pedro fez ao usar o modelo na T3 e na T4
+    v["sobr"] = np.clip(sobr.predict(scaler.transform(X)), 0.0, 1.0)
     return v
 
 
