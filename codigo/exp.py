@@ -2,8 +2,8 @@
 """Explorador DFS online (Fase 1).
 
 Cada explorador faz uma busca em profundidade a partir da base, sem conhecer o ambiente: olha os 8 vizinhos
-(`check_walls_and_lim`, sem custo de tempo), anda para o primeiro livre e ainda não visitado na SUA ordem de
-prioridade de direções, e quando não há vizinho novo (beco) desempilha e dá o passo inverso (backtrack).
+(`check_walls_and_lim`, sem custo de tempo), anda para o primeiro livre, ainda não visitado e dentro do SEU setor, na
+sua ordem de direções, e quando não há vizinho novo (beco) desempilha e dá o passo inverso (backtrack).
 O próprio backtrack já é o caminho de volta; por isso a pilha só guarda passos da raiz até a posição atual.
 
 Retorno à base: o simulador cobra `custo base do passo × dificuldade da célula de DESTINO`. Voltar de B para A custa a
@@ -11,18 +11,37 @@ dificuldade de A (já conhecida no Map; a da base é 1). Assim, ao empilhar o pa
 o custo exato de B->A, e ao desempilhar subtrai-se. Quando a folga `rtime - custo_volta` não comporta mais um passo
 no pior caso (dificuldade DIF_MAX) + leitura + volta desse passo, o explorador passa a só desempilhar.
 
-Coordenação (sem comunicação): o explorador i (0..4) começa a varrer as direções em (i*8)//5 (0, 1, 3, 4, 6) e segue
-em ordem circular, de modo que cada um abre caminho para um setor diferente a partir da base."""
+Coordenação (sem comunicação), modo setor: a área em volta da base é dividida em N_EXPLORADORES fatias de ângulo
+igual (72° com 5 exploradores), como uma pizza. A fatia do explorador i é centrada na direção 72°·i, com o ângulo medido
+a partir da base, no sentido horário, a partir de "cima" (0° = cima, 90° = direita). O explorador só AVANÇA para células
+da sua fatia; as 8 vizinhas da base valem para todos, para ele conseguir sair da base. As direções são testadas a partir
+da mais próxima do centro da fatia, no sentido horário. O backtrack é sempre o passo inverso de um passo já dado e
+nunca é bloqueado pela fatia (as ações continuam reversíveis, como a DFS online exige)."""
+import math
 import comum   # coloca VictSim3 no sys.path
 from comum import DIF_MAX, N_EXPLORADORES
 from vs.abstract_agent import AbstAgent
 from vs.constants import VS
 from mapa import Map
 
+RAIO_LIVRE = 1      # células a até 1 passo da base (as 8 vizinhas) pertencem a todos os setores
+
+
+def setor(indice, n_exploradores=N_EXPLORADORES):
+    """Fatia do explorador `indice` (0..n-1): (ângulo onde começa, largura), em graus. Centrada em largura·indice."""
+    largura = 360 / n_exploradores
+    return (largura * indice - largura / 2) % 360, largura
+
+
+def angulo(x, y):
+    """Ângulo da posição (x, y), relativa à base, em graus no sentido horário a partir de "cima" (y cresce para baixo)."""
+    return math.degrees(math.atan2(x, -y)) % 360
+
 
 def ordem_direcoes(indice, n_exploradores=N_EXPLORADORES):
-    """Permutação circular das 8 direções começando em (indice*8)//n_exploradores. indice: 0..n-1."""
-    inicio = (indice * 8) // n_exploradores
+    """As 8 direções (índices de AC_INCR: 0 = cima, sentido horário, 45° cada) a partir da mais próxima do centro da
+    fatia do explorador, no sentido horário."""
+    inicio = round(360 / n_exploradores * indice / 45) % 8
     return [(inicio + k) % 8 for k in range(8)]
 
 
@@ -32,12 +51,13 @@ class Explorer(AbstAgent):
         @param env: referência ao ambiente
         @param config_file: caminho do arquivo de configuração do explorador
         @param resc: socorrista mestre, que recebe o mapa e as vítimas ao final
-        @param indice: 0..N_EXPLORADORES-1, define a prioridade de direções
+        @param indice: 0..N_EXPLORADORES-1, define o setor e a ordem de direções
         """
         super().__init__(env, config_file)
         self.set_state(VS.ACTIVE)
         self.resc = resc
         self.ordem = ordem_direcoes(indice)
+        self.setor_inicio, self.setor_largura = setor(indice)
         self.x = 0                  # posição relativa à base
         self.y = 0
         self.map = Map()
@@ -54,11 +74,18 @@ class Explorer(AbstAgent):
     def _custo_base(self, dx, dy):
         return self.COST_DIAG if (dx != 0 and dy != 0) else self.COST_LINE
 
+    def _no_setor(self, x, y):
+        """A célula (x, y), relativa à base, é do setor deste explorador (ou vizinha da base, que é de todos)?"""
+        if max(abs(x), abs(y)) <= RAIO_LIVRE:
+            return True
+        return (angulo(x, y) - self.setor_inicio) % 360 < self.setor_largura
+
     def _proximo_passo(self, obstaculos):
-        """Primeiro vizinho livre e não visitado na ordem de prioridade do explorador; None se for beco."""
+        """Primeiro vizinho livre, não visitado e do setor, na ordem de direções do explorador; None se for beco."""
         for d in self.ordem:
             dx, dy = self.AC_INCR[d]
-            if obstaculos[d] == VS.CLEAR and (self.x + dx, self.y + dy) not in self.visitadas:
+            nx, ny = self.x + dx, self.y + dy
+            if obstaculos[d] == VS.CLEAR and (nx, ny) not in self.visitadas and self._no_setor(nx, ny):
                 return dx, dy
         return None
 

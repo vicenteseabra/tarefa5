@@ -17,7 +17,7 @@ Enunciado: [Tar5_enunciado_proj_final.pdf](Tar5_enunciado_proj_final.pdf)
 
 | Fase | O que faz | Módulos |
 |---|---|---|
-| 1. Exploração | 5 exploradores com DFS online, retorno à base, mapa e vítimas fundidos pelo mestre | `exp.py`, `mapa.py`, `metricas_exp.py` |
+| 1. Exploração | 5 exploradores com DFS online em setores, retorno à base, mapa e vítimas fundidos pelo mestre | `exp.py`, `mapa.py`, `metricas_exp.py` |
 | 2. Planejamento | Classificação (T1) e regressão (T2) com redes neurais, K-Means (T3), atribuição de clusters e AG de sequenciamento (T4) | `planejamento.py`, `atribuicao.py`, `ag.py`, `modelos/` |
 | 3. Socorro e resultados | A\*, corte por tempo, retorno à base, duas configurações e tabelas | `astar.py`, `soc.py`, `main.py`, `gerar_cfg.py`, `resultados.py` |
 
@@ -29,7 +29,7 @@ Cada item usa o trabalho individual de um integrante, como foi entregue; o códi
 
 | Item do relatório | Técnica | Propositor | Onde está |
 |---|---|---|---|
-| 1a Exploração | DFS online, cada explorador começa numa direção | Vicente | `exp.py` |
+| 1a Exploração | DFS online em setores: cada explorador só avança na sua fatia de 72° em volta da base | Vicente (DFS e retorno); modo setor: Pedro | `exp.py` |
 | 1b T1 Classificação | Rede neural (MLP com StandardScaler) | Thiago | `modelos/tri_rn_thiago.joblib` |
 | 1c T2 Regressão | Rede neural (MLP com MinMaxScaler) | Pedro | `modelos/sobr_rn_pedro.joblib`, `modelos/sobr_scaler_pedro.joblib` |
 | 1d T3 Agrupamento | K-Means, K = 7, em (x, y, sobr) | Vicente | `planejamento.agrupar` |

@@ -22,6 +22,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "..", "codigo"))
 from comum import ENV_OBST, ENV_VICTIMS, NOMES_TRI, SAIDA, VICT_DATA   # noqa: E402
 from astar import AEstrela                                              # noqa: E402
+from exp import setor                                                   # noqa: E402
+from comum import N_EXPLORADORES                                        # noqa: E402
 
 CUSTO_LINHA, CUSTO_DIAG, CUSTO_KIT = 1.0, 1.5, 1.0
 COR_TRI = {0: "#2E9E4F", 1: "#F2C200", 2: "#D32F2F", 3: "#212121"}       # verde, amarelo, vermelho, preto
@@ -117,8 +119,18 @@ def desenhar(d, celulas, base, destino):
             ids = [i for i in grupo if tri[i] == t]
             ax.scatter([vit_abs[i][0] for i in ids], [vit_abs[i][1] for i in ids], s=tam, marker=marcador, color=COR_TRI[t],
                        edgecolors="#FFFFFF" if t == 3 else "#1A1A1A", linewidths=0.7, zorder=5)
+    for i in range(N_EXPLORADORES):                   # fronteiras dos setores dos exploradores (exp.setor) e o nome de cada um
+        inicio, largura = setor(i)
+        for ang, raio in ((inicio, 2 * GRADE), (inicio + largura / 2, 9)):
+            dx, dy = np.sin(np.radians(ang)), -np.cos(np.radians(ang))   # 0° = cima, sentido horário; y cresce para baixo
+            if raio > 9:
+                ax.plot([bx, bx + raio * dx], [by, by + raio * dy], ls=(0, (4, 3)), color="#6E6E6E", lw=0.8, zorder=4)
+            else:
+                ax.text(bx + raio * dx, by + raio * dy, f"EXP_{i + 1}", fontsize=6.5, color="#303030", ha="center", va="center",
+                        zorder=7, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
     ax.scatter([bx], [by], s=170, marker="*", color="#FFFFFF", edgecolors="#000000", linewidths=1.2, zorder=6)
-    ax.annotate("Base (30, 40)", (bx, by), xytext=(bx - 17, by + 4.5), fontsize=8, color="#000000", zorder=7)
+    ax.annotate("Base (30, 40)", (bx, by), xytext=(bx - 17, by + 4.5), fontsize=8, color="#000000", zorder=7,
+                bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
     ax.set_xticks(range(0, GRADE, 10)); ax.set_yticks(range(0, GRADE, 10))
     ax.tick_params(labelsize=8, colors="#404040", length=2)
     ax.grid(color="#EDEDED", linewidth=0.5, zorder=0); ax.set_axisbelow(True)
@@ -131,8 +143,9 @@ def desenhar(d, celulas, base, destino):
     leg += [Line2D([], [], marker="o", ls="", markerfacecolor="#FFFFFF", markeredgecolor="#1A1A1A", markersize=7, label=f"salva ({len(salvas)})"),
             Line2D([], [], marker="s", ls="", markerfacecolor="#FFFFFF", markeredgecolor="#1A1A1A", markersize=6.5, label=f"encontrada, não salva ({len(encontradas - salvas)})"),
             Line2D([], [], marker="o", ls="", markerfacecolor="#9A9A9A", markeredgecolor="#9A9A9A", markersize=3.5, label=f"não encontrada ({len(nao)})"),
-            Line2D([], [], marker="s", ls="", markerfacecolor="#D4D4D4", markeredgecolor="#D4D4D4", markersize=4, label="parede do cenário")]
-    ax.legend(handles=leg, loc="upper center", bbox_to_anchor=(0.5, -0.09), ncol=4, fontsize=7.5, frameon=False, handletextpad=0.3, columnspacing=1.2)
+            Line2D([], [], marker="s", ls="", markerfacecolor="#D4D4D4", markeredgecolor="#D4D4D4", markersize=4, label="parede do cenário"),
+            Line2D([], [], ls=(0, (4, 3)), color="#6E6E6E", lw=0.8, label="fronteira dos setores")]
+    ax.legend(handles=leg, loc="upper center", bbox_to_anchor=(0.5, -0.09), ncol=3, fontsize=7.5, frameon=False, handletextpad=0.3, columnspacing=1.2)
     cb = fig.colorbar(img, ax=ax, orientation="vertical", fraction=0.035, pad=0.02, shrink=0.55)
     cb.set_label("dificuldade da célula explorada", fontsize=8, color="#404040"); cb.ax.tick_params(labelsize=7.5, colors="#404040")
     fig.savefig(destino, bbox_inches="tight", facecolor="white")

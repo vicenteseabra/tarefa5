@@ -35,7 +35,8 @@ Os resultados vão para `saida/teste_cego/` (`--nome` muda o nome da pasta).
 
 ## Módulos
 
-- `exp.py`, `mapa.py`, `metricas_exp.py`: exploração DFS online (5 exploradores) e métricas (sobreposição).
+- `exp.py`, `mapa.py`, `metricas_exp.py`: exploração DFS online em setores (5 exploradores, cada um na sua fatia de 72° em volta da base) e métricas
+  (sobreposição).
 - `planejamento.py`, `atribuicao.py`, `ag.py`, `modelos/`: classificação (rede neural do Thiago) e regressão (rede neural
   do Pedro), K-Means, atribuição e AG (Vicente).
 - `astar.py`, `soc.py`: A* e socorristas (corte por tempo e retorno à base).
