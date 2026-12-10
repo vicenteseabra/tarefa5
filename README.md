@@ -25,11 +25,12 @@ Os contratos entre as fases (C1: mapa e vítimas; C2: sequências por socorrista
 
 ### De quem é cada parte
 
-Cada item usa o trabalho individual de um integrante, como foi entregue; o código da T5 só faz a ligação.
+Os itens 1b a 1f usam o trabalho individual de um integrante, como foi entregue, e o código da T5 só faz a ligação.
+A exploração (1a) é da equipe.
 
 | Item do relatório | Técnica | Propositor | Onde está |
 |---|---|---|---|
-| 1a Exploração | DFS online em setores: cada explorador só avança na sua fatia de 72° em volta da base | Vicente (DFS e retorno); modo setor: Pedro | `exp.py` |
+| 1a Exploração | DFS online em setores: cada explorador só avança no seu setor de 72° em volta da base | Equipe | `exp.py` |
 | 1b T1 Classificação | Rede neural (MLP com StandardScaler) | Thiago | `modelos/tri_rn_thiago.joblib` |
 | 1c T2 Regressão | Rede neural (MLP com MinMaxScaler) | Pedro | `modelos/sobr_rn_pedro.joblib`, `modelos/sobr_scaler_pedro.joblib` |
 | 1d T3 Agrupamento | K-Means, K = 7, em (x, y, sobr) | Vicente | `planejamento.agrupar` |
