@@ -1,16 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Planejamento do socorro (Fase 2): das vítimas encontradas (contrato C1) às 5 sequências de socorro (contrato C2).
+"""Planejamento do socorro, das vítimas encontradas às sequências de socorro. Não usa o simulador.
 
-    planejar(vitimas) -> {1..5: [seq, ...]}       função pura, sem simulador
+  agrupar_e_atribuir(vitimas) -> {1..5: grupo}   no mestre: T1 e T2 (tri e sobr), T3 (K-Means) e atribuição dos grupos
+  sequenciar(grupo) -> [seq, ...]                 em cada socorrista: T4 (AG), o grupo em ordem de socorro
 
-Etapas, cada uma vinda de uma tarefa anterior:
-  1. T1 e T2 (CART): prevê tri e sobr a partir dos sinais vitais (idade ... queim).
-  2. T3 (K-Means): agrupa por (x_rel, y_rel, sobr) padronizados, K = min(K_CLUSTERS, nº de vítimas).
-  3. T3/T4 (atribuicao.py): clusters -> socorristas; os restritos (3, 4, 5) só recebem maiores de 12 anos.
-  4. T4 (ag.py): um AG por socorrista ordena as suas vítimas; vale a melhor de SEEDS execuções.
-
-A posição e a idade vêm do que o explorador leu (não são previstas). tri e sobr usados aqui são as PREVISÕES dos
-modelos: o planejamento não pode ver os valores reais, que só o simulador conhece."""
+vitimas = {seq: ((x_rel, y_rel), sinais)}, como os exploradores leem. Posição e idade são lidas; tri e sobr são as
+previsões dos modelos, porque o planejamento não conhece os valores reais."""
 import functools
 import os
 import joblib
@@ -19,35 +14,37 @@ import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 from comum import (AGENTES_LIVRES, AGENTES_RESTRITOS, AG_PARAMS, FEATURES_CLUSTER, FEATURES_MODELOS, K_CLUSTERS,
-                   LAMBDA, MODELO_SOBR, MODELO_TRI, SEED, SEEDS)
+                   LAMBDA, MODELO_SOBR, MODELO_TRI, SCALER_SOBR, SEED, SEEDS)
 from atribuicao import atribuir, tabela_atribuicao, verificar
 from ag import executar_ag
 
 AGENTES = AGENTES_LIVRES + AGENTES_RESTRITOS
 COLUNAS = ["x_rel", "y_rel", "idade", "tri", "sobr"]
+COLUNAS_GRUPO = ["id", "fase", "x_rel", "y_rel", "sobr"]
 
 
 @functools.cache
 def _modelos():
-    return joblib.load(MODELO_TRI), joblib.load(MODELO_SOBR)
+    """Classificador da T1 (Pipeline, recebe os sinais crus), regressor da T2 e o MinMaxScaler da T2."""
+    return joblib.load(MODELO_TRI), joblib.load(MODELO_SOBR), joblib.load(SCALER_SOBR)
 
 
 def tabela_vitimas(vitimas):
-    """C1 -> DataFrame indexado por seq com x_rel, y_rel, idade e as previsões tri (T1) e sobr (T2)."""
+    """DataFrame indexado por seq: x_rel, y_rel, idade e as previsões tri (T1) e sobr (T2)."""
     if not vitimas:
         return pd.DataFrame(columns=COLUNAS, index=pd.Index([], name="seq"))
     seqs = sorted(vitimas)
     X = pd.DataFrame([vitimas[s][1][1:11] for s in seqs], columns=FEATURES_MODELOS, index=pd.Index(seqs, name="seq"))
-    tri, sobr = _modelos()
+    tri, sobr, scaler = _modelos()
     v = pd.DataFrame({"x_rel": [vitimas[s][0][0] for s in seqs], "y_rel": [vitimas[s][0][1] for s in seqs],
                       "idade": X.idade}, index=X.index)
     v["tri"] = tri.predict(X).astype(int)
-    v["sobr"] = sobr.predict(X)
+    v["sobr"] = np.clip(sobr.predict(scaler.transform(X)), 0.0, 1.0)     # a rede não limita a saída a [0, 1]
     return v
 
 
 def agrupar(vit, k=K_CLUSTERS):
-    """K-Means da T3 sobre (x_rel, y_rel, sobr) padronizados. Devolve {cluster (1..K): [seq]}."""
+    """K-Means da T3 sobre (x_rel, y_rel, sobr) padronizados. Devolve {cluster: [seq]}."""
     k = min(k, len(vit))
     if k == 0:
         return {}
@@ -56,36 +53,37 @@ def agrupar(vit, k=K_CLUSTERS):
     return {c: vit.index[rotulos == c].tolist() for c in range(1, k + 1) if (rotulos == c).any()}
 
 
-def sequenciar(t, vit, sementes=SEEDS):
-    """Ordena as vítimas de cada socorrista com o AG da T4 (melhor de `sementes` execuções).
-    t = tabela_atribuicao(...): uma linha por vítima com agente e fase. Devolve {agente: [seq em ordem de socorro]}."""
-    plano = {}
-    for ag in AGENTES:
-        a = t[t.agente == ag].reset_index(drop=True)
-        if len(a) <= 1:                     # nada a ordenar (e a mutação do AG exige 2 vítimas)
-            plano[ag] = a.id.tolist()
-            continue
-        C = vit.loc[a.id, ["x_rel", "y_rel"]].to_numpy(float)
-        s, f = vit.loc[a.id, "sobr"].to_numpy(float), a.fase.to_numpy()
-        melhor = min((executar_ag(C, s, f, lam=LAMBDA, seed=sd, **AG_PARAMS) for sd in sementes),
-                     key=lambda r: r["custo"])
-        plano[ag] = a.id.iloc[melhor["perm"]].tolist()
-    return plano
-
-
-def planejar(vitimas, sementes=SEEDS):
-    """Contrato C1 -> contrato C2: {1..5: [seq, ...]}. Toda vítima aparece em exatamente uma lista."""
+def agrupar_e_atribuir(vitimas):
+    """No mestre: previsões, K-Means e atribuição dos grupos aos socorristas (atribuicao.py; os restritos 3, 4 e 5 só
+    recebem maiores de 12 anos). Devolve {socorrista: DataFrame com id, fase, x_rel, y_rel e sobr do seu grupo}."""
     vit = tabela_vitimas(vitimas)
     if vit.empty:
-        return {ag: [] for ag in AGENTES}
+        return {ag: pd.DataFrame(columns=COLUNAS_GRUPO) for ag in AGENTES}
     atrib, _ = atribuir(agrupar(vit), vit)
     verificar(atrib, vit)
-    return sequenciar(tabela_atribuicao(atrib), vit, sementes)
+    t = tabela_atribuicao(atrib)
+    grupos = {}
+    for ag in AGENTES:
+        a = t[t.agente == ag].reset_index(drop=True)
+        grupos[ag] = pd.DataFrame({"id": a.id, "fase": a.fase, "x_rel": vit.loc[a.id, "x_rel"].to_numpy(),
+                                   "y_rel": vit.loc[a.id, "y_rel"].to_numpy(), "sobr": vit.loc[a.id, "sobr"].to_numpy()})
+    return grupos
+
+
+def sequenciar(grupo, sementes=SEEDS):
+    """Em cada socorrista: o AG da T4 ordena o grupo; vale a melhor de `sementes` execuções."""
+    if len(grupo) <= 1:                     # nada a ordenar (a mutação do AG precisa de 2 vítimas)
+        return grupo.id.tolist()
+    C = grupo[["x_rel", "y_rel"]].to_numpy(float)
+    s, f = grupo.sobr.to_numpy(float), grupo.fase.to_numpy()
+    melhor = min((executar_ag(C, s, f, lam=LAMBDA, seed=sd, **AG_PARAMS) for sd in sementes),
+                 key=lambda r: r["custo"])
+    return grupo.id.iloc[melhor["perm"]].tolist()
 
 
 def gravar_sequencias(plano, pasta):
-    """Arquivos de saída da entrega: cluster_<agente>.txt, um seq por linha na ordem de socorro
-    (mesmo id do map.csv e do plot do professor, data_vis_and_stats/plot_clusters_and_sequencing.py)."""
+    """cluster_<socorrista>.txt: as vítimas na ordem de socorro, um id por linha (o id é a linha do data.csv).
+    É o formato que o data_vis_and_stats/plot_clusters_and_sequencing.py do VictSim3 lê."""
     os.makedirs(pasta, exist_ok=True)
     for ag, seqs in plano.items():
         with open(os.path.join(pasta, f"cluster_{ag}.txt"), "w") as f:

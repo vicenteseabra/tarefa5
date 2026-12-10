@@ -1,39 +1,34 @@
 # -*- coding: utf-8 -*-
-"""Socorrista. O mestre (SOC_1) recebe os mapas e as vítimas dos 5 exploradores (`merge_maps`) e, quando o último
-chega, roda o planejamento da Fase 2 (`planejar`) e entrega a cada socorrista a sua sequência (contrato C2).
-Fase 3: em `do_rescue` cada socorrista monta o próprio plano de ações (`montar_plano`: A* entre base e vítimas, corte
-por tempo e retorno à base) e em `deliberate` executa uma ação por ciclo, deixando o kit (`first_aid`) nas vítimas."""
+"""Socorristas. O mestre (SOC_1) recebe os mapas e as vítimas dos exploradores (merge_maps). Quando chega o último,
+prevê tri e sobr, agrupa as vítimas e atribui os grupos (planejamento.agrupar_e_atribuir), e entrega a cada socorrista
+o mapa fundido e o seu grupo (do_rescue). Cada socorrista ordena o seu grupo com o AG, monta o plano de ações com o A*
+(montar_plano) e executa uma ação por ciclo (deliberate), deixando o kit (first_aid) em cada vítima."""
 from typing import NamedTuple
-import comum   # coloca VictSim3 no sys.path
 from comum import N_EXPLORADORES, N_SOCORRISTAS
 from vs.abstract_agent import AbstAgent
 from vs.constants import VS
-from mapa import Map
-from planejamento import planejar
+from map import Map
+from planejamento import agrupar_e_atribuir, sequenciar
 from astar import AEstrela
 
 BASE = (0, 0)           # coordenadas relativas à base
-FOLGA = 1e-6            # margem de ponto flutuante no orçamento (as dificuldades do mapa têm erro ~1e-13)
+FOLGA = 1e-6            # margem de ponto flutuante no orçamento de tempo
 
 
 class PlanoSocorro(NamedTuple):
-    acoes: list             # [(dx, dy, tem_vitima)]: um walk por deliberate; first_aid() quando tem_vitima
-    socorridas: list        # seq na ordem de socorro (subsequência da sequência recebida)
-    puladas: list           # seq que não couberam no tempo
-    custo_trajeto: float    # só caminhada (soma dos custos A*): coluna "Custo trajeto A*" da Tabela 1
-    tempo_total: float      # caminhada + kits: o que o simulador vai descontar do TLIM
+    acoes: list             # [(dx, dy, tem_vitima)]: um walk por ciclo, e first_aid quando tem_vitima
+    socorridas: list        # vítimas socorridas, na ordem
+    puladas: list           # vítimas que não couberam no tempo
+    custo_trajeto: float    # só a caminhada (custos do A*)
+    tempo_total: float      # caminhada + kits
 
 
 def montar_plano(astar, vitimas, sequencia, tlim, custo_kit):
-    """Plano de ações do socorrista: sai da base, socorre as vítimas na ordem da `sequencia` (Fase 2) e volta à base
-    dentro do `tlim`. Todos os trechos são caminhos do A* (`astar.caminho`).
-
-    Interrupção e retorno, decididos antes de andar (os custos são determinísticos e o mapa é exato): a vítima seguinte
-    só entra se ainda couber ir até ela, deixar o kit e voltar dela à base,
+    """Plano de ações: sai da base, socorre as vítimas na ordem da `sequencia` e volta à base dentro do `tlim`, sempre
+    por caminhos do A*. Uma vítima só entra se ainda couber ir até ela, deixar o kit e voltar dela à base:
         gasto + custo(pos -> vítima) + custo_kit + custo(vítima -> base) <= tlim − FOLGA;
-    senão é pulada e tenta-se a próxima (decisão D1). Isso mantém o invariante "o que sobra do orçamento cobre a volta
-    da posição atual à base", então o retorno final (A* da última vítima socorrida até a base) sempre cabe.
-    A volta é uma busca própria (vítima -> base): o custo depende da célula de destino e não é simétrico."""
+    senão é pulada e testa-se a seguinte. Assim o tempo que sobra sempre cobre a volta, e o retorno final (A* da última
+    vítima socorrida até a base) cabe. A volta é uma busca própria, porque o custo depende da célula de destino."""
     pos, caminhada, acoes, socorridas, puladas = BASE, 0.0, [], [], []
     for seq in sequencia:
         alvo = vitimas[seq][0]
@@ -57,21 +52,21 @@ def montar_plano(astar, vitimas, sequencia, tlim, custo_kit):
 class Rescuer(AbstAgent):
     def __init__(self, env, config_file):
         super().__init__(env, config_file)
-        self.map = Map()            # só o SOC_1 (mestre) recebe os mapas
-        self.victims = {}           # seq -> ((x, y), sinais), fundido de todos os exploradores (contrato C1)
-        self.plan = []              # ações (dx, dy, tem_vitima) ainda por executar
-        self.plano = None           # só no mestre: {1..5: [seq, ...]} (contrato C2), após o último merge_maps
-        self.sequencia = []         # a sequência recebida do mestre (C2)
-        self.plano_socorro = None   # PlanoSocorro montado em do_rescue (socorridas, puladas, custos): usado nos resultados
+        self.map = Map()
+        self.victims = {}           # seq -> ((x, y), sinais), de todos os exploradores (só no mestre)
+        self.grupos = None          # só no mestre: {1..5: grupo de cada socorrista}
+        self.sequencia = []         # o grupo deste socorrista, na ordem dada pelo AG
+        self.plano_socorro = None
+        self.plan = []              # ações ainda por executar
         self.explorers_remaining = {f"EXP_{i + 1}" for i in range(N_EXPLORADORES)}
         self.rescuers = []
-        self.set_state(VS.IDLE)     # vira ACTIVE quando o plano chega
+        self.set_state(VS.IDLE)     # vira ACTIVE quando recebe o seu grupo
 
     def set_rescuers(self, rescuers_lst):
         self.rescuers = rescuers_lst
 
     def merge_maps(self, exp_name, map, victims):
-        """Chamado por cada explorador ao terminar. Funde o mapa (células ainda ausentes) e as vítimas."""
+        """Chamado por cada explorador ao terminar: funde o mapa e as vítimas. Depois do último, atribui os grupos."""
         for coord, (difficulty, victim_seq, actions_res) in map.map_data.items():
             if not self.map.in_map(coord):
                 self.map.add(coord, difficulty, victim_seq, actions_res)
@@ -82,16 +77,16 @@ class Rescuer(AbstAgent):
             return
 
         print(f"{self.NAME}: exploração concluída, {len(self.map.map_data)} células, {len(self.victims)} vítimas distintas")
-        self.plano = planejar(self.victims)      # contrato C2: {1..5: [seq, ...]}
-        print(f"{self.NAME}: plano pronto, vítimas por socorrista {[len(s) for s in self.plano.values()]}")
+        self.grupos = agrupar_e_atribuir(self.victims)
+        print(f"{self.NAME}: vítimas atribuídas por socorrista {[len(g) for g in self.grupos.values()]}")
         for k in range(N_SOCORRISTAS):
-            self.rescuers[k].do_rescue(self.map, self.victims, self.plano[k + 1])
+            self.rescuers[k].do_rescue(self.map, self.victims, self.grupos[k + 1])
 
-    def do_rescue(self, map, victims, sequencia):
-        """Recebe do mestre o mapa fundido, as vítimas (C1) e a sua sequência ordenada (C2) e planeja o socorro com o
-        tempo que lhe resta. O planejamento não consome tempo do simulador (só as ações consomem)."""
+    def do_rescue(self, map, victims, grupo):
+        """Recebe do mestre o mapa fundido, as vítimas e o seu grupo; ordena o grupo com o AG e monta o plano com o
+        tempo que lhe resta. Planejar não consome tempo do simulador, só as ações."""
+        self.sequencia = sequenciar(grupo)
         astar = AEstrela(map, self.COST_LINE, self.COST_DIAG)
-        self.sequencia = list(sequencia)
         self.plano_socorro = montar_plano(astar, victims, self.sequencia, self.get_rtime(), self.COST_FIRST_AID)
         self.plan = list(self.plano_socorro.acoes)
         p = self.plano_socorro
@@ -100,11 +95,11 @@ class Rescuer(AbstAgent):
         self.set_state(VS.ACTIVE)
 
     def deliberate(self) -> bool:
-        """Uma ação do plano por ciclo. Plano vazio: o socorrista está na base e termina (ENDED)."""
+        """Uma ação do plano por ciclo. Com o plano vazio, o socorrista está na base e termina."""
         if not self.plan:
             return False
         dx, dy, tem_vitima = self.plan.pop(0)
-        if self.walk(dx, dy) != VS.EXECUTED:          # não deveria ocorrer: o plano só passa por células do mapa
+        if self.walk(dx, dy) != VS.EXECUTED:
             print(f"{self.NAME}: falha ao andar ({dx}, {dy}), rtime {self.get_rtime():.2f}")
         elif tem_vitima and self.first_aid() is not True:
             print(f"{self.NAME}: falha ao deixar o kit, rtime {self.get_rtime():.2f}")

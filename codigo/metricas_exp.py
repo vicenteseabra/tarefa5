@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Métricas da exploração calculadas a partir do ambiente (`env.found`), depois que a simulação termina."""
+"""Métricas da exploração, calculadas a partir do ambiente (env.found) depois que a simulação termina."""
 from comum import NOMES_TRI
 from vs.constants import VS
 
 
 def sobreposicao(achadas_por_explorador):
-    """(ΣVi / V) − 1 (enunciado, item 4): Vi = nº de vítimas achadas pelo explorador i, V = nº de vítimas distintas.
+    """(ΣVi / V) − 1, com Vi = vítimas achadas pelo explorador i e V = vítimas distintas, somando os 5 exploradores.
     Recebe uma lista de vítimas (seq) por explorador."""
     listas = [set(v) for v in achadas_por_explorador]
     V = len(set().union(*listas))
@@ -14,11 +14,11 @@ def sobreposicao(achadas_por_explorador):
 
 def metricas_exploracao(env):
     """Devolve:
-      por_explorador: {nome: [seq achadas]}   achadas = vítimas lidas pelo explorador
+      por_explorador: {nome: [seq achadas]}
       distintas: nº de vítimas achadas por pelo menos um explorador (V)
-      sobreposicao: (ΣVi / V) − 1, com Vi = vítimas achadas pelo explorador i
-      estados: {nome: estado final}  (ENDED = voltou à base; DEAD = morreu)
-      por_tri: {tri: (achadas distintas, total)} com tri real do env (0..3 -> VD/AM/VM/PR)"""
+      sobreposicao: (ΣVi / V) − 1
+      estados: {nome: estado final}  (ENDED = voltou à base; DEAD = estourou o tempo)
+      por_tri: {tri: (achadas distintas, total)}, com o tri real"""
     por_explorador = {}
     for seq, agentes in enumerate(env.found):
         for ag in agentes:

@@ -1,0 +1,242 @@
+{
+ "config": "restrita",
+ "tlim_exploracao": 400,
+ "tlim_socorro": 200,
+ "n_vitimas": 410,
+ "celulas_mapa": 477,
+ "agentes": {
+  "SOC_1": {
+   "estado": "ENDED",
+   "tlim": 200.0,
+   "consumido": 125.25,
+   "encontradas": [],
+   "salvas": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    9,
+    10
+   ],
+   "sequencia": [
+    4,
+    8,
+    9,
+    10,
+    2,
+    1,
+    5,
+    369,
+    404,
+    393
+   ],
+   "socorridas": [
+    4,
+    8,
+    9,
+    10,
+    2,
+    1,
+    5
+   ],
+   "puladas": [
+    369,
+    404,
+    393
+   ],
+   "custo_trajeto": 118.25,
+   "tempo_planejado": 125.25
+  },
+  "SOC_2": {
+   "estado": "ENDED",
+   "tlim": 200.0,
+   "consumido": 191.75,
+   "encontradas": [],
+   "salvas": [
+    198,
+    207,
+    208,
+    225,
+    251,
+    279,
+    296,
+    308,
+    365,
+    384
+   ],
+   "sequencia": [
+    198,
+    207,
+    208,
+    225,
+    251,
+    308,
+    365,
+    384,
+    296,
+    279
+   ],
+   "socorridas": [
+    198,
+    207,
+    208,
+    225,
+    251,
+    308,
+    365,
+    384,
+    296,
+    279
+   ],
+   "puladas": [],
+   "custo_trajeto": 181.74999999999994,
+   "tempo_planejado": 191.74999999999994
+  },
+  "SOC_3": {
+   "estado": "ENDED",
+   "tlim": 200.0,
+   "consumido": 51.900000000000006,
+   "encontradas": [],
+   "salvas": [
+    153,
+    177,
+    242,
+    275
+   ],
+   "sequencia": [
+    153,
+    177,
+    242,
+    275
+   ],
+   "socorridas": [
+    153,
+    177,
+    242,
+    275
+   ],
+   "puladas": [],
+   "custo_trajeto": 47.89999999999998,
+   "tempo_planejado": 51.89999999999998
+  },
+  "SOC_4": {
+   "estado": "ENDED",
+   "tlim": 200.0,
+   "consumido": 101.19999999999999,
+   "encontradas": [],
+   "salvas": [
+    391,
+    394,
+    399
+   ],
+   "sequencia": [
+    391,
+    394,
+    399
+   ],
+   "socorridas": [
+    391,
+    394,
+    399
+   ],
+   "puladas": [],
+   "custo_trajeto": 98.20000000000002,
+   "tempo_planejado": 101.20000000000002
+  },
+  "SOC_5": {
+   "estado": "ENDED",
+   "tlim": 200.0,
+   "consumido": 96.25,
+   "encontradas": [],
+   "salvas": [
+    13,
+    16,
+    79
+   ],
+   "sequencia": [
+    79,
+    13,
+    16
+   ],
+   "socorridas": [
+    79,
+    13,
+    16
+   ],
+   "puladas": [],
+   "custo_trajeto": 93.25,
+   "tempo_planejado": 96.25
+  },
+  "EXP_1": {
+   "estado": "ENDED",
+   "tlim": 400.0,
+   "consumido": 36.299999999999955,
+   "encontradas": [
+    177
+   ],
+   "salvas": []
+  },
+  "EXP_2": {
+   "estado": "ENDED",
+   "tlim": 400.0,
+   "consumido": 389.245,
+   "encontradas": [
+    242,
+    275,
+    369,
+    391,
+    393,
+    394,
+    399,
+    404
+   ],
+   "salvas": []
+  },
+  "EXP_3": {
+   "estado": "ENDED",
+   "tlim": 400.0,
+   "consumido": 389.04999999999995,
+   "encontradas": [
+    198,
+    207,
+    208,
+    225,
+    251,
+    279,
+    296,
+    308,
+    365,
+    384
+   ],
+   "salvas": []
+  },
+  "EXP_4": {
+   "estado": "ENDED",
+   "tlim": 400.0,
+   "consumido": 389.04499999999996,
+   "encontradas": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    9,
+    10,
+    13,
+    16,
+    79
+   ],
+   "salvas": []
+  },
+  "EXP_5": {
+   "estado": "ENDED",
+   "tlim": 400.0,
+   "consumido": 98.75,
+   "encontradas": [
+    153
+   ],
+   "salvas": []
+  }
+ }
+}

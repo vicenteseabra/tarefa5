@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Atribuição dos agrupamentos aos socorristas (estratégia da Tarefa 3, agora implementada).
-
-Origem: tarefa4/codigo/atribuicao.py (Vicente). Adaptado à Tarefa 5: não lê/escreve arquivos; recebe os dados em memória.
+"""Atribuição dos agrupamentos aos socorristas (T4 do Vicente, com a estratégia definida na T3).
+Recebe os dados em memória em vez de ler e escrever arquivos.
 Entradas: clusters = {cluster: [seq de vítimas]}; vit = DataFrame indexado por seq com colunas idade e sobr.
 
 Regras (todas derivadas da estratégia da Tarefa 3 e das restrições do enunciado):
@@ -61,7 +60,7 @@ def tabela_atribuicao(atrib):
 
 
 def verificar(atrib, vit):
-    """Garante as regras do contrato C2: nenhuma vítima repetida/perdida e nenhuma criança com os agentes 3, 4 e 5."""
+    """Garante que nenhuma vítima foi repetida ou perdida e que nenhuma criança ficou com os agentes 3, 4 e 5."""
     t = tabela_atribuicao(atrib)
     assert t.id.is_unique, "vítima atribuída a mais de um socorrista"
     assert set(t.id) == set(vit.index), "vítima perdida na atribuição"

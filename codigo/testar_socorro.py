@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Verificação do plano de socorro (passo 2 da Fase 3), sem simulador. Uso: python testar_socorro.py
-Entradas: fixtures.mapa_completo(), fixtures.vitimas_reais() e as sequências da T4 (as mesmas que a Fase 2 gera com as
-410 vítimas). Para cada socorrista e cada TLIM de uma varredura (inclui 200 e 2000, os das duas configs), confere:
+"""Verificação do plano de socorro (montar_plano), sem simulador. Uso: python testar_socorro.py
+Entradas: fixtures.mapa_completo(), fixtures.vitimas_reais() e as sequências da T4 do Vicente. Para cada socorrista e
+cada TLIM de uma varredura (inclui 200 e 2000, os das duas configs), confere:
   (1) retorno no tempo: as ações, executadas sobre o mapa com o custo do simulador, terminam na base e gastam
       no máximo TLIM − FOLGA; o gasto bate com tempo_total e a caminhada com custo_trajeto;
   (2) socorro: os passos marcados com kit caem exatamente nas posições das vítimas socorridas, na ordem;
@@ -9,6 +9,7 @@ Entradas: fixtures.mapa_completo(), fixtures.vitimas_reais() e as sequências da
   (4) corte: cada vítima pulada de fato não cabia (ida + kit + volta) no momento em que foi recusada;
   (5) casos limite: sequência vazia; TLIM 0.
 Falha com AssertionError se algo não vale."""
+import sys
 import time
 from comum import CONFIGS
 from fixtures import custos_cfg, mapa_completo, vitimas_reais
@@ -50,6 +51,7 @@ def conferir(plano, astar, vitimas, sequencia, tlim, kit):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     custos = custos_cfg()
     kit = custos["COST_FIRST_AID"]
     astar = AEstrela(mapa_completo(), custos["COST_LINE"], custos["COST_DIAG"])
