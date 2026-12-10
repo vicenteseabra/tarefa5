@@ -46,14 +46,10 @@ FEATURES_MODELOS = ["idade", "fc", "fr", "pas", "spo2", "temp", "pr", "sg", "fx"
 # Configurações do enunciado: (TLIM exploração, TLIM socorro)
 CONFIGS = {"relaxada": (4000, 2000), "restrita": (400, 200)}
 
-# ---- Planejamento (T3 / T4) ----------------------------------------------
+# ---- Planejamento (T3) ---------------------------------------------------
+# T3 do Vicente (K-Means). A T4 (Thiago) tem os seus parâmetros na pasta t4_thiago/ (ag.ParametrosAG, comum.LAMBDA).
 K_CLUSTERS = 7                  # decisão da T3 (melhor score); com poucas vítimas: min(K_CLUSTERS, n)
 FEATURES_CLUSTER = ["x_rel", "y_rel", "sobr"]      # padronizadas antes do K-Means
-
-# Parâmetros finais do AG (T4, experimentos.py: config C = menor custo médio) e peso distância x prioridade
-AG_PARAMS = dict(pop=200, pc=0.9, pm=0.3, geracoes=500)
-LAMBDA = 1.0
-SEEDS = [42, 43, 44, 45, 46]    # 5 execuções independentes por socorrista; vale a de menor custo
 
 
 def dist_euclidiana(a, b):

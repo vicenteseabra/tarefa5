@@ -59,16 +59,30 @@ def conferir(res, reais):
 
 # ---- tabelas -----------------------------------------------------------------------------------------------------
 def tabela1(res, reais):
-    """Item 2c: uma linha por sequência de socorro (sequência k = a do socorrista k)."""
+    """Item 2c: uma linha por sequência de socorro, numeradas de 1 a n (cada uma é uma viagem de um socorrista).
+    Salvas = as que o simulador registrou como salvas pelo socorrista, dentro das vítimas da sequência."""
     linhas = []
     for k, a in sorted(por_tipo(res, "SOC").items()):
-        sobr = reais.sobr.loc[a["salvas"]]
-        linhas.append({"Seq.": k, "Agente": k, **contar_estados(a["salvas"], reais), "Total": len(a["salvas"]),
-                       "Custo trajeto A*": a["custo_trajeto"],
-                       "sobr média": sobr.mean() if len(sobr) else np.nan,
-                       "sobr desvio": sobr.std(ddof=0) if len(sobr) else np.nan,
-                       "Na sequência": len(a["sequencia"]), "Tempo consumido": a["consumido"]})
-    return pd.DataFrame(linhas)
+        salvas_agente = set(a["salvas"])
+        for s in a["sequencias"]:
+            salvas = [v for v in s["socorridas"] if v in salvas_agente]
+            sobr = reais.sobr.loc[salvas]
+            linhas.append({"Seq.": s["seq"], "Agente": k, **contar_estados(salvas, reais), "Total": len(salvas),
+                           "Custo trajeto A*": s["custo_trajeto"],
+                           "sobr média": sobr.mean() if len(sobr) else np.nan,
+                           "sobr desvio": sobr.std(ddof=0) if len(sobr) else np.nan,
+                           "Na sequência": len(s["vitimas"])})
+    colunas = ["Seq.", "Agente", *NOMES_TRI.values(), "Total", "Custo trajeto A*", "sobr média", "sobr desvio",
+               "Na sequência"]
+    return pd.DataFrame(linhas, columns=colunas).sort_values("Seq.").reset_index(drop=True)   # vazia se não há vítimas
+
+
+def tempo_por_agente(res):
+    """Apoio: sequências, vítimas salvas e tempo consumido (caminhada + kits, segundo o simulador) de cada socorrista."""
+    return pd.DataFrame([{"Agente": k, "Sequências": len(a["sequencias"]), "Salvas": len(a["salvas"]),
+                          "Na fila": sum(len(s["vitimas"]) for s in a["sequencias"]),
+                          "Tempo consumido": a["consumido"], "TLIM": a["tlim"]}
+                         for k, a in sorted(por_tipo(res, "SOC").items())])
 
 
 def media_desvio(t1):
@@ -133,16 +147,17 @@ def gerar():
     partes = ["# Resultados (gerado por `codigo/resultados.py`; não editar à mão)",
               "Fonte: `saida/<config>/resultados.json` (o que o simulador registrou, gravado por `main.py`) e `data.csv` "
               "do VictimSim (tri e sobr reais). Estados e sobr são os reais; sobr média e desvio são das vítimas salvas da "
-              "sequência; desvios populacionais (ddof = 0); custo do trajeto = só a caminhada pelo A\\*. Colunas além das "
-              "do enunciado: *Na sequência* (vítimas que a Fase 2 deu ao socorrista) e *Tempo consumido* (caminhada + "
-              "kits, segundo o simulador)."]
+              "sequência; desvios populacionais (ddof = 0); custo do trajeto = só a caminhada pelo A\\* (a viagem da base de "
+              "volta à base). Cada sequência é uma viagem de um socorrista. Coluna além das do enunciado: *Na sequência* "
+              "(vítimas que a Fase 2 pôs na sequência). *Tempo consumido* = caminhada + kits, segundo o simulador."]
     acumulada = {}
     for config, res in resultados.items():
         conferir(res, reais)
         t1 = tabela1(res, reais)
         t1.to_csv(os.path.join(SAIDA, config, "tabela1.csv"), index=False)
         partes += [f"## Tabela 1: resultados de socorro, config {config} (TLIM socorro = {res['tlim_socorro']})",
-                   markdown(t1, rodape=media_desvio(t1))]
+                   markdown(t1, rodape=media_desvio(t1)),
+                   f"Tempo por socorrista, config {config}:", markdown(tempo_por_agente(res))]
         acumulada[config] = linha_acumulada(res, reais)
     tabela_acumulada = pd.DataFrame(list(acumulada.values()))
     tabela_acumulada.to_csv(os.path.join(SAIDA, "tabela_acumulada.csv"), index=False)
@@ -175,6 +190,7 @@ def gerar_unica(nome, arquivo_vitimas):
     partes = [f"# Resultados da simulação `{nome}` (TLIM exploração = {res['tlim_exploracao']:g}, "
               f"socorro = {res['tlim_socorro']:g}; {res['n_vitimas']} vítimas no ambiente)", *aviso,
               "## Tabela 1: resultados de socorro", markdown(t1, rodape=media_desvio(t1)),
+              "Tempo por socorrista:", markdown(tempo_por_agente(res)),
               "## Resultados acumulados", markdown(pd.DataFrame([linha_acumulada(res, reais)]))]
     texto = "\n\n".join(partes) + "\n"
     with open(os.path.join(pasta, "tabelas.md"), "w", encoding="utf-8", newline="\n") as f:

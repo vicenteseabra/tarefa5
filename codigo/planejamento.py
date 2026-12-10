@@ -1,27 +1,40 @@
 # -*- coding: utf-8 -*-
-"""Planejamento do socorro (Fase 2): das vítimas encontradas (contrato C1) às 5 sequências de socorro (contrato C2).
+"""Planejamento do socorro (Fase 2): das vítimas encontradas (contrato C1) às sequências de socorro de cada socorrista
+(contrato C2).
 
-    planejar(vitimas) -> {1..5: [seq, ...]}       função pura, sem simulador
+    planejar(vitimas) -> {1..5: [(número da sequência, [seq, ...]), ...]}       função pura, sem simulador
 
-Etapas, cada uma vinda de uma tarefa anterior:
+Etapas, cada uma vinda de uma tarefa anterior, sem mudança na estratégia:
   1. T1 (rede neural do Thiago) e T2 (rede neural do Pedro): preveem tri e sobr a partir dos sinais vitais (idade ... queim).
-  2. T3 (K-Means): agrupa por (x_rel, y_rel, sobr) padronizados, K = min(K_CLUSTERS, nº de vítimas).
-  3. T3/T4 (atribuicao.py): clusters -> socorristas; os restritos (3, 4, 5) só recebem maiores de 12 anos.
-  4. T4 (ag.py): um AG por socorrista ordena as suas vítimas; vale a melhor de SEEDS execuções.
+  2. T3 (K-Means do Vicente): agrupa por (x_rel, y_rel, sobr) padronizados, K = min(K_CLUSTERS, nº de vítimas).
+  3. T4 (Thiago, pasta t4_thiago/), como o mestre da T4 dele (sma/socorrista.py, planejar_socorro):
+     - cada grupo vira duas parcelas: adultos (> 12 anos) e geral (crianças; na T4 também as vítimas-ruído do DBSCAN,
+       que o K-Means não produz);
+     - parcelas de adultos vão para os socorristas 3, 4 e 5 e as gerais para 1 e 2, na divisão (testada por enumeração)
+       que minimiza o tempo do socorrista que termina por último, com o custo de cada parcela estimado pela rota do
+       vizinho mais próximo;
+     - a fila de cada socorrista segue a regra de Smith (maior peso de urgência / custo primeiro);
+     - cada parcela é ordenada por um AG (custo = distância + latência ponderada pela urgência: faixa da tri, com o preto
+       por último, mais um ajuste pela sobr).
+     Cada parcela é uma sequência de socorro, numerada de 1 a n por socorrista e pela ordem da fila (como na T4).
 
 A posição e a idade vêm do que o explorador leu (não são previstas). tri e sobr usados aqui são as PREVISÕES dos
 modelos: o planejamento não pode ver os valores reais, que só o simulador conhece."""
 import functools
+import glob
 import os
 import joblib
 import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
-from comum import (AGENTES_LIVRES, AGENTES_RESTRITOS, AG_PARAMS, FEATURES_CLUSTER, FEATURES_MODELOS, K_CLUSTERS,
-                   LAMBDA, MODELO_SOBR, MODELO_TRI, SCALER_SOBR, SEED, SEEDS)
-from atribuicao import atribuir, tabela_atribuicao, verificar
-from ag import executar_ag
+from comum import (AGENTES_LIVRES, AGENTES_RESTRITOS, FEATURES_CLUSTER, FEATURES_MODELOS, IDADE_CRIANCA, K_CLUSTERS,
+                   MODELO_SOBR, MODELO_TRI, SCALER_SOBR, SEED)
+from t4_thiago.ag import ParametrosAG
+from t4_thiago.atribuicao import atribuir, estimar
+from t4_thiago.comum import BASE as BASE_T4
+from t4_thiago.parcelas import montar_parcelas, problema_da_parcela
+from t4_thiago.sequenciamento import sequenciar_parcela
 
 AGENTES = AGENTES_LIVRES + AGENTES_RESTRITOS
 COLUNAS = ["x_rel", "y_rel", "idade", "tri", "sobr"]
@@ -50,7 +63,7 @@ def tabela_vitimas(vitimas):
 
 
 def agrupar(vit, k=K_CLUSTERS):
-    """K-Means da T3 sobre (x_rel, y_rel, sobr) padronizados. Devolve {cluster (1..K): [seq]}."""
+    """K-Means da T3 (Vicente) sobre (x_rel, y_rel, sobr) padronizados. Devolve {cluster (1..K): [seq]}."""
     k = min(k, len(vit))
     if k == 0:
         return {}
@@ -59,37 +72,63 @@ def agrupar(vit, k=K_CLUSTERS):
     return {c: vit.index[rotulos == c].tolist() for c in range(1, k + 1) if (rotulos == c).any()}
 
 
-def sequenciar(t, vit, sementes=SEEDS):
-    """Ordena as vítimas de cada socorrista com o AG da T4 (melhor de `sementes` execuções).
-    t = tabela_atribuicao(...): uma linha por vítima com agente e fase. Devolve {agente: [seq em ordem de socorro]}."""
-    plano = {}
+def vitimas_t4(vit):
+    """As vítimas no formato da T4 do Thiago (o de parcelas.carregar_vitimas): índice = seq; colunas x, y, idade, tri,
+    sobr. A T4 usa coordenadas absolutas do 75x75_410v, com a base em t4_thiago.comum.BASE = (30, 40). Os custos dela só
+    dependem das diferenças de posição (distâncias entre vítimas e até a base), então somar essa base às posições
+    relativas da T5 dá exatamente os mesmos custos, seja qual for a base do cenário."""
+    return pd.DataFrame({"x": vit.x_rel + BASE_T4[0], "y": vit.y_rel + BASE_T4[1], "idade": vit.idade,
+                         "tri": vit.tri, "sobr": vit.sobr}, index=vit.index)
+
+
+def sequenciar(clusters, vit):
+    """T4 do Thiago: parcelas, atribuição, fila (regra de Smith) e AG em cada parcela, na mesma ordem de chamadas do
+    mestre da T4. Devolve {socorrista: [(número da sequência, [seq em ordem de socorro]), ...]} na ordem da fila."""
+    v = vitimas_t4(vit)
+    parcelas = {p.nome: p for p in montar_parcelas(v, clusters, [])}      # K-Means: nenhuma vítima-ruído
+    filas = atribuir([estimar(p.nome, p.tipo, problema_da_parcela(v, p)) for p in parcelas.values()])
+    plano, numero = {ag: [] for ag in AGENTES}, 0
     for ag in AGENTES:
-        a = t[t.agente == ag].reset_index(drop=True)
-        if len(a) <= 1:                     # nada a ordenar (e a mutação do AG exige 2 vítimas)
-            plano[ag] = a.id.tolist()
-            continue
-        C = vit.loc[a.id, ["x_rel", "y_rel"]].to_numpy(float)
-        s, f = vit.loc[a.id, "sobr"].to_numpy(float), a.fase.to_numpy()
-        melhor = min((executar_ag(C, s, f, lam=LAMBDA, seed=sd, **AG_PARAMS) for sd in sementes),
-                     key=lambda r: r["custo"])
-        plano[ag] = a.id.iloc[melhor["perm"]].tolist()
+        for estimativa in filas.get(ag, []):
+            numero += 1
+            p = parcelas[estimativa.nome]
+            # uma vítima só tem uma ordem possível (e o custo normalizado do AG dividiria por zero se ela estivesse na base)
+            ids = p.ids if len(p.ids) == 1 else sequenciar_parcela(v, p, ParametrosAG())["ids"]
+            plano[ag].append((numero, [int(i) for i in ids]))
     return plano
 
 
-def planejar(vitimas, sementes=SEEDS):
-    """Contrato C1 -> contrato C2: {1..5: [seq, ...]}. Toda vítima aparece em exatamente uma lista."""
+def verificar(plano, vit):
+    """Regras do contrato C2: toda vítima em exatamente uma sequência; nenhuma criança com os socorristas 3, 4 e 5;
+    sequências numeradas 1..n sem repetição."""
+    todas = [s for seqs in plano.values() for _, ids in seqs for s in ids]
+    assert len(todas) == len(set(todas)), "vítima em mais de uma sequência"
+    assert set(todas) == set(vit.index), "vítima perdida ou inventada"
+    numeros = [n for seqs in plano.values() for n, _ in seqs]
+    assert sorted(numeros) == list(range(1, len(numeros) + 1)), f"sequências mal numeradas: {numeros}"
+    for ag in AGENTES_RESTRITOS:
+        idades = vit.idade.loc[[s for _, ids in plano[ag] for s in ids]]
+        assert (idades > IDADE_CRIANCA).all(), f"socorrista {ag} com criança"
+
+
+def planejar(vitimas):
+    """Contrato C1 -> contrato C2: {1..5: [(número, [seq, ...]), ...]}. Toda vítima aparece em exatamente uma sequência."""
     vit = tabela_vitimas(vitimas)
     if vit.empty:
         return {ag: [] for ag in AGENTES}
-    atrib, _ = atribuir(agrupar(vit), vit)
-    verificar(atrib, vit)
-    return sequenciar(tabela_atribuicao(atrib), vit, sementes)
+    plano = sequenciar(agrupar(vit), vit)
+    verificar(plano, vit)
+    return plano
 
 
 def gravar_sequencias(plano, pasta):
-    """Arquivos de saída da entrega: cluster_<agente>.txt, um seq por linha na ordem de socorro
-    (mesmo id do map.csv e do plot do professor, data_vis_and_stats/plot_clusters_and_sequencing.py)."""
+    """Arquivos de saída da entrega: cluster_<número da sequência>.txt, um seq por linha na ordem de socorro (mesmo id do
+    map.csv e do plot do professor, data_vis_and_stats/plot_clusters_and_sequencing.py). Apaga os cluster_*.txt antigos
+    da pasta, porque o número de sequências muda de uma simulação para outra."""
     os.makedirs(pasta, exist_ok=True)
-    for ag, seqs in plano.items():
-        with open(os.path.join(pasta, f"cluster_{ag}.txt"), "w") as f:
-            f.write("".join(f"{s}\n" for s in seqs))
+    for antigo in glob.glob(os.path.join(pasta, "cluster_*.txt")):
+        os.remove(antigo)
+    for seqs in plano.values():
+        for numero, ids in seqs:
+            with open(os.path.join(pasta, f"cluster_{numero}.txt"), "w") as f:
+                f.write("".join(f"{s}\n" for s in ids))
