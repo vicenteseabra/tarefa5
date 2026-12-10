@@ -2,8 +2,8 @@
 
 Projeto final de Sistemas Inteligentes: 5 exploradores e 5 socorristas no simulador VictimSim (cenário `75x75_410v`, base em (30, 40)).
 Os exploradores mapeiam o ambiente com DFS online e localizam as vítimas; o socorrista mestre classifica, agrupa e sequencia as vítimas
-(reaproveitando as Tarefas 1 a 4 dos três integrantes); os socorristas executam as sequências com A\*, interrompem o trajeto a tempo
-e voltam à base.
+(reaproveitando as Tarefas 1 a 4 dos três integrantes); os socorristas executam as sequências com A\*, interrompem o trajeto a
+tempo e voltam à base.
 
 Enunciado: [Tar5_enunciado_proj_final.pdf](Tar5_enunciado_proj_final.pdf)
 
@@ -18,14 +18,14 @@ Enunciado: [Tar5_enunciado_proj_final.pdf](Tar5_enunciado_proj_final.pdf)
 | Fase | O que faz | Módulos |
 |---|---|---|
 | 1. Exploração | 5 exploradores com DFS online, retorno à base, mapa e vítimas fundidos pelo mestre | `exp.py`, `mapa.py`, `metricas_exp.py` |
-| 2. Planejamento | Classificação (T1) e regressão (T2) com redes neurais, K-Means (T3), atribuição das parcelas e AG de sequenciamento (T4) | `planejamento.py`, `modelos/`, `t4_thiago/` |
+| 2. Planejamento | Classificação (T1) e regressão (T2) com redes neurais, K-Means (T3), atribuição de clusters e AG de sequenciamento (T4) | `planejamento.py`, `atribuicao.py`, `ag.py`, `modelos/` |
 | 3. Socorro e resultados | A\*, corte por tempo, retorno à base, duas configurações e tabelas | `astar.py`, `soc.py`, `main.py`, `gerar_cfg.py`, `resultados.py` |
 
 Os contratos entre as fases (C1: mapa e vítimas; C2: sequências por socorrista) estão em [docs/divisao_em_fases.md](docs/divisao_em_fases.md).
-Desde a mistura, o C2 é `{socorrista: [(número da sequência, [vítimas]), ...]}`: cada socorrista recebe uma ou mais sequências, na
-ordem da sua fila, e faz cada uma como uma viagem (sai da base, socorre, volta).
 
 ### De quem é cada parte
+
+Cada item usa o trabalho individual de um integrante, como foi entregue; o código da T5 só faz a ligação.
 
 | Item do relatório | Técnica | Propositor | Onde está |
 |---|---|---|---|
@@ -33,17 +33,16 @@ ordem da sua fila, e faz cada uma como uma viagem (sai da base, socorre, volta).
 | 1b T1 Classificação | Rede neural (MLP com StandardScaler) | Thiago | `modelos/tri_rn_thiago.joblib` |
 | 1c T2 Regressão | Rede neural (MLP com MinMaxScaler) | Pedro | `modelos/sobr_rn_pedro.joblib`, `modelos/sobr_scaler_pedro.joblib` |
 | 1d T3 Agrupamento | K-Means, K = 7, em (x, y, sobr) | Vicente | `planejamento.agrupar` |
-| 1e T4 Sequenciamento | Parcelas adultos/geral, divisão que minimiza o tempo do último socorrista, fila pela regra de Smith, AG | Thiago | `t4_thiago/` (cópia da T4, só com imports relativos) |
+| 1e T4 Sequenciamento | Atribuição dos grupos por prioridade (sobr) e AG por socorrista | Vicente | `atribuicao.py`, `ag.py` |
 | 1f Socorro | A\*, corte por tempo, retorno à base | Pedro | `astar.py`, `soc.py` |
 
-Os modelos e a T4 entram como foram entregues: `testar_modelos.py` reproduz as métricas do teste cego da T1 e da T2, e
-`testar_t4_thiago.py` reproduz as 14 sequências da T4 do Thiago a partir das entradas dele.
+`testar_modelos.py` confere que a T1 e a T2 dão, dentro da T5, as métricas do teste cego entregues; `testar_planejamento.py`
+confere que, com os modelos CART do Vicente, o planejamento reproduz as sequências da T4 dele.
 
 ## Estrutura
 
 ```
-codigo/      código da Tarefa 5 (`t4_thiago/` é a T4 do Thiago; `origem/` guarda o código das Tarefas 1 a 4 do Vicente, usado
-             na primeira versão; dele, só a T3 continua em uso)
+codigo/      código da Tarefa 5 (`origem/` guarda as Tarefas 1 a 4 do Vicente; os CART da T1 e da T2 só servem ao teste de fidelidade)
 cenario/     cenário 75x75_410v (env_config, obstáculos, vítimas)
 cfg/         arquivos de configuração dos agentes (gerados por gerar_cfg.py)
 saida/       resultados: cluster_*.txt, resultados.json e tabelas por configuração; tabelas.md
@@ -79,7 +78,7 @@ cd codigo
 
 Sem `--janela` o pygame roda sem tela. Com `--janela`, aperte Enter quando o simulador pedir para encerrar.
 
-Cada execução grava em `saida/<config>/` as sequências `cluster_<número da sequência>.txt`, o `resultados.json` e a `tabela1.csv`, e regenera
+Cada execução grava em `saida/<config>/` as sequências `cluster_<agente>.txt`, o `resultados.json` e a `tabela1.csv`, e regenera
 `saida/tabelas.md` e `saida/tabela_acumulada.csv` (Tabela 1 e tabela acumulada). `python resultados.py` refaz só as tabelas, sem simular.
 
 ### Outro cenário (teste cego)
@@ -107,10 +106,9 @@ Scripts de verificação em `codigo/`, executados diretamente:
 
 ```
 python testar_modelos.py      # T1 e T2 dentro da T5 dão as métricas entregues no teste cego (~2 s)
-python testar_t4_thiago.py    # a cópia da T4 reproduz as 14 sequências entregues pelo Thiago (~3 min)
 python testar_astar.py        # A* contra um Dijkstra independente; consistência e admissibilidade de h (~5 s)
-python testar_planejamento.py # planejar() com 0 a 8 vítimas e com as 410 vítimas reais (~4 min)
-python testar_socorro.py      # planos de socorro (viagens) com vários TLIMs, sem simulador (~10 s)
+python testar_planejamento.py # planejar() com 0 a 8 e com 410 vítimas; fidelidade à T4 do Vicente (~4 min)
+python testar_socorro.py      # planos de socorro com vários TLIMs, sem simulador (~15 s)
 python testar_integracao.py   # simulação completa nas duas configurações (lento)
 ```
 

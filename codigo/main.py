@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Sistema multiagente de socorro (Tarefa 5): ponto de entrada das três fases.
   Fase 1: 5 exploradores (DFS online) entregam o mapa e as vítimas ao socorrista mestre (SOC_1);
-  Fase 2: o mestre planeja (classificação, regressão, K-Means, atribuição, AG) e entrega as sequências a cada socorrista;
+  Fase 2: o mestre planeja (classificação, regressão, K-Means, atribuição, AG) e entrega uma sequência a cada socorrista;
   Fase 3: os 5 socorristas socorrem com A*, cortam o que não cabe no tempo e voltam à base.
 
 Uso no cenário de referência (75x75_410v, o do relatório):
@@ -14,7 +14,7 @@ Uso em outro cenário (ex.: o teste cego):
   --nome:     nome da rodada (padrão: teste_cego); grava em cfg/<nome>/ e saida/<nome>/
 
 Sem --janela, o pygame roda sem tela (SDL dummy) e o input final do simulador é respondido sozinho.
-Grava em saida/<config>/: cluster_<número da sequência>.txt (sequências de socorro, arquivos da entrega) e resultados.json (o que
+Grava em saida/<config>/: cluster_<agente>.txt (sequências de socorro, arquivos da entrega) e resultados.json (o que
 aconteceu na simulação, segundo o próprio simulador). Nas configs do enunciado, resultados.py monta as tabelas em
 saida/tabelas.md (com uma config só, a outra entra com o resultados.json que já estiver em saida/); em outro cenário,
 em saida/<nome>/tabelas.md."""
@@ -89,9 +89,7 @@ def coletar(env, mestre, config, tlims):
                  "encontradas": phy._get_found_victims(), "salvas": phy._get_saved_victims()}
         if isinstance(ag, Rescuer) and ag.plano_socorro is not None:
             p = ag.plano_socorro
-            dados.update(sequencias=[{"seq": v.numero, "vitimas": v.vitimas, "socorridas": v.socorridas,
-                                      "puladas": v.puladas, "custo_trajeto": v.custo_trajeto} for v in p.viagens],
-                         socorridas=p.socorridas, puladas=p.puladas,
+            dados.update(sequencia=ag.sequencia, socorridas=p.socorridas, puladas=p.puladas,
                          custo_trajeto=p.custo_trajeto, tempo_planejado=p.tempo_total)
         agentes[ag.NAME] = dados
     return {"config": config, "tlim_exploracao": tlims[0], "tlim_socorro": tlims[1],
@@ -109,10 +107,9 @@ def imprimir_resumo(env, dados):
     for t, (ach, tot) in m["por_tri"].items():
         print(f"  {NOMES_TRI[t]}: {ach}/{tot}")
     for nome, a in dados["agentes"].items():
-        if "sequencias" in a:
-            total = sum(len(s["vitimas"]) for s in a["sequencias"])
-            print(f"{nome}: estado {a['estado']}, {len(a['sequencias'])} sequências, salvou {len(a['salvas'])} de {total}, "
-                  f"custo A* {a['custo_trajeto']:.2f}, consumido {a['consumido']:.2f} de {a['tlim']:.0f}")
+        if "sequencia" in a:
+            print(f"{nome}: estado {a['estado']}, salvou {len(a['salvas'])} de {len(a['sequencia'])}, custo A* "
+                  f"{a['custo_trajeto']:.2f}, consumido {a['consumido']:.2f} de {a['tlim']:.0f}")
 
 
 def simular(config, tlims, pasta_ambiente, pasta_vitimas):
