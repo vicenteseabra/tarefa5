@@ -35,21 +35,53 @@ VictSim3/    simulador do professor (submódulo git; não editar)
 
 ## Como rodar
 
-Requisitos: Python 3 com `numpy`, `pandas`, `scikit-learn` e `pygame`. Os modelos em `codigo/modelos/*.joblib` foram treinados com
-scikit-learn 1.8.0, então use essa versão (ou compatível). Clone com o submódulo: `git clone --recurse-submodules <url>`.
+### Instalação (uma vez por computador)
+
+Requisitos: Python 3.14 e as bibliotecas de `requirements.txt` (scikit-learn 1.9.1, a versão em que os modelos foram
+treinados; `pygame-ce` no lugar do `pygame`, que não tem versão para o Python 3.14). No Windows (PowerShell):
+
+```
+git clone --recurse-submodules https://github.com/vicenteseabra/tarefa5.git
+cd tarefa5
+py -3.14 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Se o repositório já foi clonado sem o simulador: `git submodule update --init` (cria `VictSim3/`).
+
+### Cenário de referência (75x75_410v, o do relatório)
 
 ```
 cd codigo
-python main.py                 # roda as duas configurações, uma depois da outra
-python main.py relaxada        # TLIM exploração 4000, socorro 2000
-python main.py restrita        # TLIM exploração 400, socorro 200
-python main.py restrita --janela   # com a janela do simulador
+..\.venv\Scripts\python.exe main.py                 # as duas configurações, uma depois da outra (~7 min)
+..\.venv\Scripts\python.exe main.py relaxada        # TLIM exploração 4000, socorro 2000 (~6 min)
+..\.venv\Scripts\python.exe main.py restrita        # TLIM exploração 400, socorro 200 (~1 min)
+..\.venv\Scripts\python.exe main.py restrita --janela   # com a janela do simulador
 ```
 
-Sem `--janela` o pygame roda sem tela. Uma simulação completa leva alguns minutos (o AG do planejamento é a parte mais demorada).
+Sem `--janela` o pygame roda sem tela. Com `--janela`, aperte Enter quando o simulador pedir para encerrar.
 
 Cada execução grava em `saida/<config>/` as sequências `cluster_<agente>.txt`, o `resultados.json` e a `tabela1.csv`, e regenera
 `saida/tabelas.md` e `saida/tabela_acumulada.csv` (Tabela 1 e tabela acumulada). `python resultados.py` refaz só as tabelas, sem simular.
+
+### Outro cenário (teste cego)
+
+O ambiente (pasta com `env_config.txt`, `env_obst.txt` e `env_victims.txt`), as vítimas (pasta com o `data.csv`) e os dois TLIMs
+entram pela linha de comando; nada no código precisa ser editado:
+
+```
+cd codigo
+..\.venv\Scripts\python.exe main.py --ambiente C:\caminho\do\ambiente --vitimas C:\caminho\das\vitimas --tlim 1000 500
+```
+
+`--tlim` recebe o TLIM da exploração e depois o do socorro. `--nome` muda o nome da rodada (padrão `teste_cego`). Grava em
+`saida/teste_cego/` as sequências, o `resultados.json` e um `tabelas.md` só dessa rodada (não mexe nas tabelas do relatório).
+Se o `env_config.txt` tiver `BASE x, y` com espaço (o leitor do simulador quebra com isso), o programa usa uma cópia
+corrigida e avisa. Exemplo com um cenário do próprio VictSim3 (94x94, 408 vítimas, ~2 min):
+
+```
+..\.venv\Scripts\python.exe main.py --ambiente ..\VictSim3\datasets\env\94x94_408v --vitimas ..\VictSim3\datasets\vict\408v --tlim 1500 800
+```
 
 ## Testes
 
